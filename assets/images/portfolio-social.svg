@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Portfolio de Donovan Nguyen Van-Danh</title>
+  <desc id="desc">Systèmes, réseaux et sécurité informatique. BTS SIO SISR, EFREI Paris.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#080f1c"/>
+      <stop offset="0.65" stop-color="#0c192c"/>
+      <stop offset="1" stop-color="#193753"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9ac7ff"/>
+      <stop offset="1" stop-color="#94e3d9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <path d="M1030 0h170v630h-170" fill="#9ac7ff" opacity=".025"/>
+  <path d="M1080 0v630M1140 0v630M1020 0v630" stroke="#9ac7ff" stroke-opacity=".08"/>
+  <rect x="72" y="72" width="6" height="32" rx="3" fill="url(#accent)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="96" y="96" fill="#c6ddfa" font-size="23" font-weight="700" letter-spacing="3">PORTFOLIO</text>
+    <text x="72" y="238" fill="#f1f5fc" font-size="86" font-weight="700" letter-spacing="-2.5">Donovan</text>
+    <text x="72" y="336" fill="#9ac7ff" font-size="84" font-weight="700" letter-spacing="-2.5">Nguyen Van-Danh.</text>
+    <text x="76" y="415" fill="#e4edf9" font-size="35" font-weight="600" letter-spacing="-.6">Systèmes, réseaux &amp; sécurité informatique.</text>
+    <text x="76" y="466" fill="#b4c4d9" font-size="27">BTS SIO SISR · EFREI Paris</text>
+    <path d="M76 523h1048" stroke="#9ac7ff" stroke-opacity=".24"/>
+    <text x="76" y="574" fill="#d5e5f8" font-size="24">Projets · Expériences · Réalisations</text>
+  </g>
+  <g transform="translate(1056 64) scale(1.05)">
+    <rect x="1" y="1" width="62" height="62" rx="17" fill="#132238" stroke="#9ac7ff" stroke-width="1.5"/>
+    <path fill="none" stroke="#cce4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M15 21h5c12 0 12 22 0 22h-5V21Zm20 22V21l13 22V21"/>
+  </g>
+</svg>

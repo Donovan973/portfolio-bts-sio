@@ -13,6 +13,8 @@ LINKEDIN = "https://www.linkedin.com/in/donovan-nguyen-van-danh"
 GITHUB = "https://github.com/donovanngvd"
 # CV validé pour la recherche d’alternance après le BTS.
 CV = "documents/CV_Donovan_Nguyen_Alternance.pdf"
+SOCIAL_IMAGE = "assets/images/portfolio-social.jpg"
+SOCIAL_IMAGE_ALT = "Portfolio de Donovan Nguyen Van-Danh, systèmes, réseaux et sécurité informatique. BTS SIO SISR à l’EFREI Paris."
 PAGES = json.loads((ROOT / "data/project-pages.json").read_text(encoding="utf-8"))
 BY_SLUG = {page["slug"]: page for page in PAGES}
 
@@ -120,7 +122,29 @@ def document(title, description, body, path, *, home=False, academic=False, ligh
     if path == "404.html":
         prefix = "/portfolio-bts-sio/"
     canonical = BASE + ("" if path == "index.html" else path)
-    noindex = '<meta name="robots" content="noindex">' if path == "404.html" else ''
+    robots = "noindex" if path == "404.html" else "index, follow, max-image-preview:large"
+    profile_markup = ""
+    if home:
+        profile = {
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            "@id": BASE + "#profil",
+            "url": BASE,
+            "name": "Portfolio de Donovan Nguyen Van-Danh",
+            "description": description,
+            "inLanguage": "fr-FR",
+            "mainEntity": {
+                "@type": "Person",
+                "@id": BASE + "#donovan",
+                "name": "Donovan Nguyen Van-Danh",
+                "alternateName": "donovanngvd",
+                "url": BASE,
+                "description": "Étudiant en BTS SIO SISR à l’EFREI, à la recherche d’une alternance après le BTS en systèmes, réseaux et sécurité informatique.",
+                "sameAs": [LINKEDIN, GITHUB],
+            },
+        }
+        profile_json = json.dumps(profile, ensure_ascii=False).replace("<", "\\u003c")
+        profile_markup = f'<script type="application/ld+json">{profile_json}</script>'
     return f'''<!doctype html>
 <html lang="fr">
 <head>
@@ -129,17 +153,30 @@ def document(title, description, body, path, *, home=False, academic=False, ligh
   <meta name="theme-color" content="#080f1c">
   <title>{e(title)}</title>
   <meta name="description" content="{e(description)}">
+  <meta name="author" content="Donovan Nguyen Van-Danh">
+  <meta name="robots" content="{robots}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Donovan Nguyen Van-Danh · Portfolio">
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(description)}">
   <meta property="og:url" content="{canonical}">
+  <meta property="og:image" content="{BASE + SOCIAL_IMAGE}">
+  <meta property="og:image:secure_url" content="{BASE + SOCIAL_IMAGE}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{e(SOCIAL_IMAGE_ALT)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{e(title)}">
+  <meta name="twitter:description" content="{e(description)}">
+  <meta name="twitter:image" content="{BASE + SOCIAL_IMAGE}">
+  <meta name="twitter:image:alt" content="{e(SOCIAL_IMAGE_ALT)}">
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{prefix}assets/site.css">
   <script src="{prefix}script.js" defer></script>
-  {noindex}
+  {profile_markup}
 </head>
 <body>
 {header(prefix, home=home, academic=academic)}
@@ -192,7 +229,7 @@ def home_page():
         <div class="hero-grid">
           <div class="hero-copy">
             <p class="availability">À la recherche d’une alternance après le BTS</p>
-            <h1 id="hero-title">Donovan<span>Nguyen Van-Danh.</span></h1>
+            <h1 id="hero-title">Donovan <span>Nguyen Van-Danh.</span></h1>
             <p class="hero-role">Systèmes, réseaux &amp; sécurité informatique.</p>
             <p class="hero-description">Étudiant en deuxième année de BTS SIO SISR à l’EFREI, j’apprends en configurant, en testant et en documentant. Voici les projets et les expériences qui construisent mon parcours.</p>
             <div class="button-row"><a class="button button-primary" href="#projets">Explorer mes réalisations</a><a class="button" href="{CV}">{icon('download')}Consulter mon CV</a></div>
@@ -337,6 +374,8 @@ def academic_page():
 
 
 def main():
+    if image_dimensions(SOCIAL_IMAGE) != (1200, 630):
+        raise ValueError('La couverture de partage doit mesurer 1200 × 630 pixels.')
     # Les documents proposés aux visiteurs doivent rester au format PDF.
     if Path(CV).suffix.lower() != '.pdf' or not (ROOT / CV).is_file():
         raise ValueError('Le lien du CV doit viser un PDF présent dans le dépôt.')

@@ -62,3 +62,11 @@ La publication se fait par fusion de la branche `refonte-portfolio` vers `main`,
 - Aucun formulaire serveur, traceur d’audience ou service tiers n’est chargé par le portfolio.
 
 Les essais de cette refonte sont décrits dans `docs/verification.md`.
+
+## Partage et référencement
+
+Les métadonnées Open Graph et Twitter de chaque page utilisent la couverture `assets/images/portfolio-social.jpg` (1200 × 630 pixels). Son source vectoriel est conservé dans `assets/images/portfolio-social.svg`. Après une modification de cette couverture, exporter à nouveau le JPEG avec les mêmes dimensions et relancer la génération. LinkedIn Post Inspector permet ensuite de rafraîchir l’aperçu mis en cache.
+
+Chaque page conserve un titre, une description et une URL canonique propres. L’accueil identifie le propriétaire du portfolio avec des données structurées `ProfilePage` / `Person` et les liens vers ses profils publics. Le sitemap contient les douze pages utiles ; la page 404 est exclue du sitemap et porte la directive `noindex`.
+
+Pour suivre l’indexation, le propriétaire peut vérifier la propriété de préfixe d’URL `https://donovanngvd.github.io/portfolio-bts-sio/` dans Google Search Console, puis soumettre `sitemap.xml` et inspecter l’accueil. La vérification Google et la demande d’indexation restent à effectuer depuis son compte. Un `robots.txt` placé dans ce dépôt serait servi dans un sous-répertoire et ne contrôlerait pas l’exploration de l’hôte : ne pas le présenter comme un moyen de déclaration du sitemap.
