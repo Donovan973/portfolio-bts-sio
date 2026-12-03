@@ -1,491 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio BTS SIO - Donovan Nguyen Van-Danh</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1c">
+  <title>Donovan Nguyen Van-Danh | Portfolio Systèmes &amp; Réseaux</title>
+  <meta name="description" content="Étudiant en BTS SIO SISR à l’EFREI, Donovan Nguyen Van-Danh présente ses projets systèmes, réseaux et sécurité, et recherche une alternance après le BTS.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Donovan Nguyen Van-Danh · Portfolio">
+  <meta property="og:title" content="Donovan Nguyen Van-Danh | Portfolio Systèmes &amp; Réseaux">
+  <meta property="og:description" content="Étudiant en BTS SIO SISR à l’EFREI, Donovan Nguyen Van-Danh présente ses projets systèmes, réseaux et sécurité, et recherche une alternance après le BTS.">
+  <meta property="og:url" content="https://donovanngvd.github.io/portfolio-bts-sio/">
+  <link rel="canonical" href="https://donovanngvd.github.io/portfolio-bts-sio/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="script.js" defer></script>
+  
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="#accueil" class="logo">Donovan <span>Nguyen Van-Danh</span></a>
-      <nav class="nav-links">
-        <a href="#a-propos">À propos</a>
-        <a href="#competences">Compétences</a>
-        <a href="#projets">Projets</a>
-        <a href="#synthese">Tableau de synthèse</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
 
-  <main>
-    <section class="hero" id="accueil">
-      <div class="container hero-grid">
-        <div class="reveal visible">
-          <div class="badge">BTS SIO • Option SISR • EFREI Paris</div>
-          <h1>Un portfolio propre, crédible et pensé pour convaincre</h1>
-          <p>
-            Je m'appelle Donovan, étudiant en BTS SIO à l'EFREI Villejuif.
-            À travers ce portfolio, je présente mon parcours, mes compétences techniques,
-            mes projets réalisés et les éléments utiles au tableau de synthèse du BTS SIO.
-          </p>
-          <div class="hero-actions">
-            <a href="#projets" class="btn btn-primary">Voir mes projets</a>
-            <a href="#synthese" class="btn btn-secondary">Voir le tableau de synthèse</a>
-          </div>
-          <div class="hero-stats">
-            <div class="stat">
-              <h3>Projets</h3>
-              <p>Réalisations de l'année</p>
-            </div>
-            <div class="stat">
-              <h3>BTS SIO</h3>
-              <p>Option SISR</p>
-            </div>
-            <div class="stat">
-              <h3>EFREI</h3>
-              <p>Campus de Villejuif</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-card reveal visible">
-          <div class="profile-circle">DN</div>
-          <h2>Profil rapide</h2>
-          <p>Étudiant sérieux, autonome, passionné par l'informatique, l'infrastructure, les réseaux et la progression professionnelle.</p>
-          <div class="mini-list">
-            <div class="mini-item"><span>Nom</span><span>Donovan Nguyen Van-Danh</span></div>
-            <div class="mini-item"><span>École</span><span>EFREI Paris Panthéon-Assas Université</span></div>
-            <div class="mini-item"><span>Formation</span><span>BTS SIO option SISR</span></div>
-          </div>
-        </div>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#accueil" aria-label="Donovan Nguyen Van-Danh, accueil">
+          <span class="brand-mark" aria-hidden="true">DN</span><span class="brand-label">Donovan Nguyen</span>
+        </a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-controls="primary-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
+          <a href="#projets">Réalisations</a>
+          <a href="#competences">Compétences</a>
+          <a href="#parcours">Parcours</a>
+          <a href="espace-bts.html">Espace BTS</a>
+          <a href="#contact">Contact</a>
+          <a class="button button-small" href="documents/CV_Donovan_Nguyen_Stage_BTS_SIO_SISR.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Mon CV <span class="sr-only">au format PDF</span></a>
+        </nav>
       </div>
-    </section>
+    </header>
 
-    <section id="a-propos">
-      <div class="container">
-        <h2 class="section-title reveal">À propos de moi</h2>
-        <p class="section-text reveal">
-          Je suis étudiant en BTS Services Informatiques aux Organisations à l'EFREI Paris, en option SISR.
-          Je développe mes compétences dans l'administration système et réseau, la virtualisation,
-          les services web, la sécurité, ainsi que la documentation technique. Mon objectif est de construire
-          un profil professionnel solide, capable de répondre à des besoins concrets en entreprise.
-        </p>
-
-        <div class="cards">
-          <article class="card reveal">
-            <h3>Ce que je recherche</h3>
-            <p>Développer une expérience concrète, renforcer mes compétences techniques et valoriser mes réalisations dans un cadre professionnel.</p>
-          </article>
-          <article class="card reveal">
-            <h3>Ma méthode</h3>
-            <p>J'apprends par la pratique, les projets, les tests, la résolution de problèmes et l'amélioration continue de mes méthodes de travail.</p>
-          </article>
-          <article class="card reveal">
-            <h3>Ma vision</h3>
-            <p>Construire un parcours cohérent, progresser rapidement, et présenter un portfolio clair qui montre des résultats réels.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="competences">
-      <div class="container">
-        <h2 class="section-title reveal">Compétences</h2>
-        <p class="section-text reveal">
-          Cette section regroupe les compétences que je mobilise dans mes travaux pratiques :
-          administration système, réseau, virtualisation, services web, sécurité informatique,
-          développement web et documentation technique.
-        </p>
-
-        <div class="skills-grid">
-          <div class="skills-box reveal">
-            <h3>Systèmes, réseaux et virtualisation</h3>
-            <div class="tags">
-              <span class="tag">Linux</span>
-              <span class="tag">Debian</span>
-              <span class="tag">Ubuntu</span>
-              <span class="tag">Fedora</span>
-              <span class="tag">Windows Server</span>
-              <span class="tag">Active Directory</span>
-              <span class="tag">Cisco Packet Tracer</span>
-              <span class="tag">VirtualBox</span>
-              <span class="tag">VMware</span>
-              <span class="tag">Adressage IP</span>
-              <span class="tag">Sous-réseaux</span>
-              <span class="tag">SSH</span>
-            </div>
+    <main id="contenu">
+      <section class="hero container" id="accueil" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="availability">À la recherche d’une alternance après le BTS</p>
+            <h1 id="hero-title">Donovan<span>Nguyen Van-Danh.</span></h1>
+            <p class="hero-role">Systèmes, réseaux &amp; sécurité informatique.</p>
+            <p class="hero-description">Étudiant en deuxième année de BTS SIO SISR à l’EFREI, j’apprends en configurant, en testant et en documentant. Voici les projets et les expériences qui construisent mon parcours.</p>
+            <div class="button-row"><a class="button button-primary" href="#projets">Explorer mes réalisations</a><a class="button" href="documents/CV_Donovan_Nguyen_Stage_BTS_SIO_SISR.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Consulter mon CV</a></div>
           </div>
-
-          <div class="skills-box reveal">
-            <h3>Services, web et développement</h3>
-            <div class="tags">
-              <span class="tag">Apache</span>
-              <span class="tag">Nginx</span>
-              <span class="tag">HTML</span>
-              <span class="tag">CSS</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">PHP</span>
-              <span class="tag">SQL</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">VS Code</span>
-              <span class="tag">Déploiement web</span>
-            </div>
-          </div>
-
-          <div class="skills-box reveal">
-            <h3>Outils et cybersécurité</h3>
-            <div class="tags">
-              <span class="tag">GLPI</span>
-              <span class="tag">Kali Linux</span>
-              <span class="tag">Wireshark</span>
-              <span class="tag">Nmap</span>
-              <span class="tag">Supervision</span>
-              <span class="tag">Inventaire</span>
-              <span class="tag">Gestion des accès</span>
-              <span class="tag">Chiffrement</span>
-            </div>
-          </div>
-
-          <div class="skills-box reveal">
-            <h3>Compétences professionnelles</h3>
-            <div class="tags">
-              <span class="tag">Support utilisateur</span>
-              <span class="tag">Documentation</span>
-              <span class="tag">Tests</span>
-              <span class="tag">Déploiement</span>
-              <span class="tag">Travail en mode projet</span>
-              <span class="tag">Veille</span>
-              <span class="tag">Organisation</span>
-              <span class="tag">Autonomie</span>
-              <span class="tag">Analyse</span>
-              <span class="tag">Résolution de problème</span>
-            </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbital"></div><div class="orbit-axis"></div><div class="orbit-axis"></div>
+            <div class="identity-tile"><div><span class="identity-initials">DN</span><span class="identity-caption">SIO · SISR</span></div></div>
+            <div class="orbit-label systems"><small>Systèmes</small><span>Linux &amp; Windows</span></div>
+            <div class="orbit-label networks"><small>Réseaux</small><span>IP · DNS · VLAN</span></div>
+            <div class="orbit-label security"><small>Sécurité</small><span>Observer &amp; comprendre</span></div>
+            <span class="art-caption">CONFIGURER · TESTER · DOCUMENTER</span>
           </div>
         </div>
-      </div>
-    </section>
+        <div class="profile-strip">
+          <div class="profile-fact"><strong>BTS SIO · option SISR</strong><span>EFREI · Promotion 2025–2027</span></div>
+          <div class="profile-fact"><strong>En deuxième année</strong><span>Objectif : poursuivre en alternance</span></div>
+          <div class="profile-fact"><strong>Orly, Île-de-France</strong><span>Permis B</span></div>
+        </div>
+      </section>
 
-    <section id="projets">
-      <div class="container">
-        <h2 class="section-title reveal">Mes projets</h2>
-       <p class="section-text reveal">
-        Cette section présente les travaux pratiques et réalisations techniques effectués durant ma formation. <br>
-        Elle sera enrichie progressivement avec de nouveaux projets, de nouvelles captures et des fiches détaillées.
-      </p>
-
+      <section class="section container" id="projets" aria-labelledby="projects-title">
+        <div class="section-heading"><div><p class="eyebrow">Réalisations sélectionnées</p><h2 id="projects-title">De la théorie<br>à la pratique.</h2></div><p>Un projet en entreprise et des laboratoires techniques. Pour chacun : le contexte, mes actions et les preuves du travail réalisé.</p></div>
+        <div class="project-filters" data-project-filters hidden role="group" aria-label="Filtrer les réalisations">
+          <button type="button" class="filter-button" data-filter="all" aria-pressed="true">Tout voir</button>
+          <button type="button" class="filter-button" data-filter="entreprise" aria-pressed="false">En entreprise</button>
+          <button type="button" class="filter-button" data-filter="systemes" aria-pressed="false">Systèmes</button>
+          <button type="button" class="filter-button" data-filter="reseaux" aria-pressed="false">Réseaux</button>
+          <button type="button" class="filter-button" data-filter="securite" aria-pressed="false">Sécurité</button>
+        </div>
+        <p class="sr-only" data-filter-status role="status" aria-live="polite"></p>
         <div class="projects-grid">
-          <article class="project-card reveal">
-            <div class="project-cover">TP • Projet Fil Rouge SISR</div>
-            <div class="project-content">
-              <div class="project-top">
-                <h3>Déploiement et sécurisation d’une application web</h3>
-                <span class="date-badge">2026</span>
-              </div>
-              <p>
-                Mise en place d’une application web de commentaires sur une VM Debian 12 avec Apache,
-                PHP et MariaDB. Le projet comprend le déploiement du service, l’observation de vulnérabilités
-                et le durcissement de l’infrastructure.
-              </p>
-              <div class="tags">
-                <span class="tag">Debian 12</span>
-                <span class="tag">Apache</span>
-                <span class="tag">PHP</span>
-                <span class="tag">MariaDB</span>
-                <span class="tag">UFW</span>
-                <span class="tag">HTTPS</span>
-                <span class="tag">ModSecurity</span>
-              </div>
-              <div class="project-meta">
-                Compétences travaillées : administration Linux, déploiement web, base de données et sécurisation d’infrastructure.
-              </div>
-              <div class="project-links">
-                <a href="projets/filrouge-sisr.html" class="btn btn-secondary">
-                  Voir la page projet
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-cover">TP • Analyse MITM</div>
-            <div class="project-content">
-              <div class="project-top">
-                <h3>Analyse d’une attaque Man-In-The-Middle</h3>
-                <span class="date-badge">2026</span>
-              </div>
-              <p>
-                Mise en place d’un environnement virtualisé pour analyser une attaque Man-In-The-Middle.
-                Le TP montre l’interception d’identifiants en HTTP avec Wireshark, puis la comparaison
-                avec une communication HTTPS chiffrée.
-              </p>
-              <div class="tags">
-                <span class="tag">Cybersécurité</span>
-                <span class="tag">MITM</span>
-                <span class="tag">Wireshark</span>
-                <span class="tag">HTTP / HTTPS</span>
-                <span class="tag">TLS</span>
-                <span class="tag">ARP</span>
-              </div>
-              <div class="project-meta">
-                Compétences travaillées : analyse réseau, compréhension des attaques MITM, interception HTTP et intérêt du chiffrement HTTPS.
-              </div>
-              <div class="project-links">
-                <a href="projets/tp-mitm.html" class="btn btn-secondary">
-                  Voir la page projet
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-cover">TP • Packet Tracer</div>
-            <div class="project-content">
-              <div class="project-top">
-                <h3>Conception et configuration de réseaux</h3>
-                <span class="date-badge">2026</span>
-              </div>
-              <p>
-                Réalisation de plusieurs travaux pratiques sur Cisco Packet Tracer autour du routage,
-                du DHCP, du DNS, du Wi-Fi sécurisé et des VLAN. Ces TP m’ont permis de mieux comprendre
-                la configuration et le fonctionnement d’un réseau local.
-              </p>
-              <div class="tags">
-                <span class="tag">Cisco Packet Tracer</span>
-                <span class="tag">Routage</span>
-                <span class="tag">DHCP</span>
-                <span class="tag">DNS</span>
-                <span class="tag">Wi-Fi</span>
-                <span class="tag">VLAN</span>
-              </div>
-              <div class="project-meta">
-                Compétences travaillées : conception de topologies, configuration de services réseau, tests de connectivité et segmentation réseau.
-              </div>
-              <div class="project-links">
-                <a href="projets/tp-packet-tracer.html" class="btn btn-secondary">
-                  Voir la page projet
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-cover">TP • Active Directory</div>
-            <div class="project-content">
-              <div class="project-top">
-                <h3>Infrastructure Windows Server, Active Directory et IIS</h3>
-                <span class="date-badge">2026</span>
-              </div>
-              <p>
-                Mise en place d’une infrastructure autour du domaine efrei.local avec Active Directory,
-                DNS, profils itinérants, stratégies de groupe, serveur IIS et tests d’accès depuis
-                des clients Windows et Linux.
-              </p>
-              <div class="tags">
-                <span class="tag">Windows Server</span>
-                <span class="tag">Active Directory</span>
-                <span class="tag">DNS</span>
-                <span class="tag">GPO</span>
-                <span class="tag">IIS</span>
-                <span class="tag">Clients Windows / Linux</span>
-              </div>
-              <div class="project-meta">
-                Compétences travaillées : administration Windows Server, gestion des utilisateurs, GPO, profils itinérants, services web IIS et tests clients.
-              </div>
-              <div class="project-links">
-                <a href="projets/tp-active-directory.html" class="btn btn-secondary">
-                  Voir la page projet
-                </a>
-              </div>
-            </div>
-          </article>                          
-        </div>
+    <article class="project-card featured-project" data-project-card data-categories="entreprise">
+      <div class="card-visual" aria-hidden="true"><img src="assets/images/teleo.webp" alt="" width="1200" height="824" loading="lazy"></div>
+      <div class="card-content">
+        <span class="card-kicker">En entreprise · Stage 2026</span>
+        <h3><a href="projets/teleo-group.html">Téléo Group</a></h3>
+        <p>Concevoir un site vitrine B2B, présenter six activités et faciliter la prise de contact. Un projet mené pendant mon stage.</p>
+        <ul class="tag-list" aria-label="Technologies et outils"><li class="tag">HTML / CSS / JS</li><li class="tag">Cloudflare Pages</li><li class="tag">Crisp</li></ul>
+        <a class="card-link" href="projets/teleo-group.html" aria-label="Découvrir le projet : Téléo Group">Découvrir le projet</a>
       </div>
-    </section>
-
-    <section id="parcours">
-      <div class="container">
-        <h2 class="section-title reveal">Parcours</h2>
-        <p class="section-text reveal">Une frise simple et lisible pour montrer mon évolution scolaire et professionnelle.</p>
-        <div class="timeline">
-          <div class="timeline-item reveal">
-            <div class="timeline-date">2021 - 2024</div>
-            <div>
-              <h3>Baccalauréat Professionnel Systèmes Numériques option RISC</h3>
-              <p>
-                Formation orientée vers l’installation, la configuration et la maintenance de postes informatiques,
-                les réseaux locaux, l’adressage IP, le câblage, les équipements réseau et le dépannage matériel.
-              </p>
-            </div>
-          </div>
-
-          <div class="timeline-item reveal">
-            <div class="timeline-date">Depuis 2025</div>
-            <div>
-              <h3>BTS SIO option SISR - EFREI Paris / Villejuif</h3>
-              <p>
-                Formation en systèmes, réseaux, services informatiques et cybersécurité.
-                Travaux pratiques autour de la virtualisation, des serveurs Linux et Windows Server,
-                des services web, de GLPI, du réseau et de la documentation technique.
-              </p>
-            </div>
-          </div>
-
-          <div class="timeline-item reveal">
-            <div class="timeline-date">Aujourd'hui</div>
-            <div>
-              <h3>Construction du profil professionnel</h3>
-              <p>
-                Mise en valeur des réalisations techniques, consolidation des projets réalisés en formation
-                et préparation des preuves à intégrer au tableau de synthèse BTS SIO.
-              </p>
-            </div>
-          </div>
-        </div>
+    </article>
+    <article class="project-card" data-project-card data-categories="systemes">
+      <div class="card-visual" aria-hidden="true"><img src="assets/images/active-directory.webp" alt="" width="941" height="610" loading="lazy"></div>
+      <div class="card-content">
+        <span class="card-kicker">Laboratoire · Systèmes</span>
+        <h3><a href="projets/tp-active-directory.html">Un domaine Windows, de A à AD</a></h3>
+        <p>Organiser les comptes et les accès avec Active Directory, appliquer des GPO et vérifier les services depuis les postes clients.</p>
+        <ul class="tag-list" aria-label="Technologies et outils"><li class="tag">Windows Server</li><li class="tag">Active Directory</li><li class="tag">GPO</li></ul>
+        <a class="card-link" href="projets/tp-active-directory.html" aria-label="Découvrir le projet : Un domaine Windows, de A à AD">Découvrir le projet</a>
       </div>
-    </section>
-
-    <section id="synthese">
-      <div class="container">
-        <h2 class="section-title reveal">Tableau de synthèse</h2>
-        <p class="section-text reveal">
-          Cette partie reprend mes réalisations professionnelles et les relie aux compétences du BTS SIO. <br>
-          Elle présente les réalisations documentées, les preuves associées et les compétences mobilisées.
-        </p>
-        <div class="synthese-wrap reveal">
-          <table>
-            <thead>
-              <tr>
-                <th>Réalisation professionnelle</th>
-                <th>Période</th>
-                <th>Documents / preuves</th>
-                <th>Compétences mobilisées</th>
-                <th>État</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Recensement d’un parc informatique avec GLPI</td>
-                <td>2026</td>
-                <td>
-                  <a href="projets/c1-recensement-parc-glpi.html" target="_blank" rel="noopener noreferrer" class="table-link">
-                    Documentation C1
-                  </a>
-                </td>
-                <td>C1 - Recenser et identifier les ressources numériques</td>
-                <td class="check">Validé</td>
-              </tr>
-              <tr>
-                <td>Gestion et suivi des incidents avec GLPI</td>
-                <td>2026</td>
-                <td>
-                  <a href="projets/c7-gestion-incidents-glpi.html" target="_blank" rel="noopener noreferrer" class="table-link">
-                    Documentation C7
-                  </a>
-                </td>
-                <td>C7 - Collecter, suivre et orienter des demandes</td>
-                <td class="check">Validé</td>
-              </tr>
-              <tr>
-                <td>Publication et référencement d’un site web</td>
-                <td>2026</td>
-                <td>
-                <a href="projets/c11-publication-referencement.html" target="_blank" rel="noopener noreferrer" class="table-link">
-                Documentation C11
-                </a>
-                </td> 
-                <td>C11 - Référencement des services en ligne de l’organisation et mesure de leur visibilité</td>
-                <td class="check">Validé</td>
-              </tr>
-              <tr>
-                <td>Planification des activités d’un projet</td>
-                <td>2026</td>
-                <td>
-                  <a href="projets/c14-planification-activites.html" target="_blank" rel="noopener noreferrer" class="table-link">
-                    Documentation C14
-                  </a>
-                </td>
-                <td>C14 - Planifier les activités</td>
-                <td class="check">Validé</td>
-              </tr>
-              <tr>
-                <td>Déploiement de services informatiques</td>
-                <td>2026</td>
-                <td>
-                  <a href="projets/c17-deploiement-services.html" target="_blank" rel="noopener noreferrer" class="table-link">
-                    Documentation C17
-                  </a>
-                </td>
-                <td>C17 - Mettre à disposition des utilisateurs un service informatique</td>
-                <td class="check">Validé</td>
-              </tr>              
-            </tbody>
-          </table>
-        </div>
-        <div class="official-synthese reveal">
-          <h3>Tableau de synthèse officiel BTS SIO</h3>
-          <p>
-            Le tableau de synthèse officiel reprend les réalisations professionnelles sous le format demandé
-            pour le BTS SIO, avec les compétences cochées et les documents associés.
-          </p>
-
-          <div class="project-links">
-            <a href="documents/tableau-synthese-officiel.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              Ouvrir le tableau officiel
-            </a>
-          </div>
-        </div>
+    </article>
+    <article class="project-card" data-project-card data-categories="systemes securite">
+      <div class="card-visual" aria-hidden="true"><div class="terminal-preview"><div class="terminal-top">debian · services web</div><div class="terminal-body"><span class="prompt">$</span> systemctl is-active apache2<br>active<br><span class="prompt">$</span> systemctl is-active mariadb<br>active<br><span class="comment"># Déployer, vérifier, documenter.</span></div></div></div>
+      <div class="card-content">
+        <span class="card-kicker">Laboratoire · Systèmes & sécurité</span>
+        <h3><a href="projets/filrouge-sisr.html">Du serveur Linux à l’application web</a></h3>
+        <p>Déployer une application PHP et sa base MariaDB sur Debian, puis travailler sur les accès, le chiffrement et le filtrage.</p>
+        <ul class="tag-list" aria-label="Technologies et outils"><li class="tag">Debian</li><li class="tag">Apache / MariaDB</li><li class="tag">UFW / TLS</li></ul>
+        <a class="card-link" href="projets/filrouge-sisr.html" aria-label="Découvrir le projet : Du serveur Linux à l’application web">Découvrir le projet</a>
       </div>
-    </section>
+    </article>
+    <article class="project-card" data-project-card data-categories="reseaux">
+      <div class="card-visual" aria-hidden="true"><img src="assets/images/reseau.webp" alt="" width="1200" height="629" loading="lazy"></div>
+      <div class="card-content">
+        <span class="card-kicker">Laboratoire · Réseaux</span>
+        <h3><a href="projets/tp-packet-tracer.html">Des réseaux qui communiquent</a></h3>
+        <p>Construire des topologies, configurer DHCP et DNS, segmenter avec des VLAN et vérifier les échanges entre les machines.</p>
+        <ul class="tag-list" aria-label="Technologies et outils"><li class="tag">Cisco Packet Tracer</li><li class="tag">VLAN</li><li class="tag">Routage</li></ul>
+        <a class="card-link" href="projets/tp-packet-tracer.html" aria-label="Découvrir le projet : Des réseaux qui communiquent">Découvrir le projet</a>
+      </div>
+    </article>
+    <article class="project-card" data-project-card data-categories="securite reseaux">
+      <div class="card-visual" aria-hidden="true"><div class="packet-preview"><div class="packet-labels"><span>HTTP · échanges en clair</span><span>TLS · échanges chiffrés</span></div><img src="assets/images/mitm.webp" alt="" width="1200" height="179" loading="lazy"></div></div>
+      <div class="card-content">
+        <span class="card-kicker">Laboratoire · Sécurité</span>
+        <h3><a href="projets/tp-mitm.html">Voir ce que le réseau révèle</a></h3>
+        <p>Observer une interception dans un environnement de TP et comparer ce qui est visible dans les échanges HTTP et HTTPS.</p>
+        <ul class="tag-list" aria-label="Technologies et outils"><li class="tag">Wireshark</li><li class="tag">ARP</li><li class="tag">HTTP / TLS</li></ul>
+        <a class="card-link" href="projets/tp-mitm.html" aria-label="Découvrir le projet : Voir ce que le réseau révèle">Découvrir le projet</a>
+      </div>
+    </article></div>
+        <p class="project-footnote">Les réalisations du BTS et leurs documents sont également regroupés dans l’<a href="espace-bts.html">espace BTS</a>.</p>
+      </section>
 
-    <section id="contact">
-      <div class="container">
-        <h2 class="section-title reveal">Contact</h2>
-        <p class="section-text reveal">Une section simple pour me rendre joignable et donner une image sérieuse.</p>
-        <div class="contact-grid">
-          <div class="contact-card reveal">
-            <h3>Informations</h3>
-            <div class="contact-list">
-              <div class="contact-item">Nom : Donovan Nguyen Van-Danh</div>
-              <div class="contact-item">École : EFREI Paris Panthéon-Assas Université</div>
-              <div class="contact-item">Formation : BTS SIO option SISR</div>
-              <div class="contact-item">Ville : Orly</div>
-            </div>
-          </div>
-          <div class="contact-card reveal">
-            <h3>Liens</h3>
-            <div class="contact-list">
-              <div class="contact-item">Email :  <a href="mailto:donovan.nguyen-van-danh@efrei.net" class="contact-link">donovan.nguyen-van-danh@efrei.net</a></div>
-              <div class="contact-item">LinkedIn : <a href="https://www.linkedin.com/in/donovan-nguyen-van-danh" target="_blank" rel="noopener noreferrer" class="contact-link">
-                Voir mon profil LinkedIn →</a> </div>
-              <div class="contact-item">GitHub : <a href="https://github.com/donovanngvd" target="_blank" rel="noopener noreferrer" class="contact-link">Voir mon profil GitHub →</a></div>
-              <div class="contact-item">CV PDF :  <a href="documents/CV_Donovan_Nguyen_Stage_BTS_SIO_SISR.pdf" target="_blank" rel="noopener noreferrer" class="contact-link">
-        Ouvrir mon CV →
-      </a></div> 
-            </div>
+      <section class="section section-border" id="competences" aria-labelledby="skills-title">
+        <div class="container skills-layout"><div class="skills-intro"><p class="eyebrow">Compétences en pratique</p><h2 id="skills-title">Apprendre.<br>Mettre en œuvre.<br>Expliquer.</h2><p>Je développe mes compétences à travers les projets de formation et mes expériences en entreprise. Chaque domaine renvoie à une réalisation concrète.</p></div><div><div class="skill-row"><div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></div><div><h3>Administrer des systèmes</h3><p>Linux et Windows Server, machines virtuelles, comptes, droits et services. Je m’appuie sur des configurations testées et documentées.</p><a href="projets/tp-active-directory.html">Voir mon laboratoire Active Directory</a></div></div><div class="skill-row"><div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></div><div><h3>Faire communiquer les équipements</h3><p>Adressage IP, DNS, DHCP, routage et VLAN. J’utilise Packet Tracer pour construire les topologies et vérifier la connectivité.</p><a href="projets/tp-packet-tracer.html">Explorer les travaux réseau</a></div></div><div class="skill-row"><div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z"/><path d="m8 12 3 3 5-6"/></svg></div><div><h3>Comprendre les risques</h3><p>Analyse de trafic, principes de filtrage et chiffrement des échanges. Des mises en pratique en laboratoire pour comprendre les limites de chaque protection.</p><a href="projets/tp-mitm.html">Lire l’analyse HTTP et HTTPS</a></div></div><div class="skill-row"><div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M20 17v2a2 2 0 0 1-2 2h-4"/><rect x="2" y="11" width="4" height="7" rx="2"/><rect x="18" y="11" width="4" height="7" rx="2"/></svg></div><div><h3>Accompagner et documenter</h3><p>Support Windows, qualification des demandes avec GLPI et restitution des manipulations. Mes stages complètent ces acquis au contact des utilisateurs.</p><a href="projets/c7-gestion-incidents-glpi.html">Consulter les preuves GLPI</a></div></div></div></div>
+      </section>
+
+      <section class="section section-border container" id="parcours" aria-labelledby="about-title">
+        <div class="about-grid"><div class="about-copy" id="a-propos"><p class="eyebrow">Mon parcours</p><h2 id="about-title">Comprendre comment<br>tout fonctionne.</h2><p>Après un bac professionnel en systèmes numériques, j’ai poursuivi en BTS SIO, option Solutions d’infrastructure, systèmes et réseaux. J’aime partir d’un besoin concret, mettre en place une solution et comprendre ce qui se passe quand elle ne fonctionne pas comme prévu.</p><p>Je souhaite continuer mes études en alternance pour progresser au sein d’une équipe informatique et participer à son travail quotidien.</p><div class="about-note">En parallèle de mes études, mon emploi chez McDonald’s à l’aéroport d’Orly, depuis juillet 2024, m’apprend la rigueur, le travail d’équipe et le sens du service.</div></div>
+          <div class="timeline">
+            <article class="timeline-item"><p class="timeline-date">2025–2027 · Formation en cours</p><h3>BTS SIO, option SISR</h3><p>EFREI Paris, campus de Villejuif. Systèmes, réseaux, virtualisation et sécurité informatique.</p></article>
+            <article class="timeline-item"><p class="timeline-date">9 novembre au 11 décembre 2026</p><h3>Téléo Group · Stage</h3><p>Conception et intégration d’un site vitrine B2B, adaptation mobile et participation à sa mise en ligne. <a href="projets/teleo-group.html">Découvrir la réalisation</a>.</p></article>
+            <article class="timeline-item"><p class="timeline-date">Juillet–août 2026</p><h3>NAWFEL CORPORATION · Stage</h3><p>Support informatique N1 sur Windows, installation de postes et d’applications, comptes utilisateurs et suivi des demandes.</p></article>
+            <article class="timeline-item"><p class="timeline-date">2021–2024</p><h3>Bac pro Systèmes numériques, option RISC</h3><p>Lycée Touchard Washington, Le Mans. Premières expériences en maintenance, diagnostic et assistance informatique.</p></article>
           </div>
         </div>
+      </section>
+
+      <section class="container" id="synthese" aria-labelledby="academic-title"><div class="academic-banner"><div><p class="eyebrow">Formation &amp; documentation</p><h2 id="academic-title">Un espace dédié au BTS SIO.</h2><p>Fiches de réalisations, captures, documents de preuve et tableau de synthèse : les éléments du parcours de formation réunis au même endroit.</p></div><a class="button" href="espace-bts.html">Accéder à l’espace BTS</a></div></section>
+
+      <section class="section container" id="contact" aria-labelledby="contact-title">
+        <div class="contact-layout"><div class="contact-copy"><p class="eyebrow">Et pour la suite ?</p><h2 id="contact-title">Échangeons sur<br>une alternance.</h2><p>Je recherche une entreprise pour poursuivre mes études après le BTS et progresser en systèmes et réseaux. Vous souhaitez en savoir plus sur mon parcours ?</p></div>
+          <div class="contact-details"><a class="contact-email" href="mailto:donovan.nguyen-van-danh@efrei.net">donovan.nguyen-van-danh@efrei.net</a><p>Basé à Orly · Mobilité en Île-de-France</p><div class="button-row"><a class="button button-primary" href="mailto:donovan.nguyen-van-danh@efrei.net">M’écrire</a><button class="button" type="button" data-copy-email data-email="donovan.nguyen-van-danh@efrei.net" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>Copier l’adresse</button></div><span class="copy-status" data-copy-status role="status" aria-live="polite"></span><div class="contact-socials"><a href="https://www.linkedin.com/in/donovan-nguyen-van-danh">LinkedIn</a><a href="https://github.com/donovanngvd">GitHub</a><a href="documents/CV_Donovan_Nguyen_Stage_BTS_SIO_SISR.pdf">Mon CV en PDF</a></div></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Donovan Nguyen Van-Danh · BTS SIO SISR</p>
+        <nav class="footer-links" aria-label="Liens de pied de page">
+          <a href="https://www.linkedin.com/in/donovan-nguyen-van-danh">LinkedIn</a><a href="https://github.com/donovanngvd">GitHub</a><a href="espace-bts.html">Espace BTS</a>
+        </nav>
       </div>
-    </section>
-  </main>
-  <footer>
-    <div class="container">
-      <p>© 2026 Donovan Nguyen Van-Danh - Portfolio BTS SIO</p>
-    </div>
-  </footer>
+    </footer>
 
-  <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  </script>
 </body>
 </html>
