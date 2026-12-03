@@ -1,240 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TP Packet Tracer - Donovan Nguyen Van-Danh</title>
-  <link rel="stylesheet" href="../style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1c">
+  <title>Concevoir et tester des réseaux avec Packet Tracer | Donovan Nguyen Van-Danh</title>
+  <meta name="description" content="Cinq exercices pour configurer le routage, les services DHCP et DNS, un Wi-Fi avec authentification centralisée et la communication entre VLAN.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Donovan Nguyen Van-Danh · Portfolio">
+  <meta property="og:title" content="Concevoir et tester des réseaux avec Packet Tracer | Donovan Nguyen Van-Danh">
+  <meta property="og:description" content="Cinq exercices pour configurer le routage, les services DHCP et DNS, un Wi-Fi avec authentification centralisée et la communication entre VLAN.">
+  <meta property="og:url" content="https://donovanngvd.github.io/portfolio-bts-sio/projets/tp-packet-tracer.html">
+  <link rel="canonical" href="https://donovanngvd.github.io/portfolio-bts-sio/projets/tp-packet-tracer.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../script.js" defer></script>
+  
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="../index.html#accueil" class="logo">Donovan <span>Nguyen Van-Danh</span></a>
-      <nav class="nav-links">
-        <a href="../index.html#accueil">Accueil</a>
-        <a href="../index.html#competences">Compétences</a>
-        <a href="../index.html#projets">Projets</a>
-        <a href="../index.html#synthese">Tableau de synthèse</a>
-        <a href="../index.html#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
 
-  <main class="project-detail">
-    <div class="container">
-      <div class="hero-actions">
-        <a href="../index.html#projets" class="btn btn-secondary">← Retour au portfolio</a>
-        <span class="badge">Documentation projet • Réseaux</span>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html" aria-label="Donovan Nguyen Van-Danh, accueil">
+          <span class="brand-mark" aria-hidden="true">DN</span><span class="brand-label">Donovan Nguyen</span>
+        </a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-controls="primary-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
+          <a href="../index.html#projets">Réalisations</a>
+          <a href="../index.html#competences">Compétences</a>
+          <a href="../index.html#parcours">Parcours</a>
+          <a href="../espace-bts.html">Espace BTS</a>
+          <a href="../index.html#contact">Contact</a>
+          <a class="button button-small" href="../documents/CV_Donovan_Nguyen_Alternance.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Mon CV <span class="sr-only">au format PDF</span></a>
+        </nav>
       </div>
+    </header>
 
-      <h1>Conception et configuration de réseaux avec Packet Tracer</h1>
+    <main id="contenu">
+      <div class="page-hero"><div class="container">
+        <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true">/</span><a href="../index.html#projets">Réalisations</a><span aria-hidden="true">/</span><span aria-current="page">Concevoir et tester des réseaux avec Packet Tracer</span></nav>
+        <p class="eyebrow">Travaux pratiques · Réseaux</p><h1>Concevoir et tester des réseaux avec Packet Tracer</h1><p class="page-lead">Cinq exercices pour configurer le routage, les services DHCP et DNS, un Wi-Fi avec authentification centralisée et la communication entre VLAN.</p>
+        <div class="page-meta"><span>2026</span><span>Travail de formation</span></div><ul class="tag-list" aria-label="Technologies et outils"><li class="tag">Cisco Packet Tracer</li><li class="tag">IPv4</li><li class="tag">Routage</li><li class="tag">DHCP</li><li class="tag">DNS</li><li class="tag">WPA2-Entreprise</li><li class="tag">AAA / RADIUS</li><li class="tag">VLAN</li><li class="tag">802.1Q</li></ul>
+      </div></div>
+      <div class="container project-body"><nav class="project-nav" aria-label="Sommaire du projet"><p>Dans cette réalisation</p><div><a href="#cadre">Le projet</a><a href="#routage">Relier deux réseaux locaux</a><a href="#dhcp">Distribuer les paramètres réseau avec DHCP</a><a href="#dns">Accéder à un serveur par son nom</a><a href="#wifi">Configurer un Wi-Fi avec authentification centralisée</a><a href="#vlan">Segmenter le réseau et autoriser les échanges entre VLAN</a><a href="#resultats">Résultats &amp; acquis</a><a href="#preuves">Captures &amp; preuves</a></div></nav>
+        <article class="project-article" aria-label="Détail de la réalisation">
+          <section class="project-facts" id="cadre"><h2>Le projet en quelques mots</h2><dl><dt>Le contexte</dt><dd>Série de travaux pratiques en simulation avec Cisco Packet Tracer, sur des topologies composées de postes, commutateurs, routeurs et serveurs.</dd><dt>L’objectif</dt><dd>Construire des réseaux fonctionnels, configurer leurs services et vérifier chaque étape par des observations côté équipement et côté client.</dd><dt>Mon rôle</dt><dd>J’ai construit les topologies, configuré les équipements et conservé les tests de connectivité des cinq exercices réalisés.</dd></dl></section>
+          <section class="prose-section" id="routage"><h2>Relier deux réseaux locaux</h2><p>J’ai configuré l’adressage IP des postes, leurs passerelles et les interfaces du routeur pour relier deux réseaux locaux. Les tests ping entre les réseaux permettent de vérifier le chemin de communication obtenu.</p></section><section class="prose-section" id="dhcp"><h2>Distribuer les paramètres réseau avec DHCP</h2><p>Dans une topologie comportant plusieurs LAN, j’ai mis en place l’attribution automatique des paramètres IP. J’ai contrôlé la configuration reçue par un client puis testé les communications entre les réseaux concernés.</p></section><section class="prose-section" id="dns"><h2>Accéder à un serveur par son nom</h2><p>J’ai configuré un serveur DNS et un serveur web, puis associé le nom SERVEUR_WEB à son adresse IP. La résolution du nom et les essais d’accès au service permettent de distinguer la connectivité IP du fonctionnement du DNS.</p></section><section class="prose-section" id="wifi"><h2>Configurer un Wi-Fi avec authentification centralisée</h2><p>J’ai préparé un réseau WPA2-Entreprise avec un service AAA/RADIUS. L’exercice porte sur la configuration de l’authentification des utilisateurs et la connexion d’un poste au réseau sans fil simulé.</p></section><section class="prose-section" id="vlan"><h2>Segmenter le réseau et autoriser les échanges entre VLAN</h2><p>J’ai créé les VLAN, configuré les liaisons trunk et préparé les sous-interfaces du routeur avec l’encapsulation 802.1Q. Les vérifications sur les commutateurs et les tests ping documentent la communication entre VLAN dans la topologie du TP.</p><p>Cette série couvre les cinq premiers travaux pratiques. Le TP consacré au NAT n’a pas été réalisé et ne fait pas partie des résultats présentés.</p></section>
+          <section class="prose-section outcome-box" id="resultats"><h2>Ce que j’ai réalisé</h2><ul><li>Des communications testées entre deux réseaux puis entre plusieurs LAN.</li><li>Une configuration IP distribuée par DHCP et une résolution de nom vérifiée.</li><li>Un poste connecté au réseau WPA2-Entreprise simulé.</li><li>Des VLAN configurés avec des sous-interfaces 802.1Q et des tests de communication entre VLAN.</li></ul><h3>Ce que j’en retiens</h3><ul><li>Vérifier l’adressage, la passerelle et le DNS séparément aide à localiser une panne.</li><li>La configuration d’un service doit être confirmée par ce que reçoit ou observe le client.</li><li>Une simulation permet de comprendre les mécanismes réseau avant de les transposer à des équipements réels.</li></ul></section>
+          <section class="prose-section" id="preuves"><h2>Captures &amp; preuves</h2><p class="gallery-hint">Sélectionnez une capture pour l’agrandir.</p><div class="proof-grid"><figure class="proof"><a href="../captures/packet-tracer/tp1-topologie-routage.png" data-lightbox data-caption="Routage : organisation des deux réseaux et du routeur." aria-label="Agrandir : Topologie reliant deux réseaux locaux dans Packet Tracer"><img src="../captures/packet-tracer/tp1-topologie-routage.png" alt="Topologie reliant deux réseaux locaux dans Packet Tracer" width="1918" height="1003" loading="lazy" decoding="async"></a><figcaption>Routage : organisation des deux réseaux et du routeur.</figcaption></figure><figure class="proof"><a href="../captures/packet-tracer/tp1-test-ping.png" data-lightbox data-caption="Routage : contrôle de la connectivité entre les réseaux." aria-label="Agrandir : Résultat d’un test ping entre deux réseaux locaux"><img src="../captures/packet-tracer/tp1-test-ping.png" alt="Résultat d’un test ping entre deux réseaux locaux" width="1918" height="1005" loading="lazy" decoding="async"></a><figcaption>Routage : contrôle de la connectivité entre les réseaux.</figcaption></figure><figure class="proof"><a href="../captures/packet-tracer/tp2-dhcp-plusieurs-lan.png" data-lightbox data-caption="DHCP : environnement de distribution des paramètres IP." aria-label="Agrandir : Topologie DHCP avec plusieurs réseaux locaux"><img src="../captures/packet-tracer/tp2-dhcp-plusieurs-lan.png" alt="Topologie DHCP avec plusieurs réseaux locaux" width="1918" height="1005" loading="lazy" decoding="async"></a><figcaption>DHCP : environnement de distribution des paramètres IP.</figcaption></figure><figure class="proof"><a href="../captures/packet-tracer/tp2-ip-dhcp-client.png" data-lightbox data-caption="DHCP : vérification des paramètres reçus par le client." aria-label="Agrandir : Paramètres IP attribués à un poste par DHCP"><img src="../captures/packet-tracer/tp2-ip-dhcp-client.png" alt="Paramètres IP attribués à un poste par DHCP" width="1918" height="1005" loading="lazy" decoding="async"></a><figcaption>DHCP : vérification des paramètres reçus par le client.</figcaption></figure><figure class="proof"><a href="../captures/packet-tracer/tp2-test-ping.png" data-lightbox data-caption="DHCP : test de connectivité après attribution de l’adresse." aria-label="Agrandir : Test de communication entre des réseaux utilisant DHCP"><img src="../captures/packet-tracer/tp2-test-ping.png" alt="Test de communication entre des réseaux utilisant DHCP" width="1918" height="1005" loading="lazy" decoding="async"></a><figcaption>DHCP : test de connectivité après attribution de l’adresse.</figcaption></figure><figure class="proof"><a href="../captures/packet-tracer/tp3-dns-serveur-web.png" data-lightbox data-caption="DNS : préparation de l’accès au serveur web par son nom." aria-label="Agrandir : Topologie avec un service DNS et un serveur web"><img src="../captures/packet-tracer/tp3-dns-serveur-web.png" alt="Topologie avec un service DNS et un serveur web" width="1918" height="1005" loading="lazy" decoding="async"></a><figcaption>DNS : préparation de l’accès au serveur web par son nom.</figcaption></figure><figure class="proof"><a href="../captures/packet-tracer/tp3-enregistrement-dns.png" data-lightbox data-caption="DNS : association du nom du serveur à son adresse." aria-label="Agrandir : Enregistrement DNS associant SERVEUR_WEB à une adresse IP"><img src="../captures/packet-tracer/tp3-enregistrement-dns.png" alt="Enregistrement DNS associant SERVEUR_WEB à une adresse IP" width="1918" height="1005" loading="lazy" decoding="async"></a><figcaption>DNS : association du nom du serveur à son adresse.</figcaption></figure><figure class="proof"><a href="../captures/packet-tracer/tp3-ping-nom.png" data-lightbox data-caption="DNS : vérification de la résolution du nom côté client." aria-label="Agrandir : Test ping utilisant le nom SERVEUR_WEB"><img src="../captures/packet-tracer/tp3-ping-nom.png" alt="Test ping utilisant le nom SERVEUR_WEB" width="1918" height="1005" loading="lazy" decoding="async"></a><figcaption>DNS : vérification de la résolution du nom côté client.</figcaption></figure><figure class="proof"><a href="../captures/packet-tracer/tp4-wpa2-entreprise.png" data-lightbox data-caption="Wi-Fi : environnement d’authentification centralisée." aria-label="Agrandir : Topologie d’un réseau Wi-Fi WPA2-Entreprise"><img src="../captures/packet-tracer/tp4-wpa2-entreprise.png" alt="Topologie d’un réseau Wi-Fi WPA2-Entreprise" width="1918" height="1005" loading="lazy" decoding="async"></a><figcaption>Wi-Fi : environnement d’authentification centralisée.</figcaption></figure><figure class="proof"><a href="../captures/packet-tracer/tp4-radius-aaa.png" data-lightbox data-caption="Wi-Fi : configuration du service AAA/RADIUS." aria-label="Agrandir : Configuration du service AAA RADIUS dans Packet Tracer"><img src="../captures/packet-tracer/tp4-radius-aaa.png" alt="Configuration du service AAA RADIUS dans Packet Tracer" width="1918" height="1005" loading="lazy" decoding="async"></a><figcaption>Wi-Fi : configuration du service AAA/RADIUS.</figcaption></figure><figure class="proof"><a href="../captures/packet-tracer/tp4-pc-connecte-wifi.png" data-lightbox data-caption="Wi-Fi : connexion du poste au réseau configuré." aria-label="Agrandir : Poste client connecté au réseau Wi-Fi simulé"><img src="../captures/packet-tracer/tp4-pc-connecte-wifi.png" alt="Poste client connecté au réseau Wi-Fi simulé" width="1918" height="1005" loading="lazy" decoding="async"></a><figcaption>Wi-Fi : connexion du poste au réseau configuré.</figcaption></figure><figure class="proof"><a href="../captures/packet-tracer/tp5-topologie-vlan.png" data-lightbox data-caption="VLAN : organisation du réseau segmenté." aria-label="Agrandir : Topologie de commutateurs et de postes répartis en VLAN"><img src="../captures/packet-tracer/tp5-topologie-vlan.png" alt="Topologie de commutateurs et de postes répartis en VLAN" width="1918" height="1005" loading="lazy" decoding="async"></a><figcaption>VLAN : organisation du réseau segmenté.</figcaption></figure><figure class="proof"><a href="../captures/packet-tracer/tp5-show-vlan.png" data-lightbox data-caption="VLAN : contrôle de la configuration du commutateur." aria-label="Agrandir : Affichage des VLAN configurés sur un commutateur"><img src="../captures/packet-tracer/tp5-show-vlan.png" alt="Affichage des VLAN configurés sur un commutateur" width="1918" height="1005" loading="lazy" decoding="async"></a><figcaption>VLAN : contrôle de la configuration du commutateur.</figcaption></figure><figure class="proof"><a href="../captures/packet-tracer/tp5-router-subinterfaces.png" data-lightbox data-caption="VLAN : sous-interfaces utilisées pour le routage entre VLAN." aria-label="Agrandir : Sous-interfaces du routeur configurées avec encapsulation 802.1Q"><img src="../captures/packet-tracer/tp5-router-subinterfaces.png" alt="Sous-interfaces du routeur configurées avec encapsulation 802.1Q" width="1918" height="1005" loading="lazy" decoding="async"></a><figcaption>VLAN : sous-interfaces utilisées pour le routage entre VLAN.</figcaption></figure><figure class="proof"><a href="../captures/packet-tracer/tp5-test-ping-intervlan.png" data-lightbox data-caption="VLAN : vérification de la communication entre les réseaux segmentés." aria-label="Agrandir : Résultat d’un test ping entre deux VLAN"><img src="../captures/packet-tracer/tp5-test-ping-intervlan.png" alt="Résultat d’un test ping entre deux VLAN" width="1918" height="1005" loading="lazy" decoding="async"></a><figcaption>VLAN : vérification de la communication entre les réseaux segmentés.</figcaption></figure></div></section>
+          
+        </article>
+      </div>
+      <section class="section section-border"><div class="container"><div class="section-heading"><div><p class="eyebrow">Poursuivre la visite</p><h2>D’autres réalisations.</h2></div></div><div class="related-grid"><article class="related-card"><span class="eyebrow">Projet technique</span><h3><a href="tp-active-directory.html">Construire un domaine Active Directory</a></h3><a class="card-link" href="tp-active-directory.html" aria-label="Consulter : Construire un domaine Active Directory">Consulter la réalisation</a></article><article class="related-card"><span class="eyebrow">Projet technique</span><h3><a href="tp-mitm.html">Comprendre une interception réseau</a></h3><a class="card-link" href="tp-mitm.html" aria-label="Consulter : Comprendre une interception réseau">Consulter la réalisation</a></article><article class="related-card"><span class="eyebrow">Projet technique</span><h3><a href="filrouge-sisr.html">Déployer une application web et durcir son serveur</a></h3><a class="card-link" href="filrouge-sisr.html" aria-label="Consulter : Déployer une application web et durcir son serveur">Consulter la réalisation</a></article></div><div class="button-row" style="margin-top:32px"><a class="button" href="../index.html#projets">Toutes les réalisations</a><a class="button" href="../espace-bts.html">Espace BTS</a></div></div></section>
+    </main>
 
-      <section class="detail-card">
-        <h2>Présentation du projet</h2>
-        <p>
-          Cette page regroupe plusieurs travaux pratiques réalisés sur Cisco Packet Tracer.
-          L’objectif était de concevoir des topologies réseau, configurer des services essentiels
-          et vérifier le bon fonctionnement des communications entre les équipements.
-        </p>
-      </section>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Donovan Nguyen Van-Danh · BTS SIO SISR</p>
+        <nav class="footer-links" aria-label="Liens de pied de page">
+          <a href="https://www.linkedin.com/in/donovan-nguyen-van-danh">LinkedIn</a><a href="https://github.com/donovanngvd">GitHub</a><a href="../espace-bts.html">Espace BTS</a>
+        </nav>
+      </div>
+    </footer>
 
-      <section class="detail-card">
-        <h2>Environnement technique</h2>
-        <ul>
-          <li>Cisco Packet Tracer</li>
-          <li>PC, switchs, routeurs et serveurs simulés</li>
-          <li>Adressage IPv4</li>
-          <li>Services DHCP, DNS, HTTP et Wi-Fi</li>
-          <li>VLAN, trunk et routage inter-VLAN</li>
-        </ul>
-      </section>
-
-      <section class="detail-card">
-        <h2>TP1 — Routage entre deux réseaux</h2>
-        <p>
-          Ce premier TP avait pour but de comprendre la communication entre deux réseaux différents.
-          J’ai configuré les adresses IP, les passerelles et les interfaces du routeur afin de permettre
-          la communication entre deux LAN.
-        </p>
-
-        <div class="captures-grid">
-          <figure class="capture-card">
-            <a href="../captures/packet-tracer/tp1-topologie-routage.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/packet-tracer/tp1-topologie-routage.png" alt="Topologie de routage Packet Tracer">
-            </a>
-            <figcaption>Topologie avec deux réseaux reliés par un routeur</figcaption>
-          </figure>
-
-          <figure class="capture-card">
-            <a href="../captures/packet-tracer/tp1-test-ping.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/packet-tracer/tp1-test-ping.png" alt="Test ping entre deux réseaux">
-            </a>
-            <figcaption>Test de connectivité entre deux réseaux différents</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="detail-card">
-        <h2>TP2 — DHCP sur plusieurs LAN</h2>
-        <p>
-          Ce TP portait sur la configuration du DHCP afin d’attribuer automatiquement des adresses IP
-          aux machines clientes. J’ai également configuré la passerelle par défaut pour permettre la
-          communication entre plusieurs LAN.
-        </p>
-
-        <div class="captures-grid">
-          <figure class="capture-card">
-            <a href="../captures/packet-tracer/tp2-dhcp-plusieurs-lan.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/packet-tracer/tp2-dhcp-plusieurs-lan.png" alt="Topologie DHCP sur plusieurs LAN">
-            </a>
-            <figcaption>Topologie avec DHCP sur plusieurs LAN</figcaption>
-          </figure>
-
-          <figure class="capture-card">
-            <a href="../captures/packet-tracer/tp2-ip-dhcp-client.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/packet-tracer/tp2-ip-dhcp-client.png" alt="Adresse IP reçue par DHCP">
-            </a>
-            <figcaption>Adresse IP reçue automatiquement par un client DHCP</figcaption>
-          </figure>
-
-          <figure class="capture-card">
-            <a href="../captures/packet-tracer/tp2-test-ping.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/packet-tracer/tp2-test-ping.png" alt="Ping DHCP entre LAN">
-            </a>
-            <figcaption>Test de connectivité après configuration DHCP</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="detail-card">
-        <h2>TP3 — DNS et serveur web</h2>
-        <p>
-          Ce TP avait pour objectif de configurer un serveur DNS afin d’associer des noms de machines
-          à des adresses IP. J’ai également ajouté un serveur web et vérifié son accessibilité via son nom DNS.
-        </p>
-
-        <div class="captures-grid">
-          <figure class="capture-card">
-            <a href="../captures/packet-tracer/tp3-dns-serveur-web.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/packet-tracer/tp3-dns-serveur-web.png" alt="Topologie DNS et serveur web">
-            </a>
-            <figcaption>Topologie avec serveur DNS et serveur web</figcaption>
-          </figure>
-
-          <figure class="capture-card">
-            <a href="../captures/packet-tracer/tp3-enregistrement-dns.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/packet-tracer/tp3-enregistrement-dns.png" alt="Enregistrement DNS SERVEUR_WEB">
-            </a>
-            <figcaption>Enregistrement DNS du serveur web</figcaption>
-          </figure>
-
-          <figure class="capture-card">
-            <a href="../captures/packet-tracer/tp3-ping-nom.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/packet-tracer/tp3-ping-nom.png" alt="Ping vers SERVEUR_WEB">
-            </a>
-            <figcaption>Test de résolution DNS avec un ping vers le nom du serveur</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="detail-card">
-        <h2>TP4 — Wi-Fi sécurisé avec WPA2-Entreprise</h2>
-        <p>
-          Ce TP portait sur la configuration d’un réseau Wi-Fi sécurisé avec WPA2-Entreprise.
-          J’ai utilisé un serveur AAA/RADIUS pour gérer l’authentification des utilisateurs au réseau sans fil.
-        </p>
-
-        <div class="captures-grid">
-          <figure class="capture-card">
-            <a href="../captures/packet-tracer/tp4-wpa2-entreprise.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/packet-tracer/tp4-wpa2-entreprise.png" alt="Topologie Wi-Fi WPA2-Entreprise">
-            </a>
-            <figcaption>Topologie du réseau Wi-Fi sécurisé</figcaption>
-          </figure>
-
-          <figure class="capture-card">
-            <a href="../captures/packet-tracer/tp4-radius-aaa.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/packet-tracer/tp4-radius-aaa.png" alt="Configuration AAA RADIUS">
-            </a>
-            <figcaption>Configuration du serveur AAA/RADIUS</figcaption>
-          </figure>
-
-          <figure class="capture-card">
-            <a href="../captures/packet-tracer/tp4-pc-connecte-wifi.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/packet-tracer/tp4-pc-connecte-wifi.png" alt="PC connecté au Wi-Fi sécurisé">
-            </a>
-            <figcaption>Connexion du PC au réseau Wi-Fi sécurisé</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="detail-card">
-        <h2>TP5 — VLAN, trunk et routage inter-VLAN</h2>
-        <p>
-          Ce TP m’a permis de travailler sur la segmentation réseau avec les VLAN.
-          J’ai configuré plusieurs VLAN, des liens trunk entre les switchs et des sous-interfaces
-          sur le routeur afin de permettre le routage inter-VLAN.
-        </p>
-
-        <div class="captures-grid">
-          <figure class="capture-card">
-            <a href="../captures/packet-tracer/tp5-topologie-vlan.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/packet-tracer/tp5-topologie-vlan.png" alt="Topologie VLAN Packet Tracer">
-            </a>
-            <figcaption>Topologie avec VLAN, trunk et routeur</figcaption>
-          </figure>
-
-          <figure class="capture-card">
-            <a href="../captures/packet-tracer/tp5-show-vlan.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/packet-tracer/tp5-show-vlan.png" alt="Commande show vlan">
-            </a>
-            <figcaption>Vérification des VLAN avec la commande show vlan</figcaption>
-          </figure>
-
-          <figure class="capture-card">
-            <a href="../captures/packet-tracer/tp5-router-subinterfaces.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/packet-tracer/tp5-router-subinterfaces.png" alt="Sous-interfaces routeur dot1Q">
-            </a>
-            <figcaption>Configuration des sous-interfaces du routeur en dot1Q</figcaption>
-          </figure>
-
-          <figure class="capture-card">
-            <a href="../captures/packet-tracer/tp5-test-ping-intervlan.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/packet-tracer/tp5-test-ping-intervlan.png" alt="Ping inter-VLAN réussi">
-            </a>
-            <figcaption>Test de communication entre VLAN différents</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="detail-card">
-        <h2>Compétences travaillées</h2>
-        <ul>
-          <li>Conception de topologies réseau</li>
-          <li>Configuration d’adresses IP et de passerelles</li>
-          <li>Configuration de services DHCP et DNS</li>
-          <li>Sécurisation d’un réseau Wi-Fi avec WPA2-Entreprise</li>
-          <li>Configuration de VLAN, trunk et routage inter-VLAN</li>
-          <li>Tests de connectivité avec ping et simulation Packet Tracer</li>
-        </ul>
-      </section>
-
-      <section class="detail-card">
-        <h2>Conclusion</h2>
-        <p>
-          Ces travaux pratiques m’ont permis de mieux comprendre le fonctionnement des réseaux locaux,
-          la configuration des équipements et l’importance des services réseau comme DHCP et DNS.
-          Les TP sur les VLAN et le Wi-Fi sécurisé m’ont aussi permis de travailler sur la segmentation
-          et la sécurisation d’un réseau.
-        </p>
-      </section>
-    </div>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>© 2026 Donovan Nguyen Van-Danh - Portfolio BTS SIO</p>
-    </div>
-  </footer>
+    <dialog class="image-viewer" id="image-viewer" aria-labelledby="viewer-title">
+      <div class="viewer-toolbar"><p id="viewer-title">Capture du projet</p><button class="button button-small viewer-close" data-viewer-close type="button" autofocus>Fermer</button></div>
+      <figure><img data-viewer-image alt=""><figcaption id="viewer-caption" data-viewer-caption></figcaption></figure>
+    </dialog>
 </body>
 </html>

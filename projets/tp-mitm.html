@@ -1,152 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TP MITM - Donovan Nguyen Van-Danh</title>
-  <link rel="stylesheet" href="../style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1c">
+  <title>Comprendre une interception réseau | Donovan Nguyen Van-Danh</title>
+  <meta name="description" content="Une comparaison entre HTTP et HTTPS dans un laboratoire de type Man-In-The-Middle, avec observation du trafic dans Wireshark.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Donovan Nguyen Van-Danh · Portfolio">
+  <meta property="og:title" content="Comprendre une interception réseau | Donovan Nguyen Van-Danh">
+  <meta property="og:description" content="Une comparaison entre HTTP et HTTPS dans un laboratoire de type Man-In-The-Middle, avec observation du trafic dans Wireshark.">
+  <meta property="og:url" content="https://donovanngvd.github.io/portfolio-bts-sio/projets/tp-mitm.html">
+  <link rel="canonical" href="https://donovanngvd.github.io/portfolio-bts-sio/projets/tp-mitm.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../script.js" defer></script>
+  
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="../index.html#accueil" class="logo">Donovan <span>Nguyen Van-Danh</span></a>
-      <nav class="nav-links">
-        <a href="../index.html#accueil">Accueil</a>
-        <a href="../index.html#competences">Compétences</a>
-        <a href="../index.html#projets">Projets</a>
-        <a href="../index.html#synthese">Tableau de synthèse</a>
-        <a href="../index.html#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
 
-  <main class="project-detail">
-    <div class="container">
-      <div class="hero-actions">
-        <a href="../index.html#projets" class="btn btn-secondary">← Retour au portfolio</a>
-        <span class="badge">Documentation projet • Cybersécurité</span>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html" aria-label="Donovan Nguyen Van-Danh, accueil">
+          <span class="brand-mark" aria-hidden="true">DN</span><span class="brand-label">Donovan Nguyen</span>
+        </a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-controls="primary-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
+          <a href="../index.html#projets">Réalisations</a>
+          <a href="../index.html#competences">Compétences</a>
+          <a href="../index.html#parcours">Parcours</a>
+          <a href="../espace-bts.html">Espace BTS</a>
+          <a href="../index.html#contact">Contact</a>
+          <a class="button button-small" href="../documents/CV_Donovan_Nguyen_Alternance.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Mon CV <span class="sr-only">au format PDF</span></a>
+        </nav>
       </div>
+    </header>
 
-      <h1>Analyse d’une attaque Man-In-The-Middle</h1>
+    <main id="contenu">
+      <div class="page-hero"><div class="container">
+        <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true">/</span><a href="../index.html#projets">Réalisations</a><span aria-hidden="true">/</span><span aria-current="page">Comprendre une interception réseau</span></nav>
+        <p class="eyebrow">Travaux pratiques · Analyse réseau</p><h1>Comprendre une interception réseau</h1><p class="page-lead">Une comparaison entre HTTP et HTTPS dans un laboratoire de type Man-In-The-Middle, avec observation du trafic dans Wireshark.</p>
+        <div class="page-meta"><span>2026</span><span>Travail de formation</span></div><ul class="tag-list" aria-label="Technologies et outils"><li class="tag">Machines virtuelles</li><li class="tag">Wireshark</li><li class="tag">ARP</li><li class="tag">HTTP</li><li class="tag">HTTPS / TLS</li></ul>
+      </div></div>
+      <div class="container project-body"><nav class="project-nav" aria-label="Sommaire du projet"><p>Dans cette réalisation</p><div><a href="#cadre">Le projet</a><a href="#position-intermediaire">Comprendre le rôle d’ARP</a><a href="#http">Observer un formulaire transmis en HTTP</a><a href="#https">Comparer avec une session HTTPS</a><a href="#resultats">Résultats &amp; acquis</a><a href="#preuves">Captures &amp; preuves</a></div></nav>
+        <article class="project-article" aria-label="Détail de la réalisation">
+          <section class="project-facts" id="cadre"><h2>Le projet en quelques mots</h2><dl><dt>Le contexte</dt><dd>Exercice pédagogique mené sur un réseau de machines virtuelles prévu pour le TP, avec un client, un serveur web et une machine d’analyse.</dd><dt>L’objectif</dt><dd>Comprendre comment une interception sur un réseau local expose des échanges HTTP et observer la différence apportée par le chiffrement TLS.</dd><dt>Mon rôle</dt><dd>J’ai étudié le fonctionnement d’ARP, préparé le scénario d’interception du laboratoire et comparé les captures HTTP et HTTPS.</dd></dl></section>
+          <section class="prose-section" id="position-intermediaire"><h2>Comprendre le rôle d’ARP</h2><p>Le TP part de l’association entre adresses IP et adresses MAC sur un réseau local. Le scénario d’ARP spoofing place une machine intermédiaire sur le chemin des échanges entre le client et le serveur.</p><p>Le transfert IP permet de maintenir la circulation du trafic pendant son observation. Cette mise en situation reste limitée au réseau de laboratoire prévu pour l’exercice.</p></section><section class="prose-section" id="http"><h2>Observer un formulaire transmis en HTTP</h2><p>J’ai capturé les échanges d’un formulaire envoyé en HTTP. Les informations saisies dans le scénario de test sont lisibles dans les paquets observés avec Wireshark.</p><p>La capture rend concret le risque associé à la transmission d’informations sensibles sans chiffrement, même lorsque le formulaire lui-même semble fonctionner normalement.</p></section><section class="prose-section" id="https"><h2>Comparer avec une session HTTPS</h2><p>J’ai ensuite observé une session HTTPS. Wireshark montre toujours les échanges réseau, mais le contenu applicatif est chiffré par TLS et n’est pas directement lisible comme dans la capture HTTP.</p><p>Le résultat porte sur la confidentialité du contenu dans ce scénario. La confiance dans le certificat et la configuration des postes restent des éléments importants pour évaluer la protection d’une connexion.</p></section>
+          <section class="prose-section outcome-box" id="resultats"><h2>Ce que j’ai réalisé</h2><ul><li>Un scénario d’interception reproduit dans le réseau de TP.</li><li>Une capture montrant les données d’un formulaire HTTP en clair.</li><li>Une capture HTTPS permettant de comparer les échanges chiffrés.</li></ul><h3>Ce que j’en retiens</h3><ul><li>Une communication fonctionnelle peut exposer ses données sur le réseau.</li><li>Wireshark permet de vérifier ce qui est réellement transmis, au-delà de l’apparence d’une page web.</li><li>Le chiffrement TLS protège le contenu des échanges dans le scénario observé ; son efficacité dépend aussi de la validation des certificats.</li></ul></section>
+          <section class="prose-section" id="preuves"><h2>Captures &amp; preuves</h2><p class="gallery-hint">Sélectionnez une capture pour l’agrandir.</p><div class="proof-grid"><figure class="proof"><a href="../captures/mitm/mitm-http.png" data-lightbox data-caption="Échanges HTTP : les informations du formulaire de test sont lisibles dans la capture." aria-label="Agrandir : Capture Wireshark des informations d’un formulaire envoyé en HTTP dans le laboratoire"><img src="../captures/mitm/mitm-http.png" alt="Capture Wireshark des informations d’un formulaire envoyé en HTTP dans le laboratoire" width="955" height="1044" loading="lazy" decoding="async"></a><figcaption>Échanges HTTP : les informations du formulaire de test sont lisibles dans la capture.</figcaption></figure><figure class="proof"><a href="../captures/mitm/mitm-https.png" data-lightbox data-caption="Échanges HTTPS : le contenu applicatif est chiffré par TLS dans le scénario observé." aria-label="Agrandir : Capture Wireshark montrant les échanges chiffrés d’une session HTTPS"><img src="../captures/mitm/mitm-https.png" alt="Capture Wireshark montrant les échanges chiffrés d’une session HTTPS" width="1383" height="206" loading="lazy" decoding="async"></a><figcaption>Échanges HTTPS : le contenu applicatif est chiffré par TLS dans le scénario observé.</figcaption></figure></div></section>
+          
+        </article>
+      </div>
+      <section class="section section-border"><div class="container"><div class="section-heading"><div><p class="eyebrow">Poursuivre la visite</p><h2>D’autres réalisations.</h2></div></div><div class="related-grid"><article class="related-card"><span class="eyebrow">Projet technique</span><h3><a href="filrouge-sisr.html">Déployer une application web et durcir son serveur</a></h3><a class="card-link" href="filrouge-sisr.html" aria-label="Consulter : Déployer une application web et durcir son serveur">Consulter la réalisation</a></article><article class="related-card"><span class="eyebrow">Projet technique</span><h3><a href="tp-packet-tracer.html">Concevoir et tester des réseaux avec Packet Tracer</a></h3><a class="card-link" href="tp-packet-tracer.html" aria-label="Consulter : Concevoir et tester des réseaux avec Packet Tracer">Consulter la réalisation</a></article><article class="related-card"><span class="eyebrow">Réalisation BTS</span><h3><a href="c7-gestion-incidents-glpi.html">Documenter des demandes et incidents dans GLPI</a></h3><a class="card-link" href="c7-gestion-incidents-glpi.html" aria-label="Consulter : Documenter des demandes et incidents dans GLPI">Consulter la réalisation</a></article></div><div class="button-row" style="margin-top:32px"><a class="button" href="../index.html#projets">Toutes les réalisations</a><a class="button" href="../espace-bts.html">Espace BTS</a></div></div></section>
+    </main>
 
-      <section class="detail-card">
-        <h2>Réalisation professionnelle</h2>
-        <p>
-          Réalisation d’un travail pratique de cybersécurité portant sur l’analyse d’une attaque
-          Man-In-The-Middle dans un environnement virtualisé.
-        </p>
-      </section>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Donovan Nguyen Van-Danh · BTS SIO SISR</p>
+        <nav class="footer-links" aria-label="Liens de pied de page">
+          <a href="https://www.linkedin.com/in/donovan-nguyen-van-danh">LinkedIn</a><a href="https://github.com/donovanngvd">GitHub</a><a href="../espace-bts.html">Espace BTS</a>
+        </nav>
+      </div>
+    </footer>
 
-      <section class="detail-card">
-        <h2>Contexte</h2>
-        <p>
-          Dans le cadre de ma formation en BTS SIO, j’ai réalisé un TP permettant de comprendre
-          le fonctionnement d’une attaque MITM sur un réseau local. Le but était d’observer
-          l’interception de communications en HTTP, puis de comparer le résultat après sécurisation
-          du serveur avec HTTPS.
-        </p>
-      </section>
-
-      <section class="detail-card">
-        <h2>Objectifs</h2>
-        <ul>
-          <li>Déployer un environnement de test avec plusieurs machines virtuelles.</li>
-          <li>Comprendre le rôle des adresses IP et MAC dans la communication réseau.</li>
-          <li>Étudier le fonctionnement du protocole ARP.</li>
-          <li>Mettre en évidence le principe de l’ARP spoofing.</li>
-          <li>Observer l’interception d’identifiants transmis en HTTP.</li>
-          <li>Mettre en place HTTPS et constater la protection apportée par le chiffrement.</li>
-        </ul>
-      </section>
-
-      <section class="detail-card">
-        <h2>Démarche suivie</h2>
-
-        <h3>1. Mise en place de l’environnement</h3>
-        <p>
-          Le TP a été réalisé dans un environnement virtualisé comprenant plusieurs machines :
-          une machine cliente, une machine serveur hébergeant l’application web, et une machine
-          attaquante utilisée pour observer et intercepter le trafic réseau.
-        </p>
-
-        <h3>2. Analyse du réseau</h3>
-        <p>
-          Avant l’attaque, j’ai étudié les notions nécessaires au TP : différence entre adresse MAC
-          et adresse IP, rôle du protocole ARP, fonctionnement de l’IP forwarding et principe
-          de l’ARP spoofing.
-        </p>
-
-        <h3>3. Interception du trafic HTTP</h3>
-        <p>
-          Une fois l’attaque mise en place, j’ai pu observer le trafic réseau avec Wireshark.
-          Comme les données transitaient en HTTP, les identifiants saisis dans le formulaire
-          étaient visibles en clair dans les paquets capturés.
-        </p>
-
-        <h3>4. Comparaison avec HTTPS</h3>
-        <p>
-        Après avoir réussi à intercepter les identifiants transmis en HTTP, j’ai observé le comportement
-        du trafic lorsque le serveur utilise HTTPS. Dans Wireshark, les échanges apparaissent alors sous forme
-        de paquets TLS, ce qui empêche de lire directement le contenu du formulaire.
-        </p>
-      </section>
-
-      <section class="detail-card">
-        <h2>Compétences mobilisées</h2>
-        <ul>
-          <li>Analyse de trames réseau</li>
-          <li>Compréhension des protocoles ARP, HTTP et HTTPS</li>
-          <li>Utilisation de Wireshark</li>
-          <li>Sensibilisation à la sécurité des communications</li>
-          <li>Observation des effets du chiffrement TLS</li>
-        </ul>
-      </section>
-
-      <section class="detail-card">
-        <h2>Captures et preuves</h2>
-        <p>
-            Les captures ci-dessous montrent la différence entre une communication HTTP non chiffrée
-            et une communication HTTPS chiffrée lors d’une tentative d’interception réseau.
-        </p>
-
-        <div class="captures-grid">
-          <figure class="capture-card">
-            <a href="../captures/mitm/mitm-http.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/mitm/mitm-http.png" alt="Interception d'identifiants en HTTP avec Wireshark" />
-            </a>
-            <figcaption>
-              Interception en HTTP : les identifiants saisis dans le formulaire sont visibles en clair dans Wireshark.
-            </figcaption>
-          </figure>
-
-          <figure class="capture-card">
-            <a href="../captures/mitm/mitm-https.png" target="_blank" rel="noopener noreferrer">
-              <img src="../captures/mitm/mitm-https.png" alt="Trafic HTTPS chiffré visible dans Wireshark" />
-            </a>
-            <figcaption>
-              Interception après passage en HTTPS : le trafic apparaît en TLS et les identifiants ne sont plus lisibles directement.
-            </figcaption>
-          </figure>
-        </div>
-        </section>
-
-      <section class="detail-card">
-        <h2>Conclusion</h2>
-        <p>
-          Ce TP m’a permis de comprendre concrètement le fonctionnement d’une attaque
-          Man-In-The-Middle et les risques liés à l’utilisation de HTTP. J’ai pu constater
-          qu’une communication non chiffrée peut exposer des informations sensibles, alors que
-          l’utilisation de HTTPS protège les échanges grâce au chiffrement. Cette réalisation
-          m’a permis de renforcer mes compétences en réseau et en cybersécurité.
-        </p>
-      </section>
-    </div>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>© 2026 Donovan Nguyen Van-Danh - Portfolio BTS SIO</p>
-    </div>
-  </footer>
+    <dialog class="image-viewer" id="image-viewer" aria-labelledby="viewer-title">
+      <div class="viewer-toolbar"><p id="viewer-title">Capture du projet</p><button class="button button-small viewer-close" data-viewer-close type="button" autofocus>Fermer</button></div>
+      <figure><img data-viewer-image alt=""><figcaption id="viewer-caption" data-viewer-caption></figcaption></figure>
+    </dialog>
 </body>
 </html>

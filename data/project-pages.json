@@ -1,0 +1,915 @@
+[
+  {
+    "slug": "filrouge-sisr",
+    "kind": "project",
+    "eyebrow": "Projet de formation · Linux & services web",
+    "title": "Déployer une application web et durcir son serveur",
+    "lead": "Un serveur Debian, une application PHP et une base MariaDB pour relier déploiement, droits d’accès et analyse de vulnérabilités en laboratoire.",
+    "date": "2026",
+    "context": "Projet fil rouge réalisé en formation, sur une machine virtuelle Debian 12. L’application de commentaires utilisée dans le TP comporte volontairement des vulnérabilités pour en observer les effets.",
+    "goal": "Installer une chaîne web fonctionnelle, comprendre ses points d’exposition et mettre en place plusieurs mesures de protection de l’infrastructure.",
+    "role": "J’ai préparé la machine virtuelle, installé les services, déployé l’application et documenté les tests ainsi que les configurations du serveur.",
+    "tools": [
+      "Debian 12",
+      "VirtualBox",
+      "Apache",
+      "PHP",
+      "MariaDB",
+      "SSH",
+      "UFW",
+      "HTTPS / TLS",
+      "ModSecurity"
+    ],
+    "sections": [
+      {
+        "id": "environnement",
+        "title": "Préparer le serveur et ses services",
+        "paragraphs": [
+          "J’ai installé Debian 12 dans VirtualBox et configuré la machine en réseau bridge pour pouvoir l’administrer et joindre ses services depuis l’environnement de TP. L’accès SSH m’a permis de travailler à distance sur le serveur.",
+          "J’ai ensuite installé Apache, PHP et MariaDB, puis vérifié l’état des services. Cette première étape séparait les problèmes d’infrastructure des problèmes propres à l’application."
+        ]
+      },
+      {
+        "id": "application",
+        "title": "Relier l’application à sa base de données",
+        "paragraphs": [
+          "La base tp_comments contient la table des commentaires. L’application est placée dans le répertoire web tp-comments, avec une page d’accueil, un traitement d’envoi, un affichage des commentaires et un script SQL d’initialisation.",
+          "J’ai limité les droits du compte applicatif tpuser aux opérations SELECT et INSERT sur cette base. Ce choix réduit les actions autorisées à l’application sans corriger les défauts de son code."
+        ],
+        "code": "GRANT SELECT, INSERT ON tp_comments.* TO 'tpuser'@'localhost';"
+      },
+      {
+        "id": "observations",
+        "title": "Observer les vulnérabilités dans le laboratoire",
+        "paragraphs": [
+          "Les essais sur cette application pédagogique ont permis d’observer une injection SQL et une injection de script XSS. Le fonctionnement en HTTP a également servi à comprendre l’exposition des échanges non chiffrés.",
+          "Les captures conservent ces observations dans le contexte du TP. Elles montrent pourquoi le traitement des entrées, les requêtes vers la base et l’affichage des données doivent aussi être sécurisés dans le code."
+        ]
+      },
+      {
+        "id": "durcissement",
+        "title": "Ajouter des protections au niveau du serveur",
+        "paragraphs": [
+          "J’ai configuré UFW pour les accès SSH, HTTP et HTTPS, activé la configuration SSL d’Apache et chargé le module ModSecurity. Les captures documentent ces étapes de configuration.",
+          "Le chiffrement des échanges, le filtrage réseau et le contrôle des requêtes répondent à des besoins différents. Le chargement de ModSecurity ne démontre pas à lui seul que toutes les attaques sont bloquées ; les vulnérabilités de l’application restent un sujet distinct du durcissement du serveur."
+        ]
+      }
+    ],
+    "outcomes": [
+      "Une application PHP reliée à MariaDB et accessible dans l’environnement de TP.",
+      "Un compte de base de données limité aux opérations nécessaires à l’exercice.",
+      "Des observations documentées sur l’injection SQL, le XSS et les échanges HTTP.",
+      "Des configurations UFW, HTTPS et ModSecurity conservées en captures."
+    ],
+    "takeaways": [
+      "Vérifier séparément le système, les services et l’application facilite le diagnostic.",
+      "Limiter les droits réduit l’exposition, mais ne remplace pas la correction du code.",
+      "Une mesure de sécurité doit être testée dans son périmètre avant d’en tirer une conclusion."
+    ],
+    "gallery": [
+      {
+        "src": "captures/filrouge/apache-actif.png",
+        "alt": "État du service Apache sur la machine Debian du TP",
+        "caption": "Vérification du service Apache après installation."
+      },
+      {
+        "src": "captures/filrouge/mariadb-actif.png",
+        "alt": "État du service MariaDB sur la machine Debian du TP",
+        "caption": "Vérification du service MariaDB."
+      },
+      {
+        "src": "captures/filrouge/base-donnees.png",
+        "alt": "Base de données tp_comments utilisée par l’application",
+        "caption": "Préparation de la base de données de l’application de commentaires."
+      },
+      {
+        "src": "captures/filrouge/application-web.png",
+        "alt": "Interface de l’application pédagogique de commentaires",
+        "caption": "Application web déployée dans l’environnement de laboratoire."
+      },
+      {
+        "src": "captures/filrouge/injection-sql.png",
+        "alt": "Observation d’une injection SQL dans l’application de TP",
+        "caption": "Essai d’injection SQL sur l’application volontairement vulnérable."
+      },
+      {
+        "src": "captures/filrouge/xss.png",
+        "alt": "Observation d’un script XSS dans l’application de TP",
+        "caption": "Démonstration d’une vulnérabilité XSS dans le laboratoire."
+      },
+      {
+        "src": "captures/filrouge/ufw-https.png",
+        "alt": "Configuration du pare-feu UFW et du HTTPS sur le serveur",
+        "caption": "Configuration du filtrage réseau et du HTTPS."
+      },
+      {
+        "src": "captures/filrouge/modsecurity.png",
+        "alt": "Vérification du chargement du module ModSecurity dans Apache",
+        "caption": "Module ModSecurity chargé dans Apache. Cette vérification ne constitue pas un test complet de ses règles."
+      }
+    ],
+    "documents": [],
+    "related": [
+      "tp-mitm",
+      "tp-active-directory",
+      "c7-gestion-incidents-glpi"
+    ]
+  },
+  {
+    "slug": "tp-active-directory",
+    "kind": "project",
+    "eyebrow": "Travaux pratiques · Administration Windows",
+    "title": "Construire un domaine Active Directory",
+    "lead": "Un environnement Windows Server pour centraliser les comptes, appliquer des stratégies de groupe et publier un site IIS accessible depuis plusieurs clients.",
+    "date": "2026",
+    "context": "Travaux pratiques réalisés sur des machines virtuelles : Windows Server 2019, un client Windows 10 et un client Debian pour les essais d’accès au site web.",
+    "goal": "Mettre en place le domaine efrei.local et vérifier le fonctionnement des comptes, des profils, des stratégies de groupe et du service web.",
+    "role": "J’ai configuré le serveur, créé les objets du domaine, appliqué les stratégies et effectué les vérifications depuis les postes clients.",
+    "tools": [
+      "Windows Server 2019",
+      "Active Directory DS",
+      "DNS",
+      "GPO",
+      "IIS",
+      "Windows 10",
+      "Debian",
+      "VirtualBox"
+    ],
+    "sections": [
+      {
+        "id": "domaine",
+        "title": "Mettre en place le domaine et le DNS",
+        "paragraphs": [
+          "J’ai préparé le réseau des machines virtuelles en mode bridge, attribué une adresse IP fixe au serveur et configuré les clients pour utiliser son service DNS.",
+          "Après l’installation des rôles AD DS et DNS, j’ai promu le serveur en contrôleur du domaine efrei.local. Le client Windows a ensuite été intégré au domaine."
+        ]
+      },
+      {
+        "id": "comptes-profils",
+        "title": "Organiser les comptes et les profils",
+        "paragraphs": [
+          "J’ai structuré l’annuaire autour des unités d’organisation Informatique, Marketing et Ressources Humaines, puis créé les utilisateurs et groupes nécessaires au TP.",
+          "Un partage masqué Profils$ a servi au stockage des profils itinérants. J’ai renseigné les chemins de profil des utilisateurs pour travailler sur la centralisation de leur environnement."
+        ]
+      },
+      {
+        "id": "strategies",
+        "title": "Appliquer des stratégies de groupe",
+        "paragraphs": [
+          "J’ai configuré des stratégies de sécurité et une redirection du dossier Documents. La mise à jour des stratégies sur le poste Windows a permis de vérifier leur application côté client.",
+          "Ces essais m’ont aidé à relier la structure de l’annuaire au périmètre d’application des GPO et à distinguer les paramètres du serveur de leur effet sur un poste."
+        ],
+        "code": "gpupdate /force"
+      },
+      {
+        "id": "service-web",
+        "title": "Publier un site avec IIS",
+        "paragraphs": [
+          "J’ai installé et configuré IIS, puis vérifié l’accès au site depuis le serveur, le poste Windows et le poste Debian.",
+          "Le client Linux est utilisé ici pour tester l’accès au service web. L’intégration au domaine présentée dans ce TP concerne le poste Windows."
+        ]
+      }
+    ],
+    "outcomes": [
+      "Un domaine efrei.local avec les rôles AD DS et DNS configurés.",
+      "Des unités d’organisation, comptes et groupes structurés pour l’exercice.",
+      "Des configurations de profils itinérants, de GPO et de redirection Documents documentées.",
+      "Un site IIS consulté depuis des clients Windows et Linux."
+    ],
+    "takeaways": [
+      "La résolution DNS est un point de contrôle essentiel lors de l’intégration d’un poste au domaine.",
+      "La structure de l’annuaire et le périmètre des stratégies doivent être pensés ensemble.",
+      "Une configuration côté serveur doit être vérifiée depuis le poste qui l’utilise."
+    ],
+    "gallery": [
+      {
+        "src": "captures/active-directory/reseau-bridge.png",
+        "alt": "Paramétrage du réseau bridge de la machine virtuelle",
+        "caption": "Préparation de la connectivité entre les machines du TP."
+      },
+      {
+        "src": "captures/active-directory/ad-dns.png",
+        "alt": "Installation des rôles Active Directory Domain Services et DNS",
+        "caption": "Mise en place des rôles nécessaires au domaine."
+      },
+      {
+        "src": "captures/active-directory/ou-utilisateurs.png",
+        "alt": "Unités d’organisation et utilisateurs dans Active Directory",
+        "caption": "Organisation des comptes dans l’annuaire."
+      },
+      {
+        "src": "captures/active-directory/profils-itinerants.png",
+        "alt": "Configuration des profils itinérants des utilisateurs",
+        "caption": "Paramétrage des profils itinérants dans l’environnement de TP."
+      },
+      {
+        "src": "captures/active-directory/gpo-securite.png",
+        "alt": "Configuration des stratégies de sécurité du domaine",
+        "caption": "Stratégies de groupe configurées pour l’exercice."
+      },
+      {
+        "src": "captures/active-directory/redirection-documents.png",
+        "alt": "Paramètres de redirection du dossier Documents",
+        "caption": "Centralisation du dossier Documents par stratégie de groupe."
+      },
+      {
+        "src": "captures/active-directory/iis-site.png",
+        "alt": "Site web publié avec le serveur IIS",
+        "caption": "Publication du service web sous IIS."
+      },
+      {
+        "src": "captures/active-directory/client-windows.png",
+        "alt": "Poste Windows utilisé dans le domaine efrei.local",
+        "caption": "Vérifications depuis le poste Windows intégré au domaine."
+      },
+      {
+        "src": "captures/active-directory/client-linux.png",
+        "alt": "Poste Linux affichant le site hébergé par IIS",
+        "caption": "Accès au site IIS depuis le client Linux."
+      }
+    ],
+    "documents": [],
+    "related": [
+      "filrouge-sisr",
+      "tp-packet-tracer",
+      "c1-recensement-parc-glpi"
+    ]
+  },
+  {
+    "slug": "tp-mitm",
+    "kind": "project",
+    "eyebrow": "Travaux pratiques · Analyse réseau",
+    "title": "Comprendre une interception réseau",
+    "lead": "Une comparaison entre HTTP et HTTPS dans un laboratoire de type Man-In-The-Middle, avec observation du trafic dans Wireshark.",
+    "date": "2026",
+    "context": "Exercice pédagogique mené sur un réseau de machines virtuelles prévu pour le TP, avec un client, un serveur web et une machine d’analyse.",
+    "goal": "Comprendre comment une interception sur un réseau local expose des échanges HTTP et observer la différence apportée par le chiffrement TLS.",
+    "role": "J’ai étudié le fonctionnement d’ARP, préparé le scénario d’interception du laboratoire et comparé les captures HTTP et HTTPS.",
+    "tools": [
+      "Machines virtuelles",
+      "Wireshark",
+      "ARP",
+      "HTTP",
+      "HTTPS / TLS"
+    ],
+    "sections": [
+      {
+        "id": "position-intermediaire",
+        "title": "Comprendre le rôle d’ARP",
+        "paragraphs": [
+          "Le TP part de l’association entre adresses IP et adresses MAC sur un réseau local. Le scénario d’ARP spoofing place une machine intermédiaire sur le chemin des échanges entre le client et le serveur.",
+          "Le transfert IP permet de maintenir la circulation du trafic pendant son observation. Cette mise en situation reste limitée au réseau de laboratoire prévu pour l’exercice."
+        ]
+      },
+      {
+        "id": "http",
+        "title": "Observer un formulaire transmis en HTTP",
+        "paragraphs": [
+          "J’ai capturé les échanges d’un formulaire envoyé en HTTP. Les informations saisies dans le scénario de test sont lisibles dans les paquets observés avec Wireshark.",
+          "La capture rend concret le risque associé à la transmission d’informations sensibles sans chiffrement, même lorsque le formulaire lui-même semble fonctionner normalement."
+        ]
+      },
+      {
+        "id": "https",
+        "title": "Comparer avec une session HTTPS",
+        "paragraphs": [
+          "J’ai ensuite observé une session HTTPS. Wireshark montre toujours les échanges réseau, mais le contenu applicatif est chiffré par TLS et n’est pas directement lisible comme dans la capture HTTP.",
+          "Le résultat porte sur la confidentialité du contenu dans ce scénario. La confiance dans le certificat et la configuration des postes restent des éléments importants pour évaluer la protection d’une connexion."
+        ]
+      }
+    ],
+    "outcomes": [
+      "Un scénario d’interception reproduit dans le réseau de TP.",
+      "Une capture montrant les données d’un formulaire HTTP en clair.",
+      "Une capture HTTPS permettant de comparer les échanges chiffrés."
+    ],
+    "takeaways": [
+      "Une communication fonctionnelle peut exposer ses données sur le réseau.",
+      "Wireshark permet de vérifier ce qui est réellement transmis, au-delà de l’apparence d’une page web.",
+      "Le chiffrement TLS protège le contenu des échanges dans le scénario observé ; son efficacité dépend aussi de la validation des certificats."
+    ],
+    "gallery": [
+      {
+        "src": "captures/mitm/mitm-http.png",
+        "alt": "Capture Wireshark des informations d’un formulaire envoyé en HTTP dans le laboratoire",
+        "caption": "Échanges HTTP : les informations du formulaire de test sont lisibles dans la capture."
+      },
+      {
+        "src": "captures/mitm/mitm-https.png",
+        "alt": "Capture Wireshark montrant les échanges chiffrés d’une session HTTPS",
+        "caption": "Échanges HTTPS : le contenu applicatif est chiffré par TLS dans le scénario observé."
+      }
+    ],
+    "documents": [],
+    "related": [
+      "filrouge-sisr",
+      "tp-packet-tracer",
+      "c7-gestion-incidents-glpi"
+    ]
+  },
+  {
+    "slug": "tp-packet-tracer",
+    "kind": "project",
+    "eyebrow": "Travaux pratiques · Réseaux",
+    "title": "Concevoir et tester des réseaux avec Packet Tracer",
+    "lead": "Cinq exercices pour configurer le routage, les services DHCP et DNS, un Wi-Fi avec authentification centralisée et la communication entre VLAN.",
+    "date": "2026",
+    "context": "Série de travaux pratiques en simulation avec Cisco Packet Tracer, sur des topologies composées de postes, commutateurs, routeurs et serveurs.",
+    "goal": "Construire des réseaux fonctionnels, configurer leurs services et vérifier chaque étape par des observations côté équipement et côté client.",
+    "role": "J’ai construit les topologies, configuré les équipements et conservé les tests de connectivité des cinq exercices réalisés.",
+    "tools": [
+      "Cisco Packet Tracer",
+      "IPv4",
+      "Routage",
+      "DHCP",
+      "DNS",
+      "WPA2-Entreprise",
+      "AAA / RADIUS",
+      "VLAN",
+      "802.1Q"
+    ],
+    "sections": [
+      {
+        "id": "routage",
+        "title": "Relier deux réseaux locaux",
+        "paragraphs": [
+          "J’ai configuré l’adressage IP des postes, leurs passerelles et les interfaces du routeur pour relier deux réseaux locaux. Les tests ping entre les réseaux permettent de vérifier le chemin de communication obtenu."
+        ]
+      },
+      {
+        "id": "dhcp",
+        "title": "Distribuer les paramètres réseau avec DHCP",
+        "paragraphs": [
+          "Dans une topologie comportant plusieurs LAN, j’ai mis en place l’attribution automatique des paramètres IP. J’ai contrôlé la configuration reçue par un client puis testé les communications entre les réseaux concernés."
+        ]
+      },
+      {
+        "id": "dns",
+        "title": "Accéder à un serveur par son nom",
+        "paragraphs": [
+          "J’ai configuré un serveur DNS et un serveur web, puis associé le nom SERVEUR_WEB à son adresse IP. La résolution du nom et les essais d’accès au service permettent de distinguer la connectivité IP du fonctionnement du DNS."
+        ]
+      },
+      {
+        "id": "wifi",
+        "title": "Configurer un Wi-Fi avec authentification centralisée",
+        "paragraphs": [
+          "J’ai préparé un réseau WPA2-Entreprise avec un service AAA/RADIUS. L’exercice porte sur la configuration de l’authentification des utilisateurs et la connexion d’un poste au réseau sans fil simulé."
+        ]
+      },
+      {
+        "id": "vlan",
+        "title": "Segmenter le réseau et autoriser les échanges entre VLAN",
+        "paragraphs": [
+          "J’ai créé les VLAN, configuré les liaisons trunk et préparé les sous-interfaces du routeur avec l’encapsulation 802.1Q. Les vérifications sur les commutateurs et les tests ping documentent la communication entre VLAN dans la topologie du TP.",
+          "Cette série couvre les cinq premiers travaux pratiques. Le TP consacré au NAT n’a pas été réalisé et ne fait pas partie des résultats présentés."
+        ]
+      }
+    ],
+    "outcomes": [
+      "Des communications testées entre deux réseaux puis entre plusieurs LAN.",
+      "Une configuration IP distribuée par DHCP et une résolution de nom vérifiée.",
+      "Un poste connecté au réseau WPA2-Entreprise simulé.",
+      "Des VLAN configurés avec des sous-interfaces 802.1Q et des tests de communication entre VLAN."
+    ],
+    "takeaways": [
+      "Vérifier l’adressage, la passerelle et le DNS séparément aide à localiser une panne.",
+      "La configuration d’un service doit être confirmée par ce que reçoit ou observe le client.",
+      "Une simulation permet de comprendre les mécanismes réseau avant de les transposer à des équipements réels."
+    ],
+    "gallery": [
+      {
+        "src": "captures/packet-tracer/tp1-topologie-routage.png",
+        "alt": "Topologie reliant deux réseaux locaux dans Packet Tracer",
+        "caption": "Routage : organisation des deux réseaux et du routeur."
+      },
+      {
+        "src": "captures/packet-tracer/tp1-test-ping.png",
+        "alt": "Résultat d’un test ping entre deux réseaux locaux",
+        "caption": "Routage : contrôle de la connectivité entre les réseaux."
+      },
+      {
+        "src": "captures/packet-tracer/tp2-dhcp-plusieurs-lan.png",
+        "alt": "Topologie DHCP avec plusieurs réseaux locaux",
+        "caption": "DHCP : environnement de distribution des paramètres IP."
+      },
+      {
+        "src": "captures/packet-tracer/tp2-ip-dhcp-client.png",
+        "alt": "Paramètres IP attribués à un poste par DHCP",
+        "caption": "DHCP : vérification des paramètres reçus par le client."
+      },
+      {
+        "src": "captures/packet-tracer/tp2-test-ping.png",
+        "alt": "Test de communication entre des réseaux utilisant DHCP",
+        "caption": "DHCP : test de connectivité après attribution de l’adresse."
+      },
+      {
+        "src": "captures/packet-tracer/tp3-dns-serveur-web.png",
+        "alt": "Topologie avec un service DNS et un serveur web",
+        "caption": "DNS : préparation de l’accès au serveur web par son nom."
+      },
+      {
+        "src": "captures/packet-tracer/tp3-enregistrement-dns.png",
+        "alt": "Enregistrement DNS associant SERVEUR_WEB à une adresse IP",
+        "caption": "DNS : association du nom du serveur à son adresse."
+      },
+      {
+        "src": "captures/packet-tracer/tp3-ping-nom.png",
+        "alt": "Test ping utilisant le nom SERVEUR_WEB",
+        "caption": "DNS : vérification de la résolution du nom côté client."
+      },
+      {
+        "src": "captures/packet-tracer/tp4-wpa2-entreprise.png",
+        "alt": "Topologie d’un réseau Wi-Fi WPA2-Entreprise",
+        "caption": "Wi-Fi : environnement d’authentification centralisée."
+      },
+      {
+        "src": "captures/packet-tracer/tp4-radius-aaa.png",
+        "alt": "Configuration du service AAA RADIUS dans Packet Tracer",
+        "caption": "Wi-Fi : configuration du service AAA/RADIUS."
+      },
+      {
+        "src": "captures/packet-tracer/tp4-pc-connecte-wifi.png",
+        "alt": "Poste client connecté au réseau Wi-Fi simulé",
+        "caption": "Wi-Fi : connexion du poste au réseau configuré."
+      },
+      {
+        "src": "captures/packet-tracer/tp5-topologie-vlan.png",
+        "alt": "Topologie de commutateurs et de postes répartis en VLAN",
+        "caption": "VLAN : organisation du réseau segmenté."
+      },
+      {
+        "src": "captures/packet-tracer/tp5-show-vlan.png",
+        "alt": "Affichage des VLAN configurés sur un commutateur",
+        "caption": "VLAN : contrôle de la configuration du commutateur."
+      },
+      {
+        "src": "captures/packet-tracer/tp5-router-subinterfaces.png",
+        "alt": "Sous-interfaces du routeur configurées avec encapsulation 802.1Q",
+        "caption": "VLAN : sous-interfaces utilisées pour le routage entre VLAN."
+      },
+      {
+        "src": "captures/packet-tracer/tp5-test-ping-intervlan.png",
+        "alt": "Résultat d’un test ping entre deux VLAN",
+        "caption": "VLAN : vérification de la communication entre les réseaux segmentés."
+      }
+    ],
+    "documents": [],
+    "related": [
+      "tp-active-directory",
+      "tp-mitm",
+      "filrouge-sisr"
+    ]
+  },
+  {
+    "slug": "c1-recensement-parc-glpi",
+    "kind": "evidence",
+    "eyebrow": "Preuve de formation · C1",
+    "title": "Recenser des ressources dans GLPI",
+    "lead": "Centraliser les informations sur les ordinateurs, les logiciels et les utilisateurs d’un environnement de formation, puis en conserver des exports consultables.",
+    "date": "2026",
+    "context": "Exercice réalisé en formation avec GLPI. Le périmètre présenté correspond à l’environnement du TP et à ses données d’inventaire.",
+    "goal": "Mettre en pratique le recensement et l’identification des ressources numériques, à partir des informations disponibles dans GLPI.",
+    "role": "J’ai recensé et organisé les ressources de l’environnement de formation, puis conservé les exports des ordinateurs, des logiciels et des utilisateurs.",
+    "tools": [
+      "GLPI",
+      "Inventaire",
+      "Exports PDF"
+    ],
+    "sections": [
+      {
+        "id": "inventaire",
+        "title": "Identifier les ressources disponibles",
+        "paragraphs": [
+          "J’ai utilisé les différentes catégories de GLPI pour consulter et organiser les informations sur les ordinateurs, les logiciels et les utilisateurs. Le tableau de bord donne une vue d’ensemble du périmètre recensé.",
+          "Cette fiche illustre le travail associé à C1, « Recenser et identifier les ressources numériques ». Elle présente un inventaire de formation, sans l’assimiler à l’administration d’un parc d’entreprise."
+        ]
+      },
+      {
+        "id": "exports",
+        "title": "Rendre l’inventaire consultable",
+        "paragraphs": [
+          "J’ai conservé trois exports PDF pour documenter les ordinateurs, les logiciels et les utilisateurs. Ils complètent la capture du tableau de bord par des listes consultables en dehors de l’interface GLPI.",
+          "Les documents permettent de retrouver les informations recensées et de comprendre le périmètre réel de l’exercice."
+        ],
+        "bullets": [
+          "Recensement des ordinateurs.",
+          "Recensement des logiciels.",
+          "Rapport des utilisateurs présents dans GLPI."
+        ]
+      }
+    ],
+    "outcomes": [
+      "Des ressources numériques organisées dans les catégories de GLPI.",
+      "Une capture du tableau de bord pour situer le périmètre de l’inventaire.",
+      "Trois exports PDF conservés comme preuves du recensement."
+    ],
+    "takeaways": [
+      "Un inventaire exploitable doit permettre de retrouver les ressources et leurs informations.",
+      "Les exports complètent une vue de synthèse par des données détaillées et consultables."
+    ],
+    "gallery": [
+      {
+        "src": "captures/c1/parc_complet.png",
+        "alt": "Tableau de bord GLPI affichant les ressources de l’environnement de formation",
+        "caption": "Vue de l’inventaire au moment de la capture : 1 ordinateur, 859 entrées logicielles et 5 utilisateurs. Aucune licence n’est enregistrée dans cette vue."
+      }
+    ],
+    "documents": [
+      {
+        "href": "documents/c1/recensement_ordinateurs.pdf",
+        "label": "Consulter le recensement des ordinateurs"
+      },
+      {
+        "href": "documents/c1/recensement_logiciels.pdf",
+        "label": "Consulter le recensement des logiciels"
+      },
+      {
+        "href": "documents/c1/rapport_utilisateur_glpi.pdf",
+        "label": "Consulter le rapport des utilisateurs"
+      }
+    ],
+    "related": [
+      "c7-gestion-incidents-glpi",
+      "c17-deploiement-services",
+      "tp-active-directory"
+    ]
+  },
+  {
+    "slug": "c7-gestion-incidents-glpi",
+    "kind": "evidence",
+    "eyebrow": "Preuve de formation · C7",
+    "title": "Documenter des demandes et incidents dans GLPI",
+    "lead": "Un travail de collecte et de qualification de signalements techniques dans un projet de groupe, avec un export de tickets comme preuve principale.",
+    "date": "2026",
+    "context": "Projet réalisé en groupe pendant la formation. Les signalements concernent des scénarios techniques et des vulnérabilités étudiés dans cet environnement pédagogique.",
+    "goal": "Structurer les demandes pour en faciliter le suivi : intitulé, description, priorité, date et statut. La fiche est rattachée à C7, « Collecter, suivre et orienter des demandes ».",
+    "role": "J’ai participé à l’enregistrement et à la qualification des signalements dans GLPI, puis à la conservation des éléments de suivi.",
+    "tools": [
+      "GLPI",
+      "Gestion des demandes",
+      "Priorisation",
+      "Export PDF"
+    ],
+    "sections": [
+      {
+        "id": "collecte",
+        "title": "Donner une structure aux signalements",
+        "paragraphs": [
+          "Chaque demande devait disposer d’un intitulé identifiable et d’informations permettant de comprendre le problème. Les champs de priorité, de date et de statut servent ensuite à organiser le suivi.",
+          "Le travail de qualification aide à distinguer les sujets et à préparer leur orientation vers la personne concernée. L’export conservé documente surtout leur enregistrement initial."
+        ]
+      },
+      {
+        "id": "tickets",
+        "title": "Conserver une trace vérifiable",
+        "paragraphs": [
+          "L’export PDF du 4 mars 2026 contient 11 éléments. Il comporte notamment des signalements intitulés Script XSS, MITM, IDOR, Injection SQL, faille bruteforce et exposition de fichiers sensibles.",
+          "Les tickets de cet export sont au statut « Nouveau » et les champs d’attribution y sont vides. Ils documentent la collecte et la qualification des sujets, sans attester leur résolution ou une affectation effective.",
+          "La capture de l’interface GLPI est conservée pour présenter l’outil. Comme ses compteurs de tickets sont à zéro, le PDF constitue la preuve principale des demandes enregistrées."
+        ]
+      }
+    ],
+    "outcomes": [
+      "Des signalements techniques regroupés dans un outil de suivi.",
+      "Un export de 11 tickets avec leurs dates, priorités et statuts.",
+      "Une distinction claire entre enregistrement d’une demande, attribution et résolution."
+    ],
+    "takeaways": [
+      "Un ticket doit contenir assez d’informations pour être compris et repris par une autre personne.",
+      "Le statut et l’attribution décrivent l’avancement réel ; ils ne doivent pas être déduits du seul intitulé d’un incident.",
+      "Une preuve de suivi doit être lue dans son contexte et à la date de son export."
+    ],
+    "gallery": [
+      {
+        "src": "captures/c7/tickets.png",
+        "alt": "Interface GLPI de gestion des tickets avec des compteurs à zéro",
+        "caption": "Vue de l’interface de suivi. Les demandes décrites dans cette fiche sont documentées par l’export PDF ci-dessous."
+      }
+    ],
+    "documents": [
+      {
+        "href": "documents/c7/glpi.pdf",
+        "label": "Consulter l’export des 11 tickets GLPI"
+      }
+    ],
+    "related": [
+      "c1-recensement-parc-glpi",
+      "c17-deploiement-services",
+      "filrouge-sisr"
+    ]
+  },
+  {
+    "slug": "c11-publication-referencement",
+    "kind": "evidence",
+    "eyebrow": "Preuve de formation · C11",
+    "title": "Publier un site et préparer le suivi de sa visibilité",
+    "lead": "Dans un hackathon, contribuer à la mise en ligne d’un site vitrine et à son référencement de base, puis documenter l’intégration d’une balise Google Analytics.",
+    "date": "2026",
+    "context": "Projet de groupe réalisé en BTS SIO à l’EFREI pour une entreprise fictive. Les éléments Analytics présentés appartiennent à cet exercice pédagogique et ne décrivent pas une mesure d’audience de mon portfolio public.",
+    "goal": "Rendre le site du projet accessible, structurer ses informations pour le référencement et comprendre les outils de mesure de visibilité associés à C11.",
+    "role": "J’ai participé aux travaux de publication et de référencement du site de l’équipe, ainsi qu’à la documentation de l’intégration Analytics.",
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Google Analytics",
+      "Référencement naturel"
+    ],
+    "sections": [
+      {
+        "id": "publication",
+        "title": "Mettre le site du projet en ligne",
+        "paragraphs": [
+          "L’équipe a développé un site vitrine en HTML, CSS et JavaScript pour présenter l’entreprise fictive et son activité. Sa mise en ligne dans le cadre du TP a permis de le rendre accessible depuis un navigateur.",
+          "Cette fiche porte sur la publication et la visibilité du service de formation. Le déploiement du site ALTIS et les services accessibles sont également documentés dans la fiche C17."
+        ]
+      },
+      {
+        "id": "referencement",
+        "title": "Structurer les informations de la page",
+        "paragraphs": [
+          "Nous avons travaillé le titre de la page, sa description et la hiérarchie des titres HTML. Ces éléments donnent une structure au contenu et décrivent le sujet du site.",
+          "Le compte rendu du projet mentionne aussi le partage du site sur la page LinkedIn de l’entreprise fictive. Ces actions documentent une démarche de visibilité, sans établir de classement dans les moteurs de recherche ni de gain d’audience chiffré."
+        ]
+      },
+      {
+        "id": "analytics",
+        "title": "Documenter l’intégration d’Analytics",
+        "paragraphs": [
+          "Les captures montrent la balise fournie par Google Analytics et son ajout dans l’en-tête HTML du site ALTIS. Elles documentent l’étape d’intégration de l’outil de suivi.",
+          "La vue d’ensemble Analytics est conservée comme exemple d’interface pédagogique : le compte et la propriété qui y figurent ne permettent pas d’attribuer ses chiffres au site ALTIS ou à mon activité. Aucun résultat de trafic personnel n’en est déduit.",
+          "L’exercice permet de comprendre la différence entre installer un outil de mesure et disposer de données correctement attribuées pour évaluer la visibilité d’un service."
+        ]
+      }
+    ],
+    "outcomes": [
+      "Une contribution à la publication du site vitrine de l’équipe.",
+      "Des actions de référencement de base décrites dans le compte rendu du projet.",
+      "Des captures de la balise Analytics et de son intégration dans le HTML.",
+      "Une lecture contextualisée de l’interface de mesure, sans attribution de métriques non vérifiées."
+    ],
+    "takeaways": [
+      "La mise en ligne, le référencement et la mesure d’audience correspondent à des étapes différentes.",
+      "Une balise intégrée ne suffit pas à démontrer une progression de la visibilité.",
+      "Avant d’interpréter un indicateur, il faut vérifier le site, la propriété et la période auxquels il correspond."
+    ],
+    "gallery": [
+      {
+        "src": "captures/c11/analytics-vue-ensemble.png",
+        "alt": "Exemple de vue d’ensemble de Google Analytics issu des ressources du TP",
+        "caption": "Exemple d’interface Analytics conservé comme ressource pédagogique. Les chiffres affichés ne sont pas présentés comme des résultats de mon portfolio ou d’ALTIS."
+      },
+      {
+        "src": "captures/c11/balise-google-analytics.png",
+        "alt": "Écran présentant la balise Google Analytics à intégrer au site du TP",
+        "caption": "Balise fournie par l’outil pour l’intégration au site de l’exercice."
+      },
+      {
+        "src": "captures/c11/code-balise-head.png",
+        "alt": "Code HTML du site ALTIS contenant la balise Google Analytics dans son en-tête",
+        "caption": "Intégration de la balise dans l’en-tête HTML du site ALTIS."
+      }
+    ],
+    "documents": [],
+    "related": [
+      "c17-deploiement-services",
+      "c14-planification-activites"
+    ]
+  },
+  {
+    "slug": "c14-planification-activites",
+    "kind": "evidence",
+    "eyebrow": "Preuve de formation · C14",
+    "title": "Planifier le travail d’une équipe technique",
+    "lead": "Découper un projet de hackathon en tâches, anticiper les dépendances entre services et suivre l’avancement de l’équipe avec Trello.",
+    "date": "2025–2026",
+    "context": "Projet de groupe en BTS SIO, avec des rôles backend, frontend, infrastructure et support. Le périmètre prévu comprenait GLPI, une API REST reliée à une base de données, une interface web et un exercice de reprise d’activité.",
+    "goal": "Organiser les activités selon leurs dépendances et rendre les responsabilités ainsi que l’avancement lisibles. Cette réalisation illustre C14, « Planifier les activités ».",
+    "role": "En tant que chef de projet dans l’équipe de formation, j’ai découpé les tâches, participé à leur répartition et organisé le suivi par séance.",
+    "tools": [
+      "Trello",
+      "Kanban",
+      "Répartition des tâches",
+      "Suivi de projet"
+    ],
+    "sections": [
+      {
+        "id": "decoupage",
+        "title": "Transformer le périmètre en tâches concrètes",
+        "paragraphs": [
+          "J’ai découpé le projet en tâches associées à un objectif vérifiable et à un membre de l’équipe. Les différents volets techniques pouvaient ainsi être suivis dans un même tableau.",
+          "Cette organisation permettait de discuter d’une action précise, de son responsable et de son état d’avancement lors des points d’équipe."
+        ]
+      },
+      {
+        "id": "dependances",
+        "title": "Prioriser les étapes qui conditionnent la suite",
+        "paragraphs": [
+          "J’ai identifié les dépendances importantes : la base de données devait être disponible pour l’API, puis l’API pour l’intégration de l’interface web. L’exercice de reprise d’activité nécessitait également un environnement fonctionnel.",
+          "Ces dépendances ont servi à définir les priorités de travail et à repérer les sujets susceptibles de bloquer plusieurs personnes. Elles décrivent l’organisation du projet ; cette fiche ne vaut pas compte rendu d’exécution de l’ensemble des services prévus."
+        ]
+      },
+      {
+        "id": "suivi",
+        "title": "Suivre l’avancement avec un tableau partagé",
+        "paragraphs": [
+          "Le tableau Trello conservé en capture comporte quatre colonnes : « À faire », « En cours », « En validation » et « Terminé ». Les cartes associent les tâches à leurs responsables et, selon les cas, à une échéance.",
+          "Au début des séances, nous définissions les objectifs prioritaires. Un point en fin de séance permettait de mettre à jour le tableau et d’ajuster la suite du travail en fonction de l’avancement réel."
+        ]
+      }
+    ],
+    "outcomes": [
+      "Un tableau partagé pour rendre les tâches et leur avancement visibles.",
+      "Des responsabilités et des échéances consignées dans les cartes.",
+      "Une priorisation tenant compte des dépendances entre base de données, API et interface web."
+    ],
+    "takeaways": [
+      "Une tâche claire et vérifiable facilite la coordination d’une équipe.",
+      "Repérer les dépendances permet de concentrer les efforts sur les étapes qui débloquent la suite.",
+      "Le planning doit être mis à jour avec ce qui est réellement terminé ou reste à valider."
+    ],
+    "gallery": [
+      {
+        "src": "captures/c14/trello-tableau.png",
+        "alt": "Tableau Trello du projet avec les colonnes À faire, En cours, En validation et Terminé",
+        "caption": "Vue du suivi partagé, organisée en quatre états d’avancement."
+      },
+      {
+        "src": "captures/c14/cartes-taches.png",
+        "alt": "Cartes Trello du projet montrant des tâches, responsables et échéances",
+        "caption": "Détail des cartes utilisées pour préciser les actions à réaliser et leur suivi."
+      }
+    ],
+    "documents": [],
+    "related": [
+      "c17-deploiement-services",
+      "c11-publication-referencement",
+      "c7-gestion-incidents-glpi"
+    ]
+  },
+  {
+    "slug": "c17-deploiement-services",
+    "kind": "evidence",
+    "eyebrow": "Preuve de formation · C17",
+    "title": "Mettre des services à disposition avec ALTIS",
+    "lead": "Participer à la mise à disposition de GLPI et d’un site vitrine pour une entreprise fictive, puis vérifier leur accès depuis un navigateur.",
+    "date": "2026",
+    "context": "Hackathon réalisé en formation à l’EFREI autour d’ALTIS, une entreprise fictive. Les services présentés répondent aux besoins du projet pédagogique et de son équipe.",
+    "goal": "Rendre les services accessibles à leurs utilisateurs dans le cadre du projet. Cette fiche illustre C17, « Mettre à disposition des utilisateurs un service informatique ».",
+    "role": "J’ai participé à la mise à disposition des services et aux vérifications d’accès, en lien avec les autres membres de l’équipe.",
+    "tools": [
+      "GLPI",
+      "Alwaysdata",
+      "HTML",
+      "CSS",
+      "Navigateur web"
+    ],
+    "sections": [
+      {
+        "id": "glpi",
+        "title": "Donner accès au service de support",
+        "paragraphs": [
+          "GLPI a été mis à disposition via une interface web pour centraliser les informations du projet liées au parc, aux utilisateurs et aux demandes.",
+          "La capture montre l’interface accessible. Les fiches C1 et C7 complètent cette vue avec les exports d’inventaire et de tickets conservés pendant la formation."
+        ]
+      },
+      {
+        "id": "site",
+        "title": "Publier le site de l’entreprise fictive",
+        "paragraphs": [
+          "L’équipe a développé une page de présentation d’ALTIS et l’a mise en ligne sur Alwaysdata. La capture conserve l’adresse du site et ses principales sections au moment du projet.",
+          "Le contenu présente l’entreprise fictive et le travail de l’équipe. Les chiffres promotionnels visibles dans cette maquette appartiennent au scénario de formation ; ils ne constituent pas des résultats professionnels personnels."
+        ]
+      },
+      {
+        "id": "avis-verifications",
+        "title": "Vérifier le parcours d’accès au formulaire",
+        "paragraphs": [
+          "Une section d’avis a été ajoutée au site. Nous avons vérifié l’accès au site, la navigation entre ses sections et l’ouverture du formulaire depuis un navigateur.",
+          "Les preuves conservées montrent le formulaire disponible dans l’interface. Elles documentent ce parcours d’accès sans établir un volume de retours reçus ni un résultat de traitement des envois."
+        ]
+      }
+    ],
+    "outcomes": [
+      "Une interface GLPI accessible dans le cadre du projet.",
+      "Un site ALTIS publié sur Alwaysdata et documenté par une capture.",
+      "Une section d’avis et un parcours d’accès au formulaire vérifiés."
+    ],
+    "takeaways": [
+      "Déployer un service comprend la vérification de son accès depuis le point de vue de l’utilisateur.",
+      "Une interface accessible et un traitement complet des données nécessitent des vérifications distinctes.",
+      "Les preuves de déploiement gagnent à être reliées aux documents qui décrivent l’usage du service."
+    ],
+    "gallery": [
+      {
+        "src": "captures/c17/glpi-service.png",
+        "alt": "Interface web GLPI accessible dans le projet de formation",
+        "caption": "Accès au service GLPI utilisé par l’équipe."
+      },
+      {
+        "src": "captures/c17/landing-page-altis.png",
+        "alt": "Page du site pédagogique ALTIS affichée à l’adresse altis.alwaysdata.net",
+        "caption": "Site de l’entreprise fictive ALTIS publié sur Alwaysdata. Les contenus et chiffres de la maquette relèvent du scénario pédagogique."
+      },
+      {
+        "src": "captures/c17/formulaire-avis.png",
+        "alt": "Formulaire d’avis visible sur le site pédagogique ALTIS",
+        "caption": "Formulaire d’avis accessible depuis le site du projet."
+      }
+    ],
+    "documents": [],
+    "related": [
+      "c11-publication-referencement",
+      "c14-planification-activites",
+      "c1-recensement-parc-glpi",
+      "c7-gestion-incidents-glpi"
+    ]
+  },
+  {
+    "slug": "teleo-group",
+    "kind": "project",
+    "eyebrow": "Stage en entreprise · Développement web",
+    "title": "Intégrer le site vitrine de Téléo Group",
+    "lead": "Un site B2B pour présenter les six activités de Téléo Group, faciliter la prise de contact et proposer une navigation adaptée au mobile comme à l’ordinateur.",
+    "date": "9 nov. – 11 déc. 2026",
+    "context": "Stage chez Téléo Group du 9 novembre au 11 décembre 2026, en cours au 3 décembre 2026. Le projet porte sur le site vitrine de l’entreprise et la présentation de ses services aux professionnels.",
+    "goal": "Présenter clairement les activités du groupe et permettre aux visiteurs de consulter les prestations puis de contacter l’entreprise par téléphone, courriel ou messagerie.",
+    "role": "J’interviens sur l’intégration des pages en HTML, CSS et JavaScript, leur adaptation aux différentes tailles d’écran et les parcours de contact. J’ai également participé au déploiement du site et aux vérifications de son accès public.",
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Responsive design",
+      "Cloudflare Pages",
+      "Crisp"
+    ],
+    "sections": [
+      {
+        "id": "activites",
+        "title": "Organiser la présentation des six activités",
+        "paragraphs": [
+          "Le site présente les six pôles de Téléo Group : réseaux, communications, bureautique, cloud, informatique et sécurité. La page d’accueil donne une vue d’ensemble et les pages d’activités détaillent les prestations proposées.",
+          "J’ai travaillé sur l’intégration de ces pages pour relier la présentation du groupe, la découverte des services et les accès au contact."
+        ]
+      },
+      {
+        "id": "integration",
+        "title": "Adapter l’interface aux différents écrans",
+        "paragraphs": [
+          "L’intégration repose sur HTML, CSS et JavaScript. J’ai travaillé la mise en page responsive pour adapter les contenus et la navigation aux écrans mobiles et aux ordinateurs.",
+          "Des animations légères accompagnent la présentation du site et les interactions. Ce travail relie la structure des pages à leur comportement dans le navigateur."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Faciliter la prise de contact",
+        "paragraphs": [
+          "Les pages proposent des accès au téléphone et au courriel de l’entreprise. J’ai intégré ces parcours pour permettre au visiteur de contacter Téléo Group après avoir consulté une activité.",
+          "J’ai également intégré la messagerie Crisp, qui complète les moyens de contact directement depuis le site."
+        ]
+      },
+      {
+        "id": "publication",
+        "title": "Participer à la mise en ligne",
+        "paragraphs": [
+          "J’ai participé au déploiement sur Cloudflare Pages et aux vérifications du domaine et de l’accès HTTPS. Cette étape m’a permis de suivre le passage des pages intégrées au site accessible publiquement.",
+          "Le stage est en cours au 3 décembre 2026. Cette fiche présente les travaux réalisés à cette date ; le bilan final du stage pourra compléter le retour d’expérience."
+        ]
+      }
+    ],
+    "outcomes": [
+      "Des pages intégrées pour présenter les six activités de Téléo Group.",
+      "Une interface responsive en HTML, CSS et JavaScript, avec des animations légères.",
+      "Des parcours de contact par téléphone et courriel, complétés par la messagerie Crisp.",
+      "Une participation au déploiement sur Cloudflare Pages et à la vérification du domaine et du HTTPS."
+    ],
+    "takeaways": [
+      "Un site B2B doit permettre de comprendre les services proposés et de trouver rapidement comment contacter l’entreprise.",
+      "L’intégration responsive demande de penser ensemble la hiérarchie des contenus, la navigation et les interactions.",
+      "La publication relie le travail sur les pages aux vérifications d’accès depuis le domaine public."
+    ],
+    "gallery": [
+      {
+        "src": "assets/images/teleo-accueil.jpg",
+        "alt": "Page d’accueil du site Téléo Group présentant le groupe et ses moyens de contact",
+        "caption": "Page d’accueil de Téléo Group : présentation du groupe, navigation vers les activités et accès au téléphone et au courriel."
+      },
+      {
+        "src": "assets/images/teleo-activites.jpg",
+        "alt": "Section Nos activités du site Téléo Group avec les cartes de ses six pôles",
+        "caption": "Présentation des six pôles d’activité et accès aux pages détaillant les prestations."
+      }
+    ],
+    "documents": [
+      {
+        "href": "https://teleogroup.fr/",
+        "label": "Voir le site Téléo Group"
+      }
+    ],
+    "related": [
+      "filrouge-sisr",
+      "tp-active-directory"
+    ]
+  }
+]
