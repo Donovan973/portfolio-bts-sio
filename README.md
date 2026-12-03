@@ -40,7 +40,9 @@ Ouvrir ensuite `http://localhost:8000/`. Pour tester la page 404 avec ses chemin
 
 ## Documents et mises à jour
 
-Les liens du site pointent pour le moment vers le CV déjà public, `documents/CV_Donovan_Nguyen_Stage_BTS_SIO_SISR.pdf`. Le nouveau CV d’alternance a été préparé séparément, en PDF et en Word, et remis en privé pour validation. Son ajout au dépôt public nécessite un accord explicite avant de remplacer ces liens. Les documents déjà présents sont conservés pour ne pas casser leurs adresses. Le tableau de synthèse reste proposé en PDF ; sa version Excel est également remise en privé, dans l’attente de l’autorisation pour son ajout au dépôt public.
+Tous les documents proposés aux visiteurs sont au format PDF : CV, tableau de synthèse et exports techniques. Les fichiers sources modifiables Word et Excel restent hors du site et du dépôt public. La génération vérifie le format PDF des liens documentaires locaux.
+
+Les liens du site pointent pour le moment vers le CV déjà public, `documents/CV_Donovan_Nguyen_Stage_BTS_SIO_SISR.pdf`. Le nouveau CV d’alternance a été préparé séparément en PDF pour validation. Son ajout au dépôt public nécessite un accord explicite avant de remplacer ces liens. Les documents déjà présents sont conservés pour ne pas casser leurs adresses.
 
 Le contenu a été préparé au 3 décembre 2026. Le stage Téléo est donc décrit comme en cours à cette date. Après la fin du stage, actualiser la fiche et le CV à partir du bilan réel. La formation suivante, le rythme et la date de disponibilité de l’alternance restent à préciser lorsqu’ils seront connus.
 

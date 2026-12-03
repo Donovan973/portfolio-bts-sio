@@ -44,7 +44,8 @@ Ces essais vérifient les mises en page du navigateur. Ils ne constituent pas un
 - Rendu de la page inspecté : pas de texte tronqué ni de débordement constaté.
 - Texte sélectionnable ; liens téléphone, courriel, LinkedIn et portfolio contrôlés.
 - Ouverture du PDF depuis l’aperçu du site et export par le navigateur effectués.
-- Anciens CV et documents de synthèse conservés dans le dépôt. Les liens de la branche continuent de viser le CV déjà public, dans l’attente de l’accord explicite pour ajouter les nouveaux PDF et Word au dépôt public.
+- Anciens CV et documents de synthèse conservés dans le dépôt. Les liens de la branche continuent de viser le CV déjà public, dans l’attente de l’accord explicite pour ajouter le nouveau PDF au dépôt public.
+- Tous les liens de téléchargement documentaire des pages visent des PDF. Les sources Word et Excel sont exclues du site et du dépôt public, conformément au choix de présentation.
 
 ## Aperçus
 
@@ -62,4 +63,4 @@ Ces essais vérifient les mises en page du navigateur. Ils ne constituent pas un
 
 ## Publication
 
-La version est préparée sur la branche `refonte-portfolio`. Les nouveaux CV et le tableau Excel restent des livrables privés en attente d’autorisation explicite pour leur ajout au dépôt public. L’aperçu de travail ne vaut pas publication sur GitHub Pages. La fusion et le contrôle du site public interviendront après validation.
+La version est préparée sur la branche `refonte-portfolio`. Le nouveau CV PDF reste un livrable privé en attente d’autorisation explicite pour son ajout au dépôt public. Les sources Word et Excel ne sont pas destinées aux visiteurs. L’aperçu de travail ne vaut pas publication sur GitHub Pages. La fusion et le contrôle du site public interviendront après validation.

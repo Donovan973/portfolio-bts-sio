@@ -331,6 +331,14 @@ def academic_page():
 
 
 def main():
+    # Les documents proposés aux visiteurs doivent rester au format PDF.
+    if Path(CV).suffix.lower() != '.pdf' or not (ROOT / CV).is_file():
+        raise ValueError('Le lien du CV doit viser un PDF présent dans le dépôt.')
+    for page in PAGES:
+        for doc in page['documents']:
+            parsed = urlparse(doc['href'])
+            if not parsed.scheme and Path(parsed.path).suffix.lower() != '.pdf':
+                raise ValueError(f"Document de téléchargement non PDF : {doc['href']}")
     home_page()
     for page in PAGES:
         project_page(page)
