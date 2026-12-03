@@ -1,0 +1,65 @@
+# Vérification de la refonte
+
+Contrôles effectués le 3 décembre 2026 sur la version de travail, avant publication.
+
+## Structure et contenus
+
+- 13 pages HTML, avec un titre et un seul titre principal par page.
+- 463 références internes contrôlées : aucun fichier ni fragment manquant.
+- Aucun identifiant dupliqué ou attribut ARIA faisant référence à un identifiant absent.
+- Conservation des neuf anciennes adresses de fiches et des sept ancres historiques de l’accueil.
+- Dix fiches de projets et réalisations : cinq projets sélectionnés et cinq fiches du dossier BTS.
+- Les 44 captures précédemment liées et les quatre PDF de preuves restent référencés. Deux captures du site Téléo complètent le dossier.
+- Les 12 entrées du sitemap correspondent à des pages existantes ; la page 404 est exclue de l’indexation.
+- Syntaxe JavaScript vérifiée avec `node --check script.js` ; génération Python exécutée avec succès.
+
+Les périodes et les formulations ont été relues en regard des sources disponibles. La planification Trello est datée 2025–2026. Le stage Téléo est en cours au 3 décembre 2026. La formation reste le BTS SIO SISR, promotion 2025–2027. La prochaine formation et le rythme d’alternance ne sont pas inventés.
+
+Les résultats Analytics non attribuables au portfolio sont présentés comme un exemple pédagogique. Les captures GLPI, les tests de sécurité et le scénario fictif ALTIS sont décrits dans leur périmètre. « Documenté » remplace les anciennes affirmations de validation pédagogique.
+
+## Navigation et interactions
+
+Essais dans Chrome sur l’aperçu du site, avec le préfixe de chemin `/portfolio-bts-sio/` :
+
+- Navigation entre l’accueil, une fiche technique et l’espace BTS.
+- Filtres : 5 projets pour « Tout voir », 1 en entreprise, 2 en systèmes, 2 en réseaux et 2 en sécurité.
+- Menu mobile : ouverture, fermeture par lien et par Échap, retour du focus au bouton.
+- Visionneuse : image et légende affichées, fermeture par Échap et retour du focus au lien d’origine.
+- Copie de l’adresse e-mail : message de succès affiché après l’écriture dans le presse-papiers.
+- Aucun message d’erreur provenant de l’application relevé pendant ces essais.
+
+## Affichage responsive et mode sans JavaScript
+
+Les mises en page ont été contrôlées dans des fenêtres intégrées de largeur 320, 390, 768 et 1024 pixels, ainsi que dans la fenêtre d’ordinateur de 1348 pixels. Les contrôles couvrent l’accueil, l’espace BTS et une fiche technique ; les pages Téléo, Linux et 404 ont également été vérifiées à 320 pixels.
+
+Aucun débordement horizontal du document n’a été relevé. Le tableau BTS possède son propre défilement horizontal. Le bandeau des plus petits écrans a été ajusté et vérifié après correction.
+
+Avec les scripts désactivés, la navigation et les cinq projets restent visibles. Les filtres et le bouton de copie sont masqués. Les captures et documents restent accessibles par leurs liens ordinaires. La préférence de réduction des animations est prise en compte dans la feuille de style.
+
+Ces essais vérifient les mises en page du navigateur. Ils ne constituent pas une certification sur tous les modèles de téléphones ou navigateurs, ni un audit complet d’accessibilité.
+
+## CV
+
+- Nouveau CV PDF d’une page A4, généré depuis la version Word correspondante et remis séparément en privé.
+- Rendu de la page inspecté : pas de texte tronqué ni de débordement constaté.
+- Texte sélectionnable ; liens téléphone, courriel, LinkedIn et portfolio contrôlés.
+- Ouverture du PDF depuis l’aperçu du site et export par le navigateur effectués.
+- Anciens CV et documents de synthèse conservés dans le dépôt. Les liens de la branche continuent de viser le CV déjà public, dans l’attente de l’accord explicite pour ajouter les nouveaux PDF et Word au dépôt public.
+
+## Aperçus
+
+### Accueil sur ordinateur
+
+![Accueil sur ordinateur](review/accueil-ordinateur.jpg)
+
+### Présentation des réalisations
+
+![Présentation des réalisations](review/realisations-ordinateur.jpg)
+
+### Accueil dans une fenêtre mobile
+
+![Accueil dans une fenêtre de 390 pixels](review/accueil-mobile.jpg)
+
+## Publication
+
+La version est préparée sur la branche `refonte-portfolio`. Les nouveaux CV et le tableau Excel restent des livrables privés en attente d’autorisation explicite pour leur ajout au dépôt public. L’aperçu de travail ne vaut pas publication sur GitHub Pages. La fusion et le contrôle du site public interviendront après validation.

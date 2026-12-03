@@ -1,240 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projet Fil Rouge SISR - Déploiement et sécurisation web</title>
-  <link rel="stylesheet" href="../style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1c">
+  <title>Déployer une application web et durcir son serveur | Donovan Nguyen Van-Danh</title>
+  <meta name="description" content="Un serveur Debian, une application PHP et une base MariaDB pour relier déploiement, droits d’accès et analyse de vulnérabilités en laboratoire.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Donovan Nguyen Van-Danh · Portfolio">
+  <meta property="og:title" content="Déployer une application web et durcir son serveur | Donovan Nguyen Van-Danh">
+  <meta property="og:description" content="Un serveur Debian, une application PHP et une base MariaDB pour relier déploiement, droits d’accès et analyse de vulnérabilités en laboratoire.">
+  <meta property="og:url" content="https://donovanngvd.github.io/portfolio-bts-sio/projets/filrouge-sisr.html">
+  <link rel="canonical" href="https://donovanngvd.github.io/portfolio-bts-sio/projets/filrouge-sisr.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../script.js" defer></script>
+  
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="../index.html" class="logo">Donovan <span>Nguyen Van-Danh</span></a>
-      <nav class="nav-links">
-        <a href="../index.html#accueil">Accueil</a>
-        <a href="../index.html#competences">Compétences</a>
-        <a href="../index.html#projets">Projets</a>
-        <a href="../index.html#synthese">Tableau de synthèse</a>
-        <a href="../index.html#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
 
-  <main>
-    <section class="project-detail">
-      <div class="container">
-        <a href="../index.html" class="btn btn-secondary">← Retour au portfolio</a>
-
-        <div class="badge">Projet technique • SISR • 2026</div>
-
-        <h1>Déploiement et sécurisation d’une application web</h1>
-
-        <div class="detail-card">
-          <h2>Présentation du projet</h2>
-          <p>
-            Ce projet fil rouge avait pour objectif de mettre en place une petite application web permettant
-            de poster et d’afficher des commentaires, puis de l’héberger sur une machine virtuelle Debian.
-          </p>
-          <p>
-            Le travail portait également sur l’observation de vulnérabilités comme l’injection SQL, le XSS
-            ou l’absence de chiffrement HTTPS, puis sur la mise en place de mesures de durcissement côté infrastructure.
-          </p>
-        </div>
-
-        <div class="detail-card">
-          <h2>Environnement technique</h2>
-          <ul>
-            <li>VirtualBox pour la virtualisation</li>
-            <li>Debian 12 comme serveur</li>
-            <li>Apache pour le service web</li>
-            <li>PHP pour l’application</li>
-            <li>MariaDB pour la base de données</li>
-            <li>Réseau en bridge pour accéder au serveur depuis le réseau local</li>
-            <li>UFW, HTTPS/TLS et ModSecurity pour le durcissement</li>
-          </ul>
-        </div>
-
-        <div class="detail-card">
-          <h2>Démarche réalisée</h2>
-
-          <h3>1. Mise en place de la machine virtuelle</h3>
-          <p>
-            J’ai installé une VM Debian 12 en version minimale, configurée en réseau bridge afin de pouvoir
-            accéder au serveur depuis mon PC. L’administration s’est faite principalement en SSH.
-          </p>
-
-          <h3>2. Installation des services</h3>
-          <p>
-            J’ai installé Apache, PHP et MariaDB afin de disposer d’un environnement complet pour héberger
-            l’application web et stocker les commentaires dans une base de données.
-          </p>
-
-          <pre><code>sudo apt update
-sudo apt upgrade -y
-sudo apt install apache2 php php-mysql mariadb-server -y</code></pre>
-
-          <h3>3. Création de la base de données</h3>
-          <p>
-            Une base de données nommée <code>tp_comments</code> a été créée, avec une table <code>comments</code>
-            permettant d’enregistrer les messages postés par les utilisateurs.
-          </p>
-
-          <pre><code>CREATE DATABASE tp_comments CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
-CREATE TABLE comments (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  content TEXT NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);</code></pre>
-
-          <h3>4. Création d’un utilisateur MySQL limité</h3>
-          <p>
-            Pour appliquer le principe du moindre privilège, j’ai créé un utilisateur MySQL dédié à l’application,
-            avec uniquement les droits nécessaires pour lire et insérer des commentaires.
-          </p>
-
-          <pre><code>CREATE USER 'tpuser'@'localhost' IDENTIFIED BY '[MOT_DE_PASSE]';
-GRANT SELECT, INSERT ON tp_comments.* TO 'tpuser'@'localhost';
-FLUSH PRIVILEGES;</code></pre>
-
-          <h3>5. Déploiement de l’application</h3>
-          <p>
-            L’application a été placée dans le répertoire servi par Apache afin d’être accessible depuis un navigateur
-            sur le réseau local.
-          </p>
-
-          <pre><code>/var/www/html/tp-comments/
-├── index.html
-├── submit.php
-├── comments.php
-└── sql/init.sql</code></pre>
-
-          <h3>6. Observation des vulnérabilités</h3>
-          <p>
-            L’application étant volontairement vulnérable, j’ai observé plusieurs failles : injection SQL,
-            exécution de script XSS et absence de chiffrement lorsque le site était accessible en HTTP.
-          </p>
-
-          <h3>7. Durcissement de l’infrastructure</h3>
-          <p>
-            Pour réduire les risques côté infrastructure, j’ai mis en place un pare-feu UFW, activé HTTPS/TLS
-            et ajouté ModSecurity comme couche de filtrage au niveau d’Apache.
-          </p>
-
-          <pre><code>sudo ufw allow 22
-sudo ufw allow 80
-sudo ufw allow 443
-sudo ufw enable
-
-sudo a2enmod ssl
-sudo a2ensite default-ssl
-sudo systemctl reload apache2
-
-sudo apt install libapache2-mod-security2 -y
-sudo a2enmod security2
-sudo systemctl restart apache2</code></pre>
-        </div>
-
-        <div class="detail-card">
-          <h2>Captures et preuves</h2>
-          <p>
-            Les captures ci-dessous montrent les principales étapes du projet : installation des services,
-            base de données, application web, tests de vulnérabilités et sécurisation de l’infrastructure.
-          </p>
-
-          <div class="captures-grid">
-            <figure class="capture-card">
-              <a href="../captures/filrouge/apache-actif.png" target="_blank">
-                <img src="../captures/filrouge/apache-actif.png" alt="Service Apache actif">
-              </a>
-              <figcaption>Vérification du service Apache actif</figcaption>
-            </figure>
-
-            <figure class="capture-card">
-              <a href="../captures/filrouge/mariadb-actif.png" target="_blank">
-                <img src="../captures/filrouge/mariadb-actif.png" alt="Service MariaDB actif">
-              </a>
-              <figcaption>Vérification du service MariaDB actif</figcaption>
-            </figure>
-
-            <figure class="capture-card">
-              <a href="../captures/filrouge/base-donnees.png" target="_blank">
-                <img src="../captures/filrouge/base-donnees.png" alt="Base de données tp_comments">
-              </a>
-              <figcaption>Création de la base de données et de la table</figcaption>
-            </figure>
-
-            <figure class="capture-card">
-              <a href="../captures/filrouge/application-web.png" target="_blank">
-                <img src="../captures/filrouge/application-web.png" alt="Application web tp-comments">
-              </a>
-              <figcaption>Application web de commentaires accessible</figcaption>
-            </figure>
-
-            <figure class="capture-card">
-              <a href="../captures/filrouge/injection-sql.png" target="_blank">
-                <img src="../captures/filrouge/injection-sql.png" alt="Test d’injection SQL">
-              </a>
-              <figcaption>Observation d’une injection SQL</figcaption>
-            </figure>
-
-            <figure class="capture-card">
-              <a href="../captures/filrouge/xss.png" target="_blank">
-                <img src="../captures/filrouge/xss.png" alt="Test XSS">
-              </a>
-              <figcaption>Observation d’une faille XSS</figcaption>
-            </figure>
-
-            <figure class="capture-card">
-              <a href="../captures/filrouge/ufw-https.png" target="_blank">
-                <img src="../captures/filrouge/ufw-https.png" alt="Pare-feu UFW et HTTPS">
-              </a>
-              <figcaption>Activation du pare-feu UFW et du HTTPS</figcaption>
-            </figure>
-
-            <figure class="capture-card">
-              <a href="../captures/filrouge/modsecurity.png" target="_blank">
-                <img src="../captures/filrouge/modsecurity.png" alt="Module ModSecurity actif">
-              </a>
-              <figcaption>Activation de ModSecurity sur Apache</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <div class="detail-card">
-          <h2>Compétences travaillées</h2>
-          <ul>
-            <li>Administration d’un serveur Linux</li>
-            <li>Installation et configuration de services web</li>
-            <li>Déploiement d’une application PHP / MariaDB</li>
-            <li>Gestion des accès à une base de données</li>
-            <li>Analyse de vulnérabilités web</li>
-            <li>Durcissement d’une infrastructure avec UFW, HTTPS et ModSecurity</li>
-            <li>Documentation technique des actions réalisées</li>
-          </ul>
-        </div>
-
-        <div class="detail-card">
-          <h2>Conclusion</h2>
-          <p>
-            Ce projet m’a permis de mettre en pratique plusieurs compétences importantes de l’option SISR :
-            la mise en place d’un serveur, le déploiement d’un service web, la configuration d’une base de données
-            et la sécurisation de l’infrastructure.
-          </p>
-          <p>
-            Même si l’application restait volontairement vulnérable côté code, les mesures mises en place côté serveur
-            ont permis de réduire la surface d’attaque et de mieux comprendre le rôle de l’infrastructure dans la sécurité
-            d’un service web.
-          </p>
-        </div>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html" aria-label="Donovan Nguyen Van-Danh, accueil">
+          <span class="brand-mark" aria-hidden="true">DN</span><span class="brand-label">Donovan Nguyen</span>
+        </a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-controls="primary-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
+          <a href="../index.html#projets">Réalisations</a>
+          <a href="../index.html#competences">Compétences</a>
+          <a href="../index.html#parcours">Parcours</a>
+          <a href="../espace-bts.html">Espace BTS</a>
+          <a href="../index.html#contact">Contact</a>
+          <a class="button button-small" href="../documents/CV_Donovan_Nguyen_Stage_BTS_SIO_SISR.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Mon CV <span class="sr-only">au format PDF</span></a>
+        </nav>
       </div>
-    </section>
-  </main>
+    </header>
 
-  <footer>
-    <div class="container">
-      <p>© 2026 Donovan Nguyen Van-Danh - Portfolio BTS SIO</p>
-    </div>
-  </footer>
+    <main id="contenu">
+      <div class="page-hero"><div class="container">
+        <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true">/</span><a href="../index.html#projets">Réalisations</a><span aria-hidden="true">/</span><span aria-current="page">Déployer une application web et durcir son serveur</span></nav>
+        <p class="eyebrow">Projet de formation · Linux &amp; services web</p><h1>Déployer une application web et durcir son serveur</h1><p class="page-lead">Un serveur Debian, une application PHP et une base MariaDB pour relier déploiement, droits d’accès et analyse de vulnérabilités en laboratoire.</p>
+        <div class="page-meta"><span>2026</span><span>Travail de formation</span></div><ul class="tag-list" aria-label="Technologies et outils"><li class="tag">Debian 12</li><li class="tag">VirtualBox</li><li class="tag">Apache</li><li class="tag">PHP</li><li class="tag">MariaDB</li><li class="tag">SSH</li><li class="tag">UFW</li><li class="tag">HTTPS / TLS</li><li class="tag">ModSecurity</li></ul>
+      </div></div>
+      <div class="container project-body"><nav class="project-nav" aria-label="Sommaire du projet"><p>Dans cette réalisation</p><div><a href="#cadre">Le projet</a><a href="#environnement">Préparer le serveur et ses services</a><a href="#application">Relier l’application à sa base de données</a><a href="#observations">Observer les vulnérabilités dans le laboratoire</a><a href="#durcissement">Ajouter des protections au niveau du serveur</a><a href="#resultats">Résultats &amp; acquis</a><a href="#preuves">Captures &amp; preuves</a></div></nav>
+        <article class="project-article" aria-label="Détail de la réalisation">
+          <section class="project-facts" id="cadre"><h2>Le projet en quelques mots</h2><dl><dt>Le contexte</dt><dd>Projet fil rouge réalisé en formation, sur une machine virtuelle Debian 12. L’application de commentaires utilisée dans le TP comporte volontairement des vulnérabilités pour en observer les effets.</dd><dt>L’objectif</dt><dd>Installer une chaîne web fonctionnelle, comprendre ses points d’exposition et mettre en place plusieurs mesures de protection de l’infrastructure.</dd><dt>Mon rôle</dt><dd>J’ai préparé la machine virtuelle, installé les services, déployé l’application et documenté les tests ainsi que les configurations du serveur.</dd></dl></section>
+          <section class="prose-section" id="environnement"><h2>Préparer le serveur et ses services</h2><p>J’ai installé Debian 12 dans VirtualBox et configuré la machine en réseau bridge pour pouvoir l’administrer et joindre ses services depuis l’environnement de TP. L’accès SSH m’a permis de travailler à distance sur le serveur.</p><p>J’ai ensuite installé Apache, PHP et MariaDB, puis vérifié l’état des services. Cette première étape séparait les problèmes d’infrastructure des problèmes propres à l’application.</p></section><section class="prose-section" id="application"><h2>Relier l’application à sa base de données</h2><p>La base tp_comments contient la table des commentaires. L’application est placée dans le répertoire web tp-comments, avec une page d’accueil, un traitement d’envoi, un affichage des commentaires et un script SQL d’initialisation.</p><p>J’ai limité les droits du compte applicatif tpuser aux opérations SELECT et INSERT sur cette base. Ce choix réduit les actions autorisées à l’application sans corriger les défauts de son code.</p><pre><code>GRANT SELECT, INSERT ON tp_comments.* TO &#x27;tpuser&#x27;@&#x27;localhost&#x27;;</code></pre></section><section class="prose-section" id="observations"><h2>Observer les vulnérabilités dans le laboratoire</h2><p>Les essais sur cette application pédagogique ont permis d’observer une injection SQL et une injection de script XSS. Le fonctionnement en HTTP a également servi à comprendre l’exposition des échanges non chiffrés.</p><p>Les captures conservent ces observations dans le contexte du TP. Elles montrent pourquoi le traitement des entrées, les requêtes vers la base et l’affichage des données doivent aussi être sécurisés dans le code.</p></section><section class="prose-section" id="durcissement"><h2>Ajouter des protections au niveau du serveur</h2><p>J’ai configuré UFW pour les accès SSH, HTTP et HTTPS, activé la configuration SSL d’Apache et chargé le module ModSecurity. Les captures documentent ces étapes de configuration.</p><p>Le chiffrement des échanges, le filtrage réseau et le contrôle des requêtes répondent à des besoins différents. Le chargement de ModSecurity ne démontre pas à lui seul que toutes les attaques sont bloquées ; les vulnérabilités de l’application restent un sujet distinct du durcissement du serveur.</p></section>
+          <section class="prose-section outcome-box" id="resultats"><h2>Ce que j’ai réalisé</h2><ul><li>Une application PHP reliée à MariaDB et accessible dans l’environnement de TP.</li><li>Un compte de base de données limité aux opérations nécessaires à l’exercice.</li><li>Des observations documentées sur l’injection SQL, le XSS et les échanges HTTP.</li><li>Des configurations UFW, HTTPS et ModSecurity conservées en captures.</li></ul><h3>Ce que j’en retiens</h3><ul><li>Vérifier séparément le système, les services et l’application facilite le diagnostic.</li><li>Limiter les droits réduit l’exposition, mais ne remplace pas la correction du code.</li><li>Une mesure de sécurité doit être testée dans son périmètre avant d’en tirer une conclusion.</li></ul></section>
+          <section class="prose-section" id="preuves"><h2>Captures &amp; preuves</h2><p class="gallery-hint">Sélectionnez une capture pour l’agrandir.</p><div class="proof-grid"><figure class="proof"><a href="../captures/filrouge/apache-actif.png" data-lightbox data-caption="Vérification du service Apache après installation." aria-label="Agrandir : État du service Apache sur la machine Debian du TP"><img src="../captures/filrouge/apache-actif.png" alt="État du service Apache sur la machine Debian du TP" width="1000" height="1088" loading="lazy" decoding="async"></a><figcaption>Vérification du service Apache après installation.</figcaption></figure><figure class="proof"><a href="../captures/filrouge/mariadb-actif.png" data-lightbox data-caption="Vérification du service MariaDB." aria-label="Agrandir : État du service MariaDB sur la machine Debian du TP"><img src="../captures/filrouge/mariadb-actif.png" alt="État du service MariaDB sur la machine Debian du TP" width="1000" height="1088" loading="lazy" decoding="async"></a><figcaption>Vérification du service MariaDB.</figcaption></figure><figure class="proof"><a href="../captures/filrouge/base-donnees.png" data-lightbox data-caption="Préparation de la base de données de l’application de commentaires." aria-label="Agrandir : Base de données tp_comments utilisée par l’application"><img src="../captures/filrouge/base-donnees.png" alt="Base de données tp_comments utilisée par l’application" width="1000" height="1088" loading="lazy" decoding="async"></a><figcaption>Préparation de la base de données de l’application de commentaires.</figcaption></figure><figure class="proof"><a href="../captures/filrouge/application-web.png" data-lightbox data-caption="Application web déployée dans l’environnement de laboratoire." aria-label="Agrandir : Interface de l’application pédagogique de commentaires"><img src="../captures/filrouge/application-web.png" alt="Interface de l’application pédagogique de commentaires" width="1000" height="1088" loading="lazy" decoding="async"></a><figcaption>Application web déployée dans l’environnement de laboratoire.</figcaption></figure><figure class="proof"><a href="../captures/filrouge/injection-sql.png" data-lightbox data-caption="Essai d’injection SQL sur l’application volontairement vulnérable." aria-label="Agrandir : Observation d’une injection SQL dans l’application de TP"><img src="../captures/filrouge/injection-sql.png" alt="Observation d’une injection SQL dans l’application de TP" width="957" height="436" loading="lazy" decoding="async"></a><figcaption>Essai d’injection SQL sur l’application volontairement vulnérable.</figcaption></figure><figure class="proof"><a href="../captures/filrouge/xss.png" data-lightbox data-caption="Démonstration d’une vulnérabilité XSS dans le laboratoire." aria-label="Agrandir : Observation d’un script XSS dans l’application de TP"><img src="../captures/filrouge/xss.png" alt="Observation d’un script XSS dans l’application de TP" width="957" height="995" loading="lazy" decoding="async"></a><figcaption>Démonstration d’une vulnérabilité XSS dans le laboratoire.</figcaption></figure><figure class="proof"><a href="../captures/filrouge/ufw-https.png" data-lightbox data-caption="Configuration du filtrage réseau et du HTTPS." aria-label="Agrandir : Configuration du pare-feu UFW et du HTTPS sur le serveur"><img src="../captures/filrouge/ufw-https.png" alt="Configuration du pare-feu UFW et du HTTPS sur le serveur" width="1000" height="1088" loading="lazy" decoding="async"></a><figcaption>Configuration du filtrage réseau et du HTTPS.</figcaption></figure><figure class="proof"><a href="../captures/filrouge/modsecurity.png" data-lightbox data-caption="Module ModSecurity chargé dans Apache. Cette vérification ne constitue pas un test complet de ses règles." aria-label="Agrandir : Vérification du chargement du module ModSecurity dans Apache"><img src="../captures/filrouge/modsecurity.png" alt="Vérification du chargement du module ModSecurity dans Apache" width="1000" height="1088" loading="lazy" decoding="async"></a><figcaption>Module ModSecurity chargé dans Apache. Cette vérification ne constitue pas un test complet de ses règles.</figcaption></figure></div></section>
+          
+        </article>
+      </div>
+      <section class="section section-border"><div class="container"><div class="section-heading"><div><p class="eyebrow">Poursuivre la visite</p><h2>D’autres réalisations.</h2></div></div><div class="related-grid"><article class="related-card"><span class="eyebrow">Projet technique</span><h3><a href="tp-mitm.html">Comprendre une interception réseau</a></h3><a class="card-link" href="tp-mitm.html" aria-label="Consulter : Comprendre une interception réseau">Consulter la réalisation</a></article><article class="related-card"><span class="eyebrow">Projet technique</span><h3><a href="tp-active-directory.html">Construire un domaine Active Directory</a></h3><a class="card-link" href="tp-active-directory.html" aria-label="Consulter : Construire un domaine Active Directory">Consulter la réalisation</a></article><article class="related-card"><span class="eyebrow">Réalisation BTS</span><h3><a href="c7-gestion-incidents-glpi.html">Documenter des demandes et incidents dans GLPI</a></h3><a class="card-link" href="c7-gestion-incidents-glpi.html" aria-label="Consulter : Documenter des demandes et incidents dans GLPI">Consulter la réalisation</a></article></div><div class="button-row" style="margin-top:32px"><a class="button" href="../index.html#projets">Toutes les réalisations</a><a class="button" href="../espace-bts.html">Espace BTS</a></div></div></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Donovan Nguyen Van-Danh · BTS SIO SISR</p>
+        <nav class="footer-links" aria-label="Liens de pied de page">
+          <a href="https://www.linkedin.com/in/donovan-nguyen-van-danh">LinkedIn</a><a href="https://github.com/donovanngvd">GitHub</a><a href="../espace-bts.html">Espace BTS</a>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog class="image-viewer" id="image-viewer" aria-labelledby="viewer-title">
+      <div class="viewer-toolbar"><p id="viewer-title">Capture du projet</p><button class="button button-small viewer-close" data-viewer-close type="button" autofocus>Fermer</button></div>
+      <figure><img data-viewer-image alt=""><figcaption id="viewer-caption" data-viewer-caption></figcaption></figure>
+    </dialog>
 </body>
 </html>
