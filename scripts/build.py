@@ -30,6 +30,7 @@ def icon(name):
         "shield": '<path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z"/><path d="m8 12 3 3 5-6"/>',
         "support": '<path d="M4 13v-2a8 8 0 0 1 16 0v2M20 17v2a2 2 0 0 1-2 2h-4"/><rect x="2" y="11" width="4" height="7" rx="2"/><rect x="18" y="11" width="4" height="7" rx="2"/>',
         "copy": '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/>',
+        "zoom": '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4M10.5 8v5M8 10.5h5"/>',
     }
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[name] + '</svg>'
 
@@ -196,14 +197,19 @@ def home_page():
             <p class="hero-description">Étudiant en deuxième année de BTS SIO SISR à l’EFREI, j’apprends en configurant, en testant et en documentant. Voici les projets et les expériences qui construisent mon parcours.</p>
             <div class="button-row"><a class="button button-primary" href="#projets">Explorer mes réalisations</a><a class="button" href="{CV}">{icon('download')}Consulter mon CV</a></div>
           </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="orbital"></div><div class="orbit-axis"></div><div class="orbit-axis"></div>
-            <div class="identity-tile"><div><span class="identity-initials">DN</span><span class="identity-caption">SIO · SISR</span></div></div>
-            <div class="orbit-label systems"><small>Systèmes</small><span>Linux &amp; Windows</span></div>
-            <div class="orbit-label networks"><small>Réseaux</small><span>IP · DNS · VLAN</span></div>
-            <div class="orbit-label security"><small>Sécurité</small><span>Observer &amp; comprendre</span></div>
-            <span class="art-caption">CONFIGURER · TESTER · DOCUMENTER</span>
-          </div>
+          <aside class="hero-project" aria-labelledby="hero-project-title">
+            <div class="hero-project-kicker"><p class="eyebrow">Projet de formation</p>{icon('server')}</div>
+            <h2 id="hero-project-title">Un domaine Windows<br><span>configuré et testé.</span></h2>
+            <p class="hero-project-description">Comptes utilisateurs, stratégies de groupe et DNS.</p>
+            <figure class="hero-proof">
+              <a class="hero-proof-link" href="captures/active-directory/ou-utilisateurs.png" data-lightbox data-caption="Organisation des comptes du domaine efrei.local dans mon environnement de TP Active Directory." aria-label="Agrandir la capture de mon TP Active Directory">
+                <span class="hero-proof-viewport"><img src="assets/images/active-directory.webp" alt="Console Active Directory du domaine efrei.local, avec les unités d’organisation et les utilisateurs du TP." width="941" height="610" fetchpriority="high" decoding="async"></span>
+                <span class="hero-proof-zoom">{icon('zoom')}<span>Agrandir</span></span>
+              </a>
+              <figcaption>Extrait de mon TP · Domaine <span>efrei.local</span></figcaption>
+            </figure>
+            <a class="hero-project-link" href="projets/tp-active-directory.html">Découvrir le projet</a>
+          </aside>
         </div>
         <div class="profile-strip">
           <div class="profile-fact"><strong>BTS SIO · option SISR</strong><span>EFREI · Promotion 2025–2027</span></div>
@@ -249,7 +255,7 @@ def home_page():
         </div>
       </section>
     </main>'''
-    write("index.html", document("Donovan Nguyen Van-Danh | Portfolio Systèmes & Réseaux", "Étudiant en BTS SIO SISR à l’EFREI, Donovan Nguyen Van-Danh présente ses projets systèmes, réseaux et sécurité, et recherche une alternance après le BTS.", body, "index.html", home=True))
+    write("index.html", document("Donovan Nguyen Van-Danh | Portfolio Systèmes & Réseaux", "Étudiant en BTS SIO SISR à l’EFREI, Donovan Nguyen Van-Danh présente ses projets systèmes, réseaux et sécurité, et recherche une alternance après le BTS.", body, "index.html", home=True, lightbox=True))
 
 
 def project_page(page):

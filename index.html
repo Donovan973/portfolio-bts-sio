@@ -48,14 +48,19 @@
             <p class="hero-description">Étudiant en deuxième année de BTS SIO SISR à l’EFREI, j’apprends en configurant, en testant et en documentant. Voici les projets et les expériences qui construisent mon parcours.</p>
             <div class="button-row"><a class="button button-primary" href="#projets">Explorer mes réalisations</a><a class="button" href="documents/CV_Donovan_Nguyen_Alternance.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Consulter mon CV</a></div>
           </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="orbital"></div><div class="orbit-axis"></div><div class="orbit-axis"></div>
-            <div class="identity-tile"><div><span class="identity-initials">DN</span><span class="identity-caption">SIO · SISR</span></div></div>
-            <div class="orbit-label systems"><small>Systèmes</small><span>Linux &amp; Windows</span></div>
-            <div class="orbit-label networks"><small>Réseaux</small><span>IP · DNS · VLAN</span></div>
-            <div class="orbit-label security"><small>Sécurité</small><span>Observer &amp; comprendre</span></div>
-            <span class="art-caption">CONFIGURER · TESTER · DOCUMENTER</span>
-          </div>
+          <aside class="hero-project" aria-labelledby="hero-project-title">
+            <div class="hero-project-kicker"><p class="eyebrow">Projet de formation</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></div>
+            <h2 id="hero-project-title">Un domaine Windows<br><span>configuré et testé.</span></h2>
+            <p class="hero-project-description">Comptes utilisateurs, stratégies de groupe et DNS.</p>
+            <figure class="hero-proof">
+              <a class="hero-proof-link" href="captures/active-directory/ou-utilisateurs.png" data-lightbox data-caption="Organisation des comptes du domaine efrei.local dans mon environnement de TP Active Directory." aria-label="Agrandir la capture de mon TP Active Directory">
+                <span class="hero-proof-viewport"><img src="assets/images/active-directory.webp" alt="Console Active Directory du domaine efrei.local, avec les unités d’organisation et les utilisateurs du TP." width="941" height="610" fetchpriority="high" decoding="async"></span>
+                <span class="hero-proof-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4M10.5 8v5M8 10.5h5"/></svg><span>Agrandir</span></span>
+              </a>
+              <figcaption>Extrait de mon TP · Domaine <span>efrei.local</span></figcaption>
+            </figure>
+            <a class="hero-project-link" href="projets/tp-active-directory.html">Découvrir le projet</a>
+          </aside>
         </div>
         <div class="profile-strip">
           <div class="profile-fact"><strong>BTS SIO · option SISR</strong><span>EFREI · Promotion 2025–2027</span></div>
@@ -161,5 +166,9 @@
       </div>
     </footer>
 
+    <dialog class="image-viewer" id="image-viewer" aria-labelledby="viewer-title">
+      <div class="viewer-toolbar"><p id="viewer-title">Capture du projet</p><button class="button button-small viewer-close" data-viewer-close type="button" autofocus>Fermer</button></div>
+      <figure><img data-viewer-image alt=""><figcaption id="viewer-caption" data-viewer-caption></figcaption></figure>
+    </dialog>
 </body>
 </html>
