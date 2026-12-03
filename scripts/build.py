@@ -11,8 +11,8 @@ BASE = "https://donovanngvd.github.io/portfolio-bts-sio/"
 EMAIL = "donovan.nguyen-van-danh@efrei.net"
 LINKEDIN = "https://www.linkedin.com/in/donovan-nguyen-van-danh"
 GITHUB = "https://github.com/donovanngvd"
-# Le nouveau CV reste un livrable privé jusqu’à accord explicite pour le dépôt public.
-CV = "documents/CV_Donovan_Nguyen_Stage_BTS_SIO_SISR.pdf"
+# CV validé pour la recherche d’alternance après le BTS.
+CV = "documents/CV_Donovan_Nguyen_Alternance.pdf"
 PAGES = json.loads((ROOT / "data/project-pages.json").read_text(encoding="utf-8"))
 BY_SLUG = {page["slug"]: page for page in PAGES}
 

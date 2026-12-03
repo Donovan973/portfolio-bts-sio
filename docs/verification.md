@@ -40,11 +40,12 @@ Ces essais vérifient les mises en page du navigateur. Ils ne constituent pas un
 
 ## CV
 
-- Nouveau CV PDF d’une page A4, généré depuis la version Word correspondante et remis séparément en privé.
+- CV PDF d’une page A4, recomposé avec une entrée distincte par employeur et une rubrique propre à l’expérience chez McDonald’s.
+- Version finale relue et validée par le propriétaire avant autorisation de publication le 3 décembre 2026.
 - Rendu de la page inspecté : pas de texte tronqué ni de débordement constaté.
 - Texte sélectionnable ; liens téléphone, courriel, LinkedIn et portfolio contrôlés.
-- Ouverture du PDF depuis l’aperçu du site et export par le navigateur effectués.
-- Anciens CV et documents de synthèse conservés dans le dépôt. Les liens de la branche continuent de viser le CV déjà public, dans l’attente de l’accord explicite pour ajouter le nouveau PDF au dépôt public.
+- Tous les liens de CV visent `documents/CV_Donovan_Nguyen_Alternance.pdf`. Les deux anciennes adresses de CV servent des copies identiques de la version validée pour éviter les liens obsolètes.
+- Empreinte SHA-256 du PDF validé et de ses deux alias : `dde93efd61157c76268b13632ab3aec9a13c90b82eed961ccdfffe09248b5792`.
 - Tous les liens de téléchargement documentaire des pages visent des PDF. Les sources Word et Excel sont exclues du site et du dépôt public, conformément au choix de présentation.
 
 ## Aperçus
@@ -63,4 +64,4 @@ Ces essais vérifient les mises en page du navigateur. Ils ne constituent pas un
 
 ## Publication
 
-La version est préparée sur la branche `refonte-portfolio`. Le nouveau CV PDF reste un livrable privé en attente d’autorisation explicite pour son ajout au dépôt public. Les sources Word et Excel ne sont pas destinées aux visiteurs. L’aperçu de travail ne vaut pas publication sur GitHub Pages. La fusion et le contrôle du site public interviendront après validation.
+L’ajout du CV au dépôt public et la mise en ligne de la refonte ont été explicitement autorisés le 3 décembre 2026. La version est préparée sur la branche `refonte-portfolio` pour fusion vers `main`, puis déploiement par GitHub Pages. Les sources Word et Excel ne sont pas destinées aux visiteurs. Le succès de la publication doit être confirmé par le déploiement associé au commit de fusion et le contrôle du site public.
