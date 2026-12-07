@@ -9,7 +9,7 @@ Portfolio statique de BTS SIO, option SISR, orienté vers une recherche d’alte
 - `projets/` : dix fiches détaillées, dont le stage chez Téléo Group.
 - `data/project-pages.json` : contenus des fiches, captures et documents associés.
 - `assets/site.css` : styles partagés et adaptations aux petits écrans.
-- `script.js` : menu, filtres, agrandissement des captures et copie de l’adresse e-mail.
+- `script.js` : menu, filtres, agrandissement des captures, copie de l’adresse e-mail et sommaire des fiches qui suit la lecture.
 - `documents/` : CV d’alternance validé et documents PDF du BTS.
 - `captures/` : preuves techniques d’origine.
 - `scripts/build.py` : génération des pages HTML avec la bibliothèque standard de Python.
@@ -57,7 +57,7 @@ La publication se fait par fusion de la branche `refonte-portfolio` vers `main`,
 ## Comportements prévus
 
 - Sans JavaScript, la navigation, tous les projets, les documents et les images restent accessibles.
-- Avec JavaScript, le menu mobile, les filtres et la visionneuse améliorent la navigation.
+- Avec JavaScript, le menu mobile, les filtres, la visionneuse et le sommaire actif des fiches améliorent la navigation.
 - La préférence système de réduction des animations est respectée.
 - Aucun formulaire serveur, traceur d’audience ou service tiers n’est chargé par le portfolio.
 

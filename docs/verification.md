@@ -48,6 +48,19 @@ Ces essais vérifient les mises en page du navigateur. Ils ne constituent pas un
 - Empreinte SHA-256 du PDF validé et de ses deux alias : `dde93efd61157c76268b13632ab3aec9a13c90b82eed961ccdfffe09248b5792`.
 - Tous les liens de téléchargement documentaire des pages visent des PDF. Les sources Word et Excel sont exclues du site et du dépôt public, conformément au choix de présentation.
 
+## Améliorations du 7 décembre 2026
+
+- Accessibilité : les noms accessibles des liens reprennent désormais leur texte visible (marque, « Découvrir le projet », « Consulter la réalisation », « Voir la fiche »). Le bloc de code des fiches revient à la ligne au lieu de défiler sur mobile.
+- Audit automatique axe-core 4 (règles WCAG 2.0 à 2.2 A/AA et bonnes pratiques) sur les 13 pages, à 1440 et 390 pixels de large : aucune violation, aucun débordement horizontal.
+- 456 références internes (liens, images, ancres) contrôlées : aucun fichier ni fragment manquant, aucun identifiant dupliqué.
+- Sommaire des fiches : la section en cours de lecture est signalée (`aria-current`). Le double décalage de défilement vers les ancres a été supprimé : une section ciblée s’affiche juste sous l’en-tête.
+- Réalisations liées : grille sans colonne vide, avec le résumé de chaque fiche.
+- Compétences de l’accueil : outils associés à chaque domaine, tous repris des fiches et du parcours.
+- Espace BTS : les quatre exports GLPI (C1, C7) rejoignent les documents, avec la taille de chaque PDF, également indiquée sur les fiches.
+- Le message de repli de la copie d’adresse vouvoie le visiteur, comme le reste du site.
+
+Ces contrôles automatiques ne remplacent pas un audit d’accessibilité manuel complet.
+
 ## Aperçus
 
 ### Accueil sur ordinateur
