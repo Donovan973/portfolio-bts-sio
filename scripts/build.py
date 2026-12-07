@@ -67,6 +67,14 @@ def image_dimensions(path):
     raise ValueError(f"Dimensions de l’image non reconnues : {path}")
 
 
+def file_size(path):
+    """Taille lisible d’un document local, affichée avant le téléchargement."""
+    size = (ROOT / path).stat().st_size
+    if size >= 1024 * 1024:
+        return f"{size / (1024 * 1024):.1f} Mo".replace(".", ",")
+    return f"{max(1, round(size / 1024))} Ko"
+
+
 def proof_image(image):
     width, height = image_dimensions(image['src'])
     return f'<figure class="proof"><a href="../{e(image["src"])}" data-lightbox data-caption="{e(image["caption"])}" aria-label="Agrandir : {e(image["alt"])}"><img src="../{e(image["src"])}" alt="{e(image["alt"])}" width="{width}" height="{height}" loading="lazy" decoding="async"></a><figcaption>{e(image["caption"])}</figcaption></figure>'
@@ -80,8 +88,8 @@ def header(prefix="", home=False, academic=False):
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="{prefix + home_url if not home else home_url}" aria-label="Donovan Nguyen Van-Danh, accueil">
-          <span class="brand-mark" aria-hidden="true">DN</span><span class="brand-label">Donovan Nguyen</span>
+        <a class="brand" href="{prefix + home_url if not home else home_url}">
+          <span class="brand-mark" aria-hidden="true">DN</span><span class="brand-label">Donovan Nguyen</span><span class="sr-only"> Van-Danh, accueil</span>
         </a>
         <button class="menu-toggle" type="button" data-menu-toggle aria-controls="primary-nav" aria-expanded="false">{icon('menu')}<span>Menu</span></button>
         <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
@@ -203,7 +211,7 @@ def project_card(slug, kicker, title, description, tools, categories, visual, fe
         <h3><a href="projets/{slug}.html">{title}</a></h3>
         <p>{description}</p>
         {tags(tools)}
-        <a class="card-link" href="projets/{slug}.html" aria-label="Découvrir le projet : {e(title)}">Découvrir le projet</a>
+        <a class="card-link" href="projets/{slug}.html">Découvrir le projet<span class="sr-only"> : {e(title)}</span></a>
       </div>
     </article>'''
 
@@ -216,13 +224,14 @@ def home_page():
     network = project_card("tp-packet-tracer", "Laboratoire · Réseaux", "Des réseaux qui communiquent", "Construire des topologies, configurer DHCP et DNS, segmenter avec des VLAN et vérifier les échanges entre les machines.", ["Cisco Packet Tracer", "VLAN", "Routage"], "reseaux", '<img src="assets/images/reseau.webp" alt="" width="1200" height="629" loading="lazy">')
     packet = '<div class="packet-preview"><div class="packet-labels"><span>HTTP · échanges en clair</span><span>TLS · échanges chiffrés</span></div><img src="assets/images/mitm.webp" alt="" width="1200" height="179" loading="lazy"></div>'
     mitm = project_card("tp-mitm", "Laboratoire · Sécurité", "Voir ce que le réseau révèle", "Observer une interception dans un environnement de TP et comparer ce qui est visible dans les échanges HTTP et HTTPS.", ["Wireshark", "ARP", "HTTP / TLS"], "securite reseaux", packet)
+    # Les outils listés sont tous repris des fiches de projets et du parcours.
     skills = [
-        ("server", "Administrer des systèmes", "Linux et Windows Server, machines virtuelles, comptes, droits et services. Je m’appuie sur des configurations testées et documentées.", "tp-active-directory", "Voir mon laboratoire Active Directory"),
-        ("network", "Faire communiquer les équipements", "Adressage IP, DNS, DHCP, routage et VLAN. J’utilise Packet Tracer pour construire les topologies et vérifier la connectivité.", "tp-packet-tracer", "Explorer les travaux réseau"),
-        ("shield", "Comprendre les risques", "Analyse de trafic, principes de filtrage et chiffrement des échanges. Des mises en pratique en laboratoire pour comprendre les limites de chaque protection.", "tp-mitm", "Lire l’analyse HTTP et HTTPS"),
-        ("support", "Accompagner et documenter", "Support Windows, qualification des demandes avec GLPI et restitution des manipulations. Mes stages complètent ces acquis au contact des utilisateurs.", "c7-gestion-incidents-glpi", "Consulter les preuves GLPI"),
+        ("server", "Administrer des systèmes", "Linux et Windows Server, machines virtuelles, comptes, droits et services. Je m’appuie sur des configurations testées et documentées.", ["Windows Server 2019", "Active Directory", "GPO", "IIS", "Debian 12", "Apache / MariaDB", "VirtualBox"], "tp-active-directory", "Voir mon laboratoire Active Directory"),
+        ("network", "Faire communiquer les équipements", "Adressage IP, DNS, DHCP, routage et VLAN. J’utilise Packet Tracer pour construire les topologies et vérifier la connectivité.", ["Cisco Packet Tracer", "Routage IPv4", "DHCP", "DNS", "VLAN / 802.1Q", "WPA2-Entreprise / RADIUS"], "tp-packet-tracer", "Explorer les travaux réseau"),
+        ("shield", "Comprendre les risques", "Analyse de trafic, principes de filtrage et chiffrement des échanges. Des mises en pratique en laboratoire pour comprendre les limites de chaque protection.", ["Wireshark", "ARP", "HTTPS / TLS", "UFW", "ModSecurity"], "tp-mitm", "Lire l’analyse HTTP et HTTPS"),
+        ("support", "Accompagner et documenter", "Support Windows, qualification des demandes avec GLPI et restitution des manipulations. Mes stages complètent ces acquis au contact des utilisateurs.", ["GLPI", "Support Windows N1", "Gestion des demandes", "Trello"], "c7-gestion-incidents-glpi", "Consulter les preuves GLPI"),
     ]
-    skill_html = ''.join(f'<div class="skill-row"><div class="skill-icon">{icon(i)}</div><div><h3>{e(t)}</h3><p>{e(p)}</p><a href="projets/{slug}.html">{e(link)}</a></div></div>' for i, t, p, slug, link in skills)
+    skill_html = ''.join(f'<div class="skill-row"><div class="skill-icon">{icon(i)}</div><div><h3>{e(t)}</h3><p>{e(p)}</p>{tags(tools)}<a href="projets/{slug}.html">{e(link)}</a></div></div>' for i, t, p, tools, slug, link in skills)
     body = f'''
     <main id="contenu">
       <section class="hero container" id="accueil" aria-labelledby="hero-title">
@@ -245,7 +254,7 @@ def home_page():
               </a>
               <figcaption>Extrait de mon TP · Domaine <span>efrei.local</span></figcaption>
             </figure>
-            <a class="hero-project-link" href="projets/tp-active-directory.html">Découvrir le projet</a>
+            <a class="hero-project-link" href="projets/tp-active-directory.html">Découvrir le projet<span class="sr-only"> : Construire un domaine Active Directory</span></a>
           </aside>
         </div>
         <div class="profile-strip">
@@ -315,14 +324,14 @@ def project_page(page):
     for doc in page["documents"]:
         external = urlparse(doc["href"]).scheme in ("http", "https")
         href = doc["href"] if external else "../" + doc["href"]
-        suffix = ' <span class="muted">(PDF)</span>' if href.lower().endswith('.pdf') and 'pdf' not in doc['label'].lower() else ''
+        suffix = f' <span class="muted">(PDF, {file_size(doc["href"])})</span>' if not external and href.lower().endswith('.pdf') else ''
         docs.append(f'<a class="button" href="{e(href)}">{e(doc["label"])}{suffix}</a>')
     documents = '<section class="prose-section" id="documents"><h2>Liens &amp; documents</h2><div class="download-list">' + ''.join(docs) + '</div></section>' if docs else ''
     related = []
     for other_slug in page["related"]:
         other = BY_SLUG[other_slug]
         label = "Réalisation BTS" if other["kind"] == "evidence" else "Projet technique"
-        related.append(f'<article class="related-card"><span class="eyebrow">{label}</span><h3><a href="{other_slug}.html">{e(other["title"])}</a></h3><a class="card-link" href="{other_slug}.html" aria-label="Consulter : {e(other["title"])}">Consulter la réalisation</a></article>')
+        related.append(f'<article class="related-card"><span class="eyebrow">{label}</span><h3><a href="{other_slug}.html">{e(other["title"])}</a></h3><p>{e(other["lead"])}</p><a class="card-link" href="{other_slug}.html">Consulter la réalisation<span class="sr-only"> : {e(other["title"])}</span></a></article>')
     context_label = "Stage en entreprise" if is_teleo else "Travail de formation"
     extra_meta = '<span>En cours au 3 décembre 2026</span>' if is_teleo else ''
     body = f'''
@@ -356,9 +365,18 @@ def academic_page():
     ]
     rows = []
     table_rows = []
+    # Tous les PDF de preuves rattachés aux fiches, pour que « Tous les documents » soit exhaustif.
+    exports = []
+    for slug, code, _label, _evidence in evidence_info:
+        for doc in BY_SLUG[slug]["documents"]:
+            if urlparse(doc["href"]).scheme:
+                continue
+            name = doc["label"].removeprefix("Consulter ").removeprefix("le ").removeprefix("l’")
+            exports.append(f'<li><a href="{e(doc["href"])}">{e(name[:1].upper() + name[1:])}</a><span class="muted">{code} · PDF, {file_size(doc["href"])}</span></li>')
+    exports_card = f'<article class="download-card download-card-wide"><h3>Exports techniques</h3><p>Les exports GLPI conservés comme preuves des fiches C1 et C7.</p><ul class="file-list">{"".join(exports)}</ul></article>' if exports else ''
     for slug, code, label, evidence in evidence_info:
         page = BY_SLUG[slug]
-        rows.append(f'<article class="evidence-row"><span class="evidence-code">{code}</span><div><h2><a href="projets/{slug}.html">{e(page["title"])}</a></h2><p>{e(page["lead"])}</p><p class="evidence-meta">{e(evidence)} · {e(page["date"])}</p></div><a class="button button-small" href="projets/{slug}.html" aria-label="Voir la fiche {code}">Voir la fiche</a></article>')
+        rows.append(f'<article class="evidence-row"><span class="evidence-code">{code}</span><div><h2><a href="projets/{slug}.html">{e(page["title"])}</a></h2><p>{e(page["lead"])}</p><p class="evidence-meta">{e(evidence)} · {e(page["date"])}</p></div><a class="button button-small" href="projets/{slug}.html">Voir la fiche<span class="sr-only"> {code}</span></a></article>')
         table_rows.append(f'<tr><td>{code}</td><td><a href="projets/{slug}.html">{e(label)}</a></td><td>{e(page["date"])}</td><td class="evidence-state">Documenté</td></tr>')
     body = f'''
     <main id="contenu">
@@ -367,7 +385,7 @@ def academic_page():
         <section class="academic-intro" aria-label="Présentation de l’espace BTS"><p>Les fiches ci-dessous reprennent les repères du tableau de synthèse fourni. Elles présentent le contexte, les actions réalisées et la portée des captures disponibles. Le statut « Documenté » indique la présence de preuves ; il ne constitue pas une validation pédagogique.</p><div class="button-row"><a class="button button-primary" href="documents/tableau-synthese-officiel.pdf">{icon('download')}Tableau de synthèse (PDF)</a><a class="button" href="#documents">Tous les documents</a><a class="button" href="index.html#projets">Projets techniques</a></div></section>
         <section class="evidence-list" aria-label="Fiches de réalisations du BTS">{''.join(rows)}</section>
         <section aria-labelledby="summary-title"><div class="section-heading"><div><p class="eyebrow">Vue d’ensemble</p><h2 id="summary-title">Les repères du dossier.</h2></div></div><div class="table-scroll" role="region" aria-label="Tableau des réalisations, défilement horizontal possible" tabindex="0"><table class="summary-table"><caption>Correspondances reprises du tableau de synthèse</caption><thead><tr><th scope="col">Repère</th><th scope="col">Compétence associée</th><th scope="col">Période</th><th scope="col">Dossier</th></tr></thead><tbody>{''.join(table_rows)}</tbody></table></div></section>
-        <section class="section" id="documents" aria-labelledby="documents-title"><div class="section-heading"><div><p class="eyebrow">À consulter ou télécharger</p><h2 id="documents-title">Les documents utiles.</h2></div></div><div class="academic-downloads"><article class="download-card"><h3>Tableau de synthèse</h3><p>Le document de référence fourni pour le BTS, conservé dans son format PDF.</p><div class="button-row"><a class="button" href="documents/tableau-synthese-officiel.pdf">Ouvrir le PDF</a></div></article><article class="download-card"><h3>Mon CV</h3><p>Retrouvez ma formation, mes expériences et mes coordonnées dans ce document.</p><div class="button-row"><a class="button" href="{CV}">Consulter le CV (PDF)</a></div></article></div></section>
+        <section class="section" id="documents" aria-labelledby="documents-title"><div class="section-heading"><div><p class="eyebrow">À consulter ou télécharger</p><h2 id="documents-title">Les documents utiles.</h2></div></div><div class="academic-downloads"><article class="download-card"><h3>Tableau de synthèse</h3><p>Le document de référence fourni pour le BTS, conservé dans son format PDF.</p><div class="button-row"><a class="button" href="documents/tableau-synthese-officiel.pdf">Ouvrir le PDF <span class="muted">({file_size("documents/tableau-synthese-officiel.pdf")})</span></a></div></article><article class="download-card"><h3>Mon CV</h3><p>Retrouvez ma formation, mes expériences et mes coordonnées dans ce document.</p><div class="button-row"><a class="button" href="{CV}">Consulter le CV <span class="muted">(PDF, {file_size(CV)})</span></a></div></article>{exports_card}</div></section>
       </div>
     </main>'''
     write("espace-bts.html", document("Espace BTS SIO SISR | Donovan Nguyen Van-Danh", "Fiches de réalisations BTS SIO SISR, preuves GLPI, publication web, planification, services informatiques et tableau de synthèse de Donovan Nguyen Van-Danh.", body, "espace-bts.html", academic=True))
