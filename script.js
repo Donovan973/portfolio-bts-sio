@@ -203,7 +203,7 @@
           await navigator.clipboard.writeText(email);
           if (status) status.textContent = "Adresse e-mail copiée.";
         } catch {
-          if (status) status.textContent = "Sélectionne l’adresse pour la copier.";
+          if (status) status.textContent = "Sélectionnez l’adresse pour la copier.";
         } finally {
           copying = false;
           button.removeAttribute("aria-busy");
@@ -212,11 +212,59 @@
     });
   }
 
+  // Sommaire des fiches : signale la section en cours de lecture.
+  function initSectionNav() {
+    const nav = document.querySelector(".project-nav");
+    if (!nav) return;
+
+    const entries = Array.from(nav.querySelectorAll('a[href^="#"]'))
+      .map((link) => ({ link, target: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
+      .filter((entry) => entry.target);
+    if (!entries.length) return;
+
+    let current = null;
+    let pending = false;
+
+    const update = () => {
+      pending = false;
+      // Une section devient active lorsqu’elle atteint le haut de l’écran, sous l’en-tête fixe.
+      const header = document.querySelector(".site-header");
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const offset = Math.max(header ? header.offsetHeight : 0, padding) + 40;
+      let active = null;
+      entries.forEach((entry) => {
+        if (entry.target.getBoundingClientRect().top <= offset) active = entry;
+      });
+      const last = entries[entries.length - 1];
+      const lastBottom = last.target.getBoundingClientRect().bottom;
+      if (active && lastBottom <= window.innerHeight && window.innerHeight + window.scrollY
+        >= document.documentElement.scrollHeight - 2) {
+        active = last;
+      }
+      if (active === current) return;
+      if (current) current.link.removeAttribute("aria-current");
+      if (active) active.link.setAttribute("aria-current", "true");
+      current = active;
+    };
+
+    const schedule = () => {
+      if (pending) return;
+      pending = true;
+      window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
+    update();
+  }
+
   function init() {
     initMenu();
     initFilters();
     initLightbox();
     initEmailCopy();
+    initSectionNav();
   }
 
   if (document.readyState === "loading") {
