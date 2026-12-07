@@ -58,6 +58,7 @@ Ces essais vérifient les mises en page du navigateur. Ils ne constituent pas un
 - Compétences de l’accueil : outils associés à chaque domaine, tous repris des fiches et du parcours.
 - Espace BTS : les quatre exports GLPI (C1, C7) rejoignent les documents, avec la taille de chaque PDF, également indiquée sur les fiches.
 - Le message de repli de la copie d’adresse vouvoie le visiteur, comme le reste du site.
+- Fiches BTS (C1, C7, C11, C14, C17) et introduction de l’espace BTS : ton allégé. Les commentaires sur la portée des preuves ont été retirés ; les faits, chiffres et dates sont inchangés. Une mention courte reste là où elle évite une lecture erronée (chiffres Analytics non attribuables, chiffres du scénario ALTIS, tickets au statut « Nouveau »).
 
 Ces contrôles automatiques ne remplacent pas un audit d’accessibilité manuel complet.
 

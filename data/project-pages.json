@@ -466,11 +466,11 @@
     "kind": "evidence",
     "eyebrow": "Preuve de formation · C1",
     "title": "Recenser des ressources dans GLPI",
-    "lead": "Centraliser les informations sur les ordinateurs, les logiciels et les utilisateurs d’un environnement de formation, puis en conserver des exports consultables.",
+    "lead": "Inventorier les ordinateurs, les logiciels et les utilisateurs d’un environnement de formation dans GLPI, puis en tirer des exports consultables.",
     "date": "2026",
-    "context": "Exercice réalisé en formation avec GLPI. Le périmètre présenté correspond à l’environnement du TP et à ses données d’inventaire.",
-    "goal": "Mettre en pratique le recensement et l’identification des ressources numériques, à partir des informations disponibles dans GLPI.",
-    "role": "J’ai recensé et organisé les ressources de l’environnement de formation, puis conservé les exports des ordinateurs, des logiciels et des utilisateurs.",
+    "context": "Exercice réalisé en formation sur GLPI, à partir des données d’inventaire de l’environnement de TP.",
+    "goal": "Recenser et identifier les ressources numériques pour pouvoir les retrouver et les exploiter rapidement. Compétence associée : C1, « Recenser et identifier les ressources numériques ».",
+    "role": "J’ai recensé et organisé les ressources dans GLPI, puis rassemblé les exports PDF des ordinateurs, des logiciels et des utilisateurs.",
     "tools": [
       "GLPI",
       "Inventaire",
@@ -481,16 +481,14 @@
         "id": "inventaire",
         "title": "Identifier les ressources disponibles",
         "paragraphs": [
-          "J’ai utilisé les différentes catégories de GLPI pour consulter et organiser les informations sur les ordinateurs, les logiciels et les utilisateurs. Le tableau de bord donne une vue d’ensemble du périmètre recensé.",
-          "Cette fiche illustre le travail associé à C1, « Recenser et identifier les ressources numériques ». Elle présente un inventaire de formation, sans l’assimiler à l’administration d’un parc d’entreprise."
+          "J’ai utilisé les différentes catégories de GLPI pour consulter et organiser les informations sur les ordinateurs, les logiciels et les utilisateurs. Le tableau de bord donne une vue d’ensemble des ressources recensées."
         ]
       },
       {
         "id": "exports",
         "title": "Rendre l’inventaire consultable",
         "paragraphs": [
-          "J’ai conservé trois exports PDF pour documenter les ordinateurs, les logiciels et les utilisateurs. Ils complètent la capture du tableau de bord par des listes consultables en dehors de l’interface GLPI.",
-          "Les documents permettent de retrouver les informations recensées et de comprendre le périmètre réel de l’exercice."
+          "Trois exports PDF détaillent les ordinateurs, les logiciels et les utilisateurs. Ils complètent la vue du tableau de bord par des listes consultables sans accès à GLPI."
         ],
         "bullets": [
           "Recensement des ordinateurs.",
@@ -501,8 +499,8 @@
     ],
     "outcomes": [
       "Des ressources numériques organisées dans les catégories de GLPI.",
-      "Une capture du tableau de bord pour situer le périmètre de l’inventaire.",
-      "Trois exports PDF conservés comme preuves du recensement."
+      "Un tableau de bord qui donne une vue d’ensemble de l’inventaire.",
+      "Trois exports PDF consultables : ordinateurs, logiciels et utilisateurs."
     ],
     "takeaways": [
       "Un inventaire exploitable doit permettre de retrouver les ressources et leurs informations.",
@@ -512,7 +510,7 @@
       {
         "src": "captures/c1/parc_complet.png",
         "alt": "Tableau de bord GLPI affichant les ressources de l’environnement de formation",
-        "caption": "Vue de l’inventaire au moment de la capture : 1 ordinateur, 859 entrées logicielles et 5 utilisateurs. Aucune licence n’est enregistrée dans cette vue."
+        "caption": "Tableau de bord de l’inventaire : 1 ordinateur, 859 entrées logicielles et 5 utilisateurs recensés."
       }
     ],
     "documents": [
@@ -540,11 +538,11 @@
     "kind": "evidence",
     "eyebrow": "Preuve de formation · C7",
     "title": "Documenter des demandes et incidents dans GLPI",
-    "lead": "Un travail de collecte et de qualification de signalements techniques dans un projet de groupe, avec un export de tickets comme preuve principale.",
+    "lead": "Collecter et qualifier des signalements techniques dans GLPI lors d’un projet de groupe, pour en faciliter le suivi.",
     "date": "2026",
-    "context": "Projet réalisé en groupe pendant la formation. Les signalements concernent des scénarios techniques et des vulnérabilités étudiés dans cet environnement pédagogique.",
-    "goal": "Structurer les demandes pour en faciliter le suivi : intitulé, description, priorité, date et statut. La fiche est rattachée à C7, « Collecter, suivre et orienter des demandes ».",
-    "role": "J’ai participé à l’enregistrement et à la qualification des signalements dans GLPI, puis à la conservation des éléments de suivi.",
+    "context": "Projet de groupe réalisé en formation. Les signalements portent sur les scénarios techniques et les vulnérabilités étudiés pendant le projet.",
+    "goal": "Structurer chaque demande (intitulé, description, priorité, date et statut) pour qu’elle puisse être suivie et orientée. Compétence associée : C7, « Collecter, suivre et orienter des demandes ».",
+    "role": "J’ai participé à l’enregistrement et à la qualification des signalements dans GLPI.",
     "tools": [
       "GLPI",
       "Gestion des demandes",
@@ -557,34 +555,33 @@
         "title": "Donner une structure aux signalements",
         "paragraphs": [
           "Chaque demande devait disposer d’un intitulé identifiable et d’informations permettant de comprendre le problème. Les champs de priorité, de date et de statut servent ensuite à organiser le suivi.",
-          "Le travail de qualification aide à distinguer les sujets et à préparer leur orientation vers la personne concernée. L’export conservé documente surtout leur enregistrement initial."
+          "La qualification permet de distinguer les sujets et de préparer leur orientation vers la bonne personne."
         ]
       },
       {
         "id": "tickets",
         "title": "Conserver une trace vérifiable",
         "paragraphs": [
-          "L’export PDF du 4 mars 2026 contient 11 éléments. Il comporte notamment des signalements intitulés Script XSS, MITM, IDOR, Injection SQL, faille bruteforce et exposition de fichiers sensibles.",
-          "Les tickets de cet export sont au statut « Nouveau » et les champs d’attribution y sont vides. Ils documentent la collecte et la qualification des sujets, sans attester leur résolution ou une affectation effective.",
-          "La capture de l’interface GLPI est conservée pour présenter l’outil. Comme ses compteurs de tickets sont à zéro, le PDF constitue la preuve principale des demandes enregistrées."
+          "L’export du 4 mars 2026 regroupe 11 tickets, parmi lesquels Script XSS, MITM, IDOR, Injection SQL, faille bruteforce et exposition de fichiers sensibles.",
+          "Les tickets y sont au statut « Nouveau » : l’export correspond à l’étape de collecte et de qualification, avant leur attribution."
         ]
       }
     ],
     "outcomes": [
       "Des signalements techniques regroupés dans un outil de suivi.",
-      "Un export de 11 tickets avec leurs dates, priorités et statuts.",
-      "Une distinction claire entre enregistrement d’une demande, attribution et résolution."
+      "Des demandes qualifiées par intitulé, description et priorité.",
+      "Un export de 11 tickets avec leurs dates, priorités et statuts."
     ],
     "takeaways": [
       "Un ticket doit contenir assez d’informations pour être compris et repris par une autre personne.",
-      "Le statut et l’attribution décrivent l’avancement réel ; ils ne doivent pas être déduits du seul intitulé d’un incident.",
-      "Une preuve de suivi doit être lue dans son contexte et à la date de son export."
+      "Le statut et l’attribution d’un ticket reflètent l’avancement réel de son traitement.",
+      "Un export daté donne une photographie fiable du suivi à un instant donné."
     ],
     "gallery": [
       {
         "src": "captures/c7/tickets.png",
         "alt": "Interface GLPI de gestion des tickets avec des compteurs à zéro",
-        "caption": "Vue de l’interface de suivi. Les demandes décrites dans cette fiche sont documentées par l’export PDF ci-dessous."
+        "caption": "Interface de suivi des tickets dans GLPI. Le détail des demandes figure dans l’export PDF ci-dessous."
       }
     ],
     "documents": [
@@ -604,11 +601,11 @@
     "kind": "evidence",
     "eyebrow": "Preuve de formation · C11",
     "title": "Publier un site et préparer le suivi de sa visibilité",
-    "lead": "Dans un hackathon, contribuer à la mise en ligne d’un site vitrine et à son référencement de base, puis documenter l’intégration d’une balise Google Analytics.",
+    "lead": "Lors d’un hackathon, contribuer à la mise en ligne d’un site vitrine, à son référencement de base et à l’intégration de Google Analytics.",
     "date": "2026",
-    "context": "Projet de groupe réalisé en BTS SIO à l’EFREI pour une entreprise fictive. Les éléments Analytics présentés appartiennent à cet exercice pédagogique et ne décrivent pas une mesure d’audience de mon portfolio public.",
-    "goal": "Rendre le site du projet accessible, structurer ses informations pour le référencement et comprendre les outils de mesure de visibilité associés à C11.",
-    "role": "J’ai participé aux travaux de publication et de référencement du site de l’équipe, ainsi qu’à la documentation de l’intégration Analytics.",
+    "context": "Projet de groupe réalisé en BTS SIO à l’EFREI pour ALTIS, une entreprise fictive.",
+    "goal": "Rendre le site accessible, structurer ses informations pour le référencement et intégrer un outil de mesure d’audience. Compétence associée : C11.",
+    "role": "J’ai participé à la publication et au référencement du site, et documenté l’intégration de Google Analytics.",
     "tools": [
       "HTML",
       "CSS",
@@ -621,49 +618,47 @@
         "id": "publication",
         "title": "Mettre le site du projet en ligne",
         "paragraphs": [
-          "L’équipe a développé un site vitrine en HTML, CSS et JavaScript pour présenter l’entreprise fictive et son activité. Sa mise en ligne dans le cadre du TP a permis de le rendre accessible depuis un navigateur.",
-          "Cette fiche porte sur la publication et la visibilité du service de formation. Le déploiement du site ALTIS et les services accessibles sont également documentés dans la fiche C17."
+          "L’équipe a développé un site vitrine en HTML, CSS et JavaScript pour présenter ALTIS et son activité, puis l’a mis en ligne pour le rendre accessible depuis un navigateur.",
+          "Le déploiement du site et des autres services du projet est détaillé dans la fiche C17."
         ]
       },
       {
         "id": "referencement",
         "title": "Structurer les informations de la page",
         "paragraphs": [
-          "Nous avons travaillé le titre de la page, sa description et la hiérarchie des titres HTML. Ces éléments donnent une structure au contenu et décrivent le sujet du site.",
-          "Le compte rendu du projet mentionne aussi le partage du site sur la page LinkedIn de l’entreprise fictive. Ces actions documentent une démarche de visibilité, sans établir de classement dans les moteurs de recherche ni de gain d’audience chiffré."
+          "Nous avons travaillé le titre de la page, sa description et la hiérarchie des titres HTML. Ces éléments structurent le contenu et décrivent le sujet du site aux moteurs de recherche.",
+          "Le site a également été partagé sur la page LinkedIn de l’entreprise fictive pour gagner en visibilité."
         ]
       },
       {
         "id": "analytics",
         "title": "Documenter l’intégration d’Analytics",
         "paragraphs": [
-          "Les captures montrent la balise fournie par Google Analytics et son ajout dans l’en-tête HTML du site ALTIS. Elles documentent l’étape d’intégration de l’outil de suivi.",
-          "La vue d’ensemble Analytics est conservée comme exemple d’interface pédagogique : le compte et la propriété qui y figurent ne permettent pas d’attribuer ses chiffres au site ALTIS ou à mon activité. Aucun résultat de trafic personnel n’en est déduit.",
-          "L’exercice permet de comprendre la différence entre installer un outil de mesure et disposer de données correctement attribuées pour évaluer la visibilité d’un service."
+          "Les captures montrent la balise fournie par Google Analytics et son ajout dans l’en-tête HTML du site ALTIS.",
+          "La vue d’ensemble Analytics illustre l’outil ; ses chiffres ne sont pas attribuables au site ALTIS."
         ]
       }
     ],
     "outcomes": [
       "Une contribution à la publication du site vitrine de l’équipe.",
-      "Des actions de référencement de base décrites dans le compte rendu du projet.",
-      "Des captures de la balise Analytics et de son intégration dans le HTML.",
-      "Une lecture contextualisée de l’interface de mesure, sans attribution de métriques non vérifiées."
+      "Un référencement de base : titre, description et hiérarchie des titres.",
+      "Une balise Google Analytics intégrée dans l’en-tête HTML du site."
     ],
     "takeaways": [
-      "La mise en ligne, le référencement et la mesure d’audience correspondent à des étapes différentes.",
-      "Une balise intégrée ne suffit pas à démontrer une progression de la visibilité.",
+      "Mise en ligne, référencement et mesure d’audience sont trois étapes complémentaires.",
+      "Un titre et une description soignés aident les moteurs de recherche à comprendre une page.",
       "Avant d’interpréter un indicateur, il faut vérifier le site, la propriété et la période auxquels il correspond."
     ],
     "gallery": [
       {
         "src": "captures/c11/analytics-vue-ensemble.png",
         "alt": "Exemple de vue d’ensemble de Google Analytics issu des ressources du TP",
-        "caption": "Exemple d’interface Analytics conservé comme ressource pédagogique. Les chiffres affichés ne sont pas présentés comme des résultats de mon portfolio ou d’ALTIS."
+        "caption": "Vue d’ensemble de Google Analytics issue des ressources du TP, pour illustrer l’outil (chiffres non attribuables au site ALTIS)."
       },
       {
         "src": "captures/c11/balise-google-analytics.png",
         "alt": "Écran présentant la balise Google Analytics à intégrer au site du TP",
-        "caption": "Balise fournie par l’outil pour l’intégration au site de l’exercice."
+        "caption": "Balise fournie par Google Analytics pour l’intégration au site."
       },
       {
         "src": "captures/c11/code-balise-head.png",
@@ -685,8 +680,8 @@
     "lead": "Découper un projet de hackathon en tâches, anticiper les dépendances entre services et suivre l’avancement de l’équipe avec Trello.",
     "date": "2025–2026",
     "context": "Projet de groupe en BTS SIO, avec des rôles backend, frontend, infrastructure et support. Le périmètre prévu comprenait GLPI, une API REST reliée à une base de données, une interface web et un exercice de reprise d’activité.",
-    "goal": "Organiser les activités selon leurs dépendances et rendre les responsabilités ainsi que l’avancement lisibles. Cette réalisation illustre C14, « Planifier les activités ».",
-    "role": "En tant que chef de projet dans l’équipe de formation, j’ai découpé les tâches, participé à leur répartition et organisé le suivi par séance.",
+    "goal": "Organiser les activités selon leurs dépendances et rendre les responsabilités ainsi que l’avancement lisibles. Compétence associée : C14, « Planifier les activités ».",
+    "role": "Chef de projet de l’équipe, j’ai découpé les tâches, participé à leur répartition et organisé le suivi à chaque séance.",
     "tools": [
       "Trello",
       "Kanban",
@@ -707,7 +702,7 @@
         "title": "Prioriser les étapes qui conditionnent la suite",
         "paragraphs": [
           "J’ai identifié les dépendances importantes : la base de données devait être disponible pour l’API, puis l’API pour l’intégration de l’interface web. L’exercice de reprise d’activité nécessitait également un environnement fonctionnel.",
-          "Ces dépendances ont servi à définir les priorités de travail et à repérer les sujets susceptibles de bloquer plusieurs personnes. Elles décrivent l’organisation du projet ; cette fiche ne vaut pas compte rendu d’exécution de l’ensemble des services prévus."
+          "Ces dépendances ont servi à définir les priorités de travail et à repérer les sujets susceptibles de bloquer plusieurs personnes."
         ]
       },
       {
@@ -755,8 +750,8 @@
     "title": "Mettre des services à disposition avec ALTIS",
     "lead": "Participer à la mise à disposition de GLPI et d’un site vitrine pour une entreprise fictive, puis vérifier leur accès depuis un navigateur.",
     "date": "2026",
-    "context": "Hackathon réalisé en formation à l’EFREI autour d’ALTIS, une entreprise fictive. Les services présentés répondent aux besoins du projet pédagogique et de son équipe.",
-    "goal": "Rendre les services accessibles à leurs utilisateurs dans le cadre du projet. Cette fiche illustre C17, « Mettre à disposition des utilisateurs un service informatique ».",
+    "context": "Hackathon réalisé en formation à l’EFREI autour d’ALTIS, une entreprise fictive : un service de support GLPI et un site vitrine à mettre à disposition.",
+    "goal": "Rendre les services du projet accessibles à leurs utilisateurs. Compétence associée : C17, « Mettre à disposition des utilisateurs un service informatique ».",
     "role": "J’ai participé à la mise à disposition des services et aux vérifications d’accès, en lien avec les autres membres de l’équipe.",
     "tools": [
       "GLPI",
@@ -771,35 +766,34 @@
         "title": "Donner accès au service de support",
         "paragraphs": [
           "GLPI a été mis à disposition via une interface web pour centraliser les informations du projet liées au parc, aux utilisateurs et aux demandes.",
-          "La capture montre l’interface accessible. Les fiches C1 et C7 complètent cette vue avec les exports d’inventaire et de tickets conservés pendant la formation."
+          "La capture montre l’interface accessible. Les fiches C1 et C7 complètent cette vue avec les exports d’inventaire et de tickets."
         ]
       },
       {
         "id": "site",
         "title": "Publier le site de l’entreprise fictive",
         "paragraphs": [
-          "L’équipe a développé une page de présentation d’ALTIS et l’a mise en ligne sur Alwaysdata. La capture conserve l’adresse du site et ses principales sections au moment du projet.",
-          "Le contenu présente l’entreprise fictive et le travail de l’équipe. Les chiffres promotionnels visibles dans cette maquette appartiennent au scénario de formation ; ils ne constituent pas des résultats professionnels personnels."
+          "L’équipe a développé une page de présentation d’ALTIS et l’a mise en ligne sur Alwaysdata. La capture montre le site publié, avec son adresse et ses principales sections.",
+          "Les chiffres affichés sur la page font partie du scénario de l’entreprise fictive."
         ]
       },
       {
         "id": "avis-verifications",
         "title": "Vérifier le parcours d’accès au formulaire",
         "paragraphs": [
-          "Une section d’avis a été ajoutée au site. Nous avons vérifié l’accès au site, la navigation entre ses sections et l’ouverture du formulaire depuis un navigateur.",
-          "Les preuves conservées montrent le formulaire disponible dans l’interface. Elles documentent ce parcours d’accès sans établir un volume de retours reçus ni un résultat de traitement des envois."
+          "Une section d’avis a été ajoutée au site. Nous avons vérifié l’accès au site, la navigation entre ses sections et l’ouverture du formulaire depuis un navigateur."
         ]
       }
     ],
     "outcomes": [
-      "Une interface GLPI accessible dans le cadre du projet.",
-      "Un site ALTIS publié sur Alwaysdata et documenté par une capture.",
+      "Un service GLPI accessible depuis un navigateur.",
+      "Un site vitrine ALTIS publié sur Alwaysdata.",
       "Une section d’avis et un parcours d’accès au formulaire vérifiés."
     ],
     "takeaways": [
       "Déployer un service comprend la vérification de son accès depuis le point de vue de l’utilisateur.",
-      "Une interface accessible et un traitement complet des données nécessitent des vérifications distinctes.",
-      "Les preuves de déploiement gagnent à être reliées aux documents qui décrivent l’usage du service."
+      "Vérifier qu’un formulaire s’affiche ne suffit pas : son traitement des envois se teste à part.",
+      "Relier un déploiement à sa documentation aide l’équipe à reprendre et à maintenir le service."
     ],
     "gallery": [
       {
@@ -810,7 +804,7 @@
       {
         "src": "captures/c17/landing-page-altis.png",
         "alt": "Page du site pédagogique ALTIS affichée à l’adresse altis.alwaysdata.net",
-        "caption": "Site de l’entreprise fictive ALTIS publié sur Alwaysdata. Les contenus et chiffres de la maquette relèvent du scénario pédagogique."
+        "caption": "Site de l’entreprise fictive ALTIS publié sur Alwaysdata ; ses chiffres font partie du scénario."
       },
       {
         "src": "captures/c17/formulaire-avis.png",
