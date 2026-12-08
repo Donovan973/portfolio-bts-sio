@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .openai/
 node_modules/
+
+# Documents publics uniquement en PDF : les sources Excel et Word restent en local.
+*.xlsx
+*.docx
