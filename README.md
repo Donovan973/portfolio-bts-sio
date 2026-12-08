@@ -15,6 +15,7 @@ Portfolio statique de BTS SIO, option SISR, orienté vers une recherche d’alte
 - `assets/vignettes/` : vignettes WebP des captures affichées dans les fiches, et `manifest.json` qui les relie à leurs originaux.
 - `scripts/build.py` : génération des pages HTML avec la bibliothèque standard de Python.
 - `scripts/vignettes.py` : génération des vignettes WebP (nécessite Pillow).
+- `_config.yml` : liste des dossiers internes (`docs/`, `scripts/`, `data/`) et du README que GitHub Pages ne publie pas sur le site.
 
 Les anciennes adresses des neuf fiches sont conservées. Les ancres historiques de l’accueil restent disponibles. `style.css` redirige les anciennes références vers la feuille de style actuelle.
 
@@ -64,7 +65,9 @@ Le site reste compatible avec GitHub Pages sous le chemin `/portfolio-bts-sio/`.
 
 La propriété Google Search Console (« Préfixe de l’URL » sur `https://donovanngvd.github.io/portfolio-bts-sio/`) est validée par une balise HTML dans le `<head>` de l’accueil, générée à partir de `GOOGLE_SITE_VERIFICATION` dans `scripts/build.py`. Ne pas la retirer : Google revérifie la propriété régulièrement et la perdrait. Le sitemap à déclarer est `sitemap.xml`.
 
-La publication se fait par fusion de la branche `refonte-portfolio` vers `main`, utilisée par GitHub Pages. Le CV et la mise en ligne de la refonte ont été validés par le propriétaire le 3 décembre 2026.
+GitHub Pages publie la branche `main`. Les modifications sont préparées sur une branche de travail (actuellement `ameliorations-portfolio`), puis fusionnées vers `main` par pull request. Le CV et la mise en ligne de la refonte ont été validés par le propriétaire le 3 décembre 2026.
+
+Les dossiers `docs/`, `scripts/` et `data/`, ainsi que ce README, restent dans le dépôt mais sont exclus du site par `_config.yml`. Le site se compose donc uniquement des pages HTML, des styles, des scripts du navigateur, des images, des captures et des PDF.
 
 ## Comportements prévus
 

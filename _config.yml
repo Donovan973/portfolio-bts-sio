@@ -1,0 +1,7 @@
+# GitHub Pages : fichiers internes au dépôt, non publiés sur le site.
+# docs/ contient le compte rendu des essais et ses captures de relecture.
+exclude:
+  - docs
+  - scripts
+  - data
+  - README.md
