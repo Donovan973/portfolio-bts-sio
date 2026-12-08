@@ -17,7 +17,7 @@ CV = "documents/CV_Donovan_Nguyen_Alternance.pdf"
 SOCIAL_IMAGE = "assets/images/portfolio-social.jpg"
 # Jeton de la balise de vérification Google Search Console (propriété « Préfixe de l’URL » sur BASE).
 # La balise n’est ajoutée qu’à l’accueil. À conserver : Google revérifie la propriété régulièrement.
-GOOGLE_SITE_VERIFICATION = ""
+GOOGLE_SITE_VERIFICATION = "iy_sTgwJNc_aoGXNgrweGdMqhwcRgYDcjn1IzXRCYZw"
 SOCIAL_IMAGE_ALT = "Portfolio de Donovan Nguyen Van-Danh, systèmes, réseaux et sécurité informatique. BTS SIO SISR à l’EFREI Paris."
 PAGES = json.loads((ROOT / "data/project-pages.json").read_text(encoding="utf-8"))
 BY_SLUG = {page["slug"]: page for page in PAGES}
