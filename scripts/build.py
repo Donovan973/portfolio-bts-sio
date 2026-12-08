@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Génère les pages statiques du portfolio, sans dépendance externe."""
 
+import hashlib
 from html import escape
 import json
 from pathlib import Path
@@ -17,6 +18,10 @@ SOCIAL_IMAGE = "assets/images/portfolio-social.jpg"
 SOCIAL_IMAGE_ALT = "Portfolio de Donovan Nguyen Van-Danh, systèmes, réseaux et sécurité informatique. BTS SIO SISR à l’EFREI Paris."
 PAGES = json.loads((ROOT / "data/project-pages.json").read_text(encoding="utf-8"))
 BY_SLUG = {page["slug"]: page for page in PAGES}
+# Vignettes WebP produites par scripts/vignettes.py (Pillow) ; sans elles, l’original est affiché.
+THUMBS_MANIFEST = ROOT / "assets/vignettes/manifest.json"
+THUMBS = json.loads(THUMBS_MANIFEST.read_text(encoding="utf-8")) if THUMBS_MANIFEST.is_file() else {}
+STALE_THUMBS = set()
 
 
 def e(value):
@@ -75,9 +80,19 @@ def file_size(path):
     return f"{max(1, round(size / 1024))} Ko"
 
 
+def thumbnail(src):
+    """Vignette à jour d’une capture, ou l’original si elle manque ou ne correspond plus."""
+    entry = THUMBS.get(src)
+    if (entry and (ROOT / entry["src"]).is_file()
+            and entry["source_sha256"] == hashlib.sha256((ROOT / src).read_bytes()).hexdigest()):
+        return entry["src"], entry["width"], entry["height"]
+    STALE_THUMBS.add(src)
+    return (src, *image_dimensions(src))
+
+
 def proof_image(image):
-    width, height = image_dimensions(image['src'])
-    return f'<figure class="proof"><a href="../{e(image["src"])}" data-lightbox data-caption="{e(image["caption"])}" aria-label="Agrandir : {e(image["alt"])}"><img src="../{e(image["src"])}" alt="{e(image["alt"])}" width="{width}" height="{height}" loading="lazy" decoding="async"></a><figcaption>{e(image["caption"])}</figcaption></figure>'
+    thumb, width, height = thumbnail(image['src'])
+    return f'<figure class="proof"><a href="../{e(image["src"])}" data-lightbox data-caption="{e(image["caption"])}" aria-label="Agrandir : {e(image["alt"])}"><img src="../{e(thumb)}" alt="{e(image["alt"])}" width="{width}" height="{height}" loading="lazy" decoding="async"></a><figcaption>{e(image["caption"])}</figcaption></figure>'
 
 
 def header(prefix="", home=False, academic=False):
@@ -411,6 +426,8 @@ def main():
     urls = [BASE, BASE + "espace-bts.html", *(BASE + "projets/" + p["slug"] + ".html" for p in PAGES)]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{e(url)}</loc></url>\n' for url in urls) + '</urlset>\n')
     print(f"Génération terminée : {len(PAGES) + 3} pages HTML et sitemap.xml.")
+    if STALE_THUMBS:
+        print(f"Attention : {len(STALE_THUMBS)} capture(s) affichée(s) sans vignette à jour. Lancer python3 scripts/vignettes.py (Pillow requis), puis relancer la génération.")
 
 
 if __name__ == "__main__":

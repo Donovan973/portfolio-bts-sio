@@ -1,0 +1,462 @@
+{
+  "assets/images/teleo-accueil.jpg": {
+    "src": "assets/vignettes/assets/images/teleo-accueil.webp",
+    "width": 1295,
+    "height": 544,
+    "box": [
+      1800,
+      1800
+    ],
+    "source_sha256": "dfc5cbb9951912b65aec795c1874b581ed6153ecf6693f6d8742ae250de021b4"
+  },
+  "assets/images/teleo-activites.jpg": {
+    "src": "assets/vignettes/assets/images/teleo-activites.webp",
+    "width": 1295,
+    "height": 830,
+    "box": [
+      1800,
+      1800
+    ],
+    "source_sha256": "d4568dfe60bafd6686b265349df43cba96b4003eed2c55c947f6154953a6edd7"
+  },
+  "captures/active-directory/ad-dns.png": {
+    "src": "assets/vignettes/captures/active-directory/ad-dns.webp",
+    "width": 407,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "2867c9cb2172674f340507989a94d327e81fecf4cdf6ffd25ce59d7cb38954b3"
+  },
+  "captures/active-directory/client-linux.png": {
+    "src": "assets/vignettes/captures/active-directory/client-linux.webp",
+    "width": 423,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "761ef1de65932b29fb978cb345f646407e14a68b4714650b0ca3075278cc3b97"
+  },
+  "captures/active-directory/client-windows.png": {
+    "src": "assets/vignettes/captures/active-directory/client-windows.webp",
+    "width": 423,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "a4b1a6d2574705855c904531e77d557796214a7fba783aa3d9284c34fd6360d9"
+  },
+  "captures/active-directory/gpo-securite.png": {
+    "src": "assets/vignettes/captures/active-directory/gpo-securite.webp",
+    "width": 740,
+    "height": 339,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "edd79e44e457c7e54fd5584dc1525da2409e358755a5f29b8750c7e1a96a46dc"
+  },
+  "captures/active-directory/iis-site.png": {
+    "src": "assets/vignettes/captures/active-directory/iis-site.webp",
+    "width": 407,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "b936657a6b4cf6473fe773466128d05314d0c874edd722508974801b0db99a4e"
+  },
+  "captures/active-directory/ou-utilisateurs.png": {
+    "src": "assets/vignettes/captures/active-directory/ou-utilisateurs.webp",
+    "width": 710,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "c13157de28f9511f9388577cbd8a547be66af3e181393b65b25a492ddb94f751"
+  },
+  "captures/active-directory/profils-itinerants.png": {
+    "src": "assets/vignettes/captures/active-directory/profils-itinerants.webp",
+    "width": 473,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "f82ab68d947cac77806fe849345ba0a9556e98c50098e9980fe079f03b7859eb"
+  },
+  "captures/active-directory/redirection-documents.png": {
+    "src": "assets/vignettes/captures/active-directory/redirection-documents.webp",
+    "width": 537,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "d2cc58f3d13c9fb354d2215eddd67e539d8b36de687e96b4463e768020168f33"
+  },
+  "captures/active-directory/reseau-bridge.png": {
+    "src": "assets/vignettes/captures/active-directory/reseau-bridge.webp",
+    "width": 716,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "3a8ecb587f1108d9cae7e453075d4666c0040555b3e26a3d4808039bc7cea297"
+  },
+  "captures/c1/parc_complet.png": {
+    "src": "assets/vignettes/captures/c1/parc_complet.webp",
+    "width": 880,
+    "height": 412,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "3b732522dc406580e1bc73c67e343ab535f3d07fd27f2952c8569bdf60f786c4"
+  },
+  "captures/c11/analytics-vue-ensemble.png": {
+    "src": "assets/vignettes/captures/c11/analytics-vue-ensemble.webp",
+    "width": 880,
+    "height": 449,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "c31426d51c2fe2c60a308639c42215b29e63f572ae01cecc40b908ded89badf6"
+  },
+  "captures/c11/balise-google-analytics.png": {
+    "src": "assets/vignettes/captures/c11/balise-google-analytics.webp",
+    "width": 665,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "d94d9c53c3180ef3907208df4804901f4912108871e82f0cd5d48017e00a96f1"
+  },
+  "captures/c11/code-balise-head.png": {
+    "src": "assets/vignettes/captures/c11/code-balise-head.webp",
+    "width": 669,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "2935d6e81e2cda4dbd5ef4a1b4fe5f466897402419362596c121fa0805cb0be5"
+  },
+  "captures/c14/cartes-taches.png": {
+    "src": "assets/vignettes/captures/c14/cartes-taches.webp",
+    "width": 880,
+    "height": 457,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "0e4dd64d20746b6c6a457786c285fbf5677a9fd33343b342a8ae3f6e13077d1b"
+  },
+  "captures/c14/trello-tableau.png": {
+    "src": "assets/vignettes/captures/c14/trello-tableau.webp",
+    "width": 880,
+    "height": 457,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "fbb1619b9ddd6f9c78cf6b01fa1b7cdbd427eb04d12750496ba61b926a47bc43"
+  },
+  "captures/c17/formulaire-avis.png": {
+    "src": "assets/vignettes/captures/c17/formulaire-avis.webp",
+    "width": 880,
+    "height": 459,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "e7720f0d979852824404a604e669eaa7b1f67706886cbddb185ad46bd070c8d1"
+  },
+  "captures/c17/glpi-service.png": {
+    "src": "assets/vignettes/captures/c17/glpi-service.webp",
+    "width": 880,
+    "height": 410,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "3592dde2eb85fd486dd2bc9bcebb38b24e53ee3a5bf9cc057fc791d002e52ed0"
+  },
+  "captures/c17/landing-page-altis.png": {
+    "src": "assets/vignettes/captures/c17/landing-page-altis.webp",
+    "width": 880,
+    "height": 459,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "745ca0fd5fccb03fb463966f15ff5dd1c911359f20b92ede2925a808ccb90573"
+  },
+  "captures/c7/tickets.png": {
+    "src": "assets/vignettes/captures/c7/tickets.webp",
+    "width": 880,
+    "height": 412,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "578f5aee75c66e5c19984238d60146151743414ee79fc3e73e1485182a60c28e"
+  },
+  "captures/filrouge/apache-actif.png": {
+    "src": "assets/vignettes/captures/filrouge/apache-actif.webp",
+    "width": 423,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "4ee186d556bc8df69108c909709572c68021d7c8141d2c803094c00ca420c432"
+  },
+  "captures/filrouge/application-web.png": {
+    "src": "assets/vignettes/captures/filrouge/application-web.webp",
+    "width": 423,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "1eba9b2fe6826f738808c7ea516b7412b67c0b359a016e04ad3e9b846b156534"
+  },
+  "captures/filrouge/base-donnees.png": {
+    "src": "assets/vignettes/captures/filrouge/base-donnees.webp",
+    "width": 423,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "0a802febe988818517ece62930417e92209563fceeb0c4813407011b69c0567e"
+  },
+  "captures/filrouge/injection-sql.png": {
+    "src": "assets/vignettes/captures/filrouge/injection-sql.webp",
+    "width": 880,
+    "height": 401,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "3d0c4d221a00f9ef246157a2d3c230a9ba1557c0455feccebbb66a176339430b"
+  },
+  "captures/filrouge/mariadb-actif.png": {
+    "src": "assets/vignettes/captures/filrouge/mariadb-actif.webp",
+    "width": 423,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "40dcc053c4a2db8e962f12f625a455df205d62386ed1af1e619f6bc5bbfbba66"
+  },
+  "captures/filrouge/modsecurity.png": {
+    "src": "assets/vignettes/captures/filrouge/modsecurity.webp",
+    "width": 423,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "7201ec465e742026b574eae34a33cd7570fabac41217f223fad8e20145346155"
+  },
+  "captures/filrouge/ufw-https.png": {
+    "src": "assets/vignettes/captures/filrouge/ufw-https.webp",
+    "width": 423,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "b08e6fce5c02dc13f3e4f7f8d1b0135cf858871733cfb8e788d680e9138432b3"
+  },
+  "captures/filrouge/xss.png": {
+    "src": "assets/vignettes/captures/filrouge/xss.webp",
+    "width": 442,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "9e0b867cc6ffcfa61efbc1253d8d6adaeba042cd5f1946755d5054445ebab29f"
+  },
+  "captures/mitm/mitm-http.png": {
+    "src": "assets/vignettes/captures/mitm/mitm-http.webp",
+    "width": 421,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "aad6d6f62ad163df82f922536c619286085f696069c9157a9c71d40e38099987"
+  },
+  "captures/mitm/mitm-https.png": {
+    "src": "assets/vignettes/captures/mitm/mitm-https.webp",
+    "width": 880,
+    "height": 131,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "043fb749e7f5fd9cc93f3d6dd737ef9bd4817ad565c0738e94bbbe41f11fbbc4"
+  },
+  "captures/packet-tracer/tp1-test-ping.png": {
+    "src": "assets/vignettes/captures/packet-tracer/tp1-test-ping.webp",
+    "width": 878,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "fb9f2c662a04ecd473fa730d95406ea5609bb2628373d81eb64913c91c34e1e6"
+  },
+  "captures/packet-tracer/tp1-topologie-routage.png": {
+    "src": "assets/vignettes/captures/packet-tracer/tp1-topologie-routage.webp",
+    "width": 880,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "f688f00f503dfd8d0510075b87b63adb080a6aa8cff232deb63eb4590834c8a7"
+  },
+  "captures/packet-tracer/tp2-dhcp-plusieurs-lan.png": {
+    "src": "assets/vignettes/captures/packet-tracer/tp2-dhcp-plusieurs-lan.webp",
+    "width": 878,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "9e13bfefa269036e897cc630ad065b928a8d630920d367cf2a953b529b14f27d"
+  },
+  "captures/packet-tracer/tp2-ip-dhcp-client.png": {
+    "src": "assets/vignettes/captures/packet-tracer/tp2-ip-dhcp-client.webp",
+    "width": 878,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "aca5c592255188abe192fa8853b9ad9fa6220c7e9e5c24a318c584d53ccda7e2"
+  },
+  "captures/packet-tracer/tp2-test-ping.png": {
+    "src": "assets/vignettes/captures/packet-tracer/tp2-test-ping.webp",
+    "width": 878,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "95626022407a6fe98c1a2b3ef0b31a67978a59f098c5fcc15b52dba6ae0f618f"
+  },
+  "captures/packet-tracer/tp3-dns-serveur-web.png": {
+    "src": "assets/vignettes/captures/packet-tracer/tp3-dns-serveur-web.webp",
+    "width": 878,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "6d3e71b8bca8be26f3925fa653f8732ecfb470063c239890001b4a846a1e5349"
+  },
+  "captures/packet-tracer/tp3-enregistrement-dns.png": {
+    "src": "assets/vignettes/captures/packet-tracer/tp3-enregistrement-dns.webp",
+    "width": 878,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "2bb20b787199119a0c014302b2b9adf325fdfe50ccf52c67721a5f9db0304e3c"
+  },
+  "captures/packet-tracer/tp3-ping-nom.png": {
+    "src": "assets/vignettes/captures/packet-tracer/tp3-ping-nom.webp",
+    "width": 878,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "0273d82d82bc0fe562cfa1dc7596dd11f79f9b895e7be3770f2cb406d459d530"
+  },
+  "captures/packet-tracer/tp4-pc-connecte-wifi.png": {
+    "src": "assets/vignettes/captures/packet-tracer/tp4-pc-connecte-wifi.webp",
+    "width": 878,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "b379ce33846c973646321e36877b0939c7f770940534517196f902b6849c22b5"
+  },
+  "captures/packet-tracer/tp4-radius-aaa.png": {
+    "src": "assets/vignettes/captures/packet-tracer/tp4-radius-aaa.webp",
+    "width": 878,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "a3561cbc8f065da5326a52460ecfaa81fc9f68690860592034dce026853aacbc"
+  },
+  "captures/packet-tracer/tp4-wpa2-entreprise.png": {
+    "src": "assets/vignettes/captures/packet-tracer/tp4-wpa2-entreprise.webp",
+    "width": 878,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "07922fdba05687377df2a2ade7ba90c139dd526227840f2d8019e17fb315995d"
+  },
+  "captures/packet-tracer/tp5-router-subinterfaces.png": {
+    "src": "assets/vignettes/captures/packet-tracer/tp5-router-subinterfaces.webp",
+    "width": 878,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "1d26295745bcbb99083988a322fdb7593293b5a76b09f11ecdc880bcefd611b9"
+  },
+  "captures/packet-tracer/tp5-show-vlan.png": {
+    "src": "assets/vignettes/captures/packet-tracer/tp5-show-vlan.webp",
+    "width": 878,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "0e2aac0a234e16c8c50f247950fab22687b2f128e57a17df63f44a5b7ceefe4d"
+  },
+  "captures/packet-tracer/tp5-test-ping-intervlan.png": {
+    "src": "assets/vignettes/captures/packet-tracer/tp5-test-ping-intervlan.webp",
+    "width": 878,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "2384ea82d5b695b1d6df1db4768d498aed64880776ce6637e9b6884005ad1c54"
+  },
+  "captures/packet-tracer/tp5-topologie-vlan.png": {
+    "src": "assets/vignettes/captures/packet-tracer/tp5-topologie-vlan.webp",
+    "width": 878,
+    "height": 460,
+    "box": [
+      880,
+      460
+    ],
+    "source_sha256": "f183a7046d9410dec974d0acb09df759a295022377ceb374c0f0be13c8892c40"
+  }
+}
