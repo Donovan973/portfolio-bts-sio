@@ -12,7 +12,9 @@ Portfolio statique de BTS SIO, option SISR, orienté vers une recherche d’alte
 - `script.js` : menu, filtres, agrandissement des captures, copie de l’adresse e-mail et sommaire des fiches qui suit la lecture.
 - `documents/` : CV d’alternance validé et documents PDF du BTS.
 - `captures/` : preuves techniques d’origine.
+- `assets/vignettes/` : vignettes WebP des captures affichées dans les fiches, et `manifest.json` qui les relie à leurs originaux.
 - `scripts/build.py` : génération des pages HTML avec la bibliothèque standard de Python.
+- `scripts/vignettes.py` : génération des vignettes WebP (nécessite Pillow).
 
 Les anciennes adresses des neuf fiches sont conservées. Les ancres historiques de l’accueil restent disponibles. `style.css` redirige les anciennes références vers la feuille de style actuelle.
 
@@ -23,6 +25,14 @@ Pour une fiche de projet, modifier `data/project-pages.json`, puis lancer depuis
 ```bash
 python3 scripts/build.py
 ```
+
+Après l’ajout ou le remplacement d’une capture, régénérer d’abord les vignettes :
+
+```bash
+python3 scripts/vignettes.py
+```
+
+Ce script nécessite Pillow (`python3 -m pip install Pillow`). Il ne recrée que les vignettes dont l’original a changé et supprime celles qui ne servent plus. Les vignettes font au plus 880 × 460 pixels, assez pour les écrans haute densité. Les captures Téléo, affichées sur toute la largeur, gardent leur taille d’origine. Si une vignette manque ou ne correspond plus à sa capture, `build.py` affiche l’original et le signale à la fin de la génération. La visionneuse et les liens des vignettes ouvrent toujours la capture d’origine.
 
 La génération met à jour les dix fiches, l’accueil, l’espace BTS, la page 404 et le sitemap. Les textes de l’accueil et la structure commune sont dans `scripts/build.py`. Une modification directe des HTML sera écrasée à la prochaine génération.
 

@@ -60,6 +60,13 @@ Ces essais vérifient les mises en page du navigateur. Ils ne constituent pas un
 - Le message de repli de la copie d’adresse vouvoie le visiteur, comme le reste du site.
 - Fiches BTS (C1, C7, C11, C14, C17) et introduction de l’espace BTS : ton allégé. Les commentaires sur la portée des preuves ont été retirés ; les faits, chiffres et dates sont inchangés. Une mention courte reste là où elle évite une lecture erronée (chiffres Analytics non attribuables, chiffres du scénario ALTIS, tickets au statut « Nouveau »).
 
+## Vignettes des captures (8 décembre 2026)
+
+- 46 vignettes WebP générées par `scripts/vignettes.py` : 5 750 Ko d’images de galerie ramenés à 992 Ko. Exemple : la fiche Packet Tracer passe de 2 483 Ko à 323 Ko de captures.
+- Les 46 captures des fiches se chargent en WebP. Leurs liens et la visionneuse ouvrent toujours l’original PNG ou JPEG.
+- Lisibilité contrôlée sur écran haute densité (texte de console Cisco, tableau de bord GLPI sur mobile).
+- Un second passage du script ne recrée aucune vignette. axe-core et le contrôle des 456 références internes restent sans erreur.
+
 Ces contrôles automatiques ne remplacent pas un audit d’accessibilité manuel complet.
 
 ## Aperçus
