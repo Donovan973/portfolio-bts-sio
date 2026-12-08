@@ -15,6 +15,9 @@ GITHUB = "https://github.com/donovanngvd"
 # CV validé pour la recherche d’alternance après le BTS.
 CV = "documents/CV_Donovan_Nguyen_Alternance.pdf"
 SOCIAL_IMAGE = "assets/images/portfolio-social.jpg"
+# Jeton de la balise de vérification Google Search Console (propriété « Préfixe de l’URL » sur BASE).
+# La balise n’est ajoutée qu’à l’accueil. À conserver : Google revérifie la propriété régulièrement.
+GOOGLE_SITE_VERIFICATION = ""
 SOCIAL_IMAGE_ALT = "Portfolio de Donovan Nguyen Van-Danh, systèmes, réseaux et sécurité informatique. BTS SIO SISR à l’EFREI Paris."
 PAGES = json.loads((ROOT / "data/project-pages.json").read_text(encoding="utf-8"))
 BY_SLUG = {page["slug"]: page for page in PAGES}
@@ -147,6 +150,7 @@ def document(title, description, body, path, *, home=False, academic=False, ligh
     canonical = BASE + ("" if path == "index.html" else path)
     robots = "noindex" if path == "404.html" else "index, follow, max-image-preview:large"
     profile_markup = ""
+    verification = f'\n  <meta name="google-site-verification" content="{e(GOOGLE_SITE_VERIFICATION)}">' if home and GOOGLE_SITE_VERIFICATION else ""
     if home:
         profile = {
             "@context": "https://schema.org",
@@ -177,7 +181,7 @@ def document(title, description, body, path, *, home=False, academic=False, ligh
   <title>{e(title)}</title>
   <meta name="description" content="{e(description)}">
   <meta name="author" content="Donovan Nguyen Van-Danh">
-  <meta name="robots" content="{robots}">
+  <meta name="robots" content="{robots}">{verification}
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Donovan Nguyen Van-Danh · Portfolio">
@@ -302,7 +306,7 @@ def home_page():
           <div class="timeline">
             <article class="timeline-item"><p class="timeline-date">2025–2027 · Formation en cours</p><h3>BTS SIO, option SISR</h3><p>EFREI Paris, campus de Villejuif. Systèmes, réseaux, virtualisation et sécurité informatique.</p></article>
             <article class="timeline-item"><p class="timeline-date">9 novembre au 11 décembre 2026</p><h3>Téléo Group · Stage</h3><p>Conception et intégration d’un site vitrine B2B, adaptation mobile et participation à sa mise en ligne. <a href="projets/teleo-group.html">Découvrir la réalisation</a>.</p></article>
-            <article class="timeline-item"><p class="timeline-date">Juillet–août 2026</p><h3>NAWFEL CORPORATION · Stage</h3><p>Support informatique N1 sur Windows, installation de postes et d’applications, comptes utilisateurs et suivi des demandes.</p></article>
+            <article class="timeline-item"><p class="timeline-date">Juillet–août 2026</p><h3>NAWFEL CORPORATION · Stage</h3><p>Support informatique N1 sur Windows, installation de postes et d’applications, comptes utilisateurs et suivi des demandes, dans le respect de la confidentialité des données.</p></article>
             <article class="timeline-item"><p class="timeline-date">2021–2024</p><h3>Bac pro Systèmes numériques, option RISC</h3><p>Lycée Touchard Washington, Le Mans. Premières expériences en maintenance, diagnostic et assistance informatique.</p></article>
           </div>
         </div>
