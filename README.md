@@ -62,6 +62,8 @@ Les repères C1, C7, C11, C14 et C17 proviennent du tableau fourni. Le statut «
 
 Le site reste compatible avec GitHub Pages sous le chemin `/portfolio-bts-sio/`. Les liens internes utilisent des chemins relatifs, sauf la page 404 qui retrouve explicitement la racine du dépôt. Le domaine canonique est défini par `BASE` dans `scripts/build.py`.
 
+La propriété Google Search Console (« Préfixe de l’URL » sur `https://donovanngvd.github.io/portfolio-bts-sio/`) est validée par une balise HTML dans le `<head>` de l’accueil, générée à partir de `GOOGLE_SITE_VERIFICATION` dans `scripts/build.py`. Ne pas la retirer : Google revérifie la propriété régulièrement et la perdrait. Le sitemap à déclarer est `sitemap.xml`.
+
 La publication se fait par fusion de la branche `refonte-portfolio` vers `main`, utilisée par GitHub Pages. Le CV et la mise en ligne de la refonte ont été validés par le propriétaire le 3 décembre 2026.
 
 ## Comportements prévus
