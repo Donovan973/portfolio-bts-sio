@@ -7,3 +7,6 @@ node_modules/
 # Documents publics uniquement en PDF : les sources Excel et Word restent en local.
 *.xlsx
 *.docx
+
+# Polices du générateur de CV (scripts/cv.py), téléchargées en local.
+scripts/fonts/
