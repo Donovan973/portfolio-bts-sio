@@ -12,8 +12,8 @@ BASE = "https://donovanngvd.github.io/portfolio-bts-sio/"
 EMAIL = "donovan.nguyen-van-danh@efrei.net"
 LINKEDIN = "https://www.linkedin.com/in/donovan-nguyen-van-danh"
 GITHUB = "https://github.com/donovanngvd"
-# CV validé pour la recherche d’alternance après le BTS.
-CV = "documents/CV_Donovan_Nguyen_Alternance.pdf"
+# CV public généré par scripts/cv.py (sans téléphone).
+CV = "documents/CV_Donovan_Nguyen_Van-Danh.pdf"
 SOCIAL_IMAGE = "assets/images/portfolio-social.jpg"
 # Jeton de la balise de vérification Google Search Console (propriété « Préfixe de l’URL » sur BASE).
 # La balise n’est ajoutée qu’à l’accueil. À conserver : Google revérifie la propriété régulièrement.
@@ -166,7 +166,7 @@ def document(title, description, body, path, *, home=False, academic=False, ligh
                 "name": "Donovan Nguyen Van-Danh",
                 "alternateName": "donovanngvd",
                 "url": BASE,
-                "description": "Étudiant en BTS SIO SISR à l’EFREI, à la recherche d’une alternance après le BTS en systèmes, réseaux et sécurité informatique.",
+                "description": "Étudiant en BTS SIO SISR à l’EFREI, à la recherche d’une alternance ou d’un poste en systèmes, réseaux et sécurité informatique.",
                 "sameAs": [LINKEDIN, GITHUB],
             },
         }
@@ -236,7 +236,7 @@ def project_card(slug, kicker, title, description, tools, categories, visual, fe
 
 
 def home_page():
-    teleo = project_card("teleo-group", "En entreprise · Stage 2026", "Téléo Group", "Concevoir un site vitrine B2B, présenter six activités et faciliter la prise de contact. Un projet mené pendant mon stage.", ["HTML / CSS / JS", "Cloudflare Pages", "Crisp"], "entreprise", '<img src="assets/images/teleo.webp" alt="" width="1295" height="544" loading="lazy">', True)
+    teleo = project_card("teleo-group", "En entreprise · Stage 2026", "Téléo Group", "Mettre en ligne le site de l’entreprise et gérer son DNS, inventorier le réseau du bureau, préparer une segmentation par VLAN et configurer la téléphonie IP d’un client.", ["Cloudflare / DNS", "Nmap", "VLAN 802.1Q", "Téléphonie IP"], "entreprise reseaux", '<img src="assets/images/teleo.webp" alt="" width="1295" height="544" loading="lazy">', True)
     ad = project_card("tp-active-directory", "Laboratoire · Systèmes", "Un domaine Windows, de A à AD", "Organiser les comptes et les accès avec Active Directory, appliquer des GPO et vérifier les services depuis les postes clients.", ["Windows Server", "Active Directory", "GPO"], "systemes", '<img src="assets/images/active-directory.webp" alt="" width="941" height="610" loading="lazy">')
     terminal = '<div class="terminal-preview"><div class="terminal-top">debian · services web</div><div class="terminal-body"><span class="prompt">$</span> systemctl is-active apache2<br>active<br><span class="prompt">$</span> systemctl is-active mariadb<br>active<br><span class="comment"># Déployer, vérifier, documenter.</span></div></div>'
     linux = project_card("filrouge-sisr", "Laboratoire · Systèmes & sécurité", "Du serveur Linux à l’application web", "Déployer une application PHP et sa base MariaDB sur Debian, puis travailler sur les accès, le chiffrement et le filtrage.", ["Debian", "Apache / MariaDB", "UFW / TLS"], "systemes securite", terminal)
@@ -247,7 +247,7 @@ def home_page():
     skills = [
         ("server", "Administrer des systèmes", "Linux et Windows Server, machines virtuelles, comptes, droits et services. Je m’appuie sur des configurations testées et documentées.", ["Windows Server 2019", "Active Directory", "GPO", "IIS", "Debian 12", "Apache / MariaDB", "VirtualBox"], "tp-active-directory", "Voir mon laboratoire Active Directory"),
         ("network", "Faire communiquer les équipements", "Adressage IP, DNS, DHCP, routage et VLAN. J’utilise Packet Tracer pour construire les topologies et vérifier la connectivité.", ["Cisco Packet Tracer", "Routage IPv4", "DHCP", "DNS", "VLAN / 802.1Q", "WPA2-Entreprise / RADIUS"], "tp-packet-tracer", "Explorer les travaux réseau"),
-        ("shield", "Comprendre les risques", "Analyse de trafic, principes de filtrage et chiffrement des échanges. Des mises en pratique en laboratoire pour comprendre les limites de chaque protection.", ["Wireshark", "ARP", "HTTPS / TLS", "UFW", "ModSecurity"], "tp-mitm", "Lire l’analyse HTTP et HTTPS"),
+        ("shield", "Protéger et vérifier", "Une approche défensive : réduire ce qui est exposé, filtrer, chiffrer, puis vérifier que la protection fonctionne vraiment. Je pratique en laboratoire isolé et sur mes propres machines, jamais sur un système sans autorisation.", ["Wireshark", "Pare-feu UFW / firewalld", "SELinux", "HTTPS / TLS", "ModSecurity"], "tp-mitm", "Lire l’analyse HTTP et HTTPS"),
         ("support", "Accompagner et documenter", "Support Windows, qualification des demandes avec GLPI et restitution des manipulations. Mes stages complètent ces acquis au contact des utilisateurs.", ["GLPI", "Support Windows N1", "Gestion des demandes", "Trello"], "c7-gestion-incidents-glpi", "Consulter les preuves GLPI"),
     ]
     skill_html = ''.join(f'<div class="skill-row"><div class="skill-icon">{icon(i)}</div><div><h3>{e(t)}</h3><p>{e(p)}</p>{tags(tools)}<a href="projets/{slug}.html">{e(link)}</a></div></div>' for i, t, p, tools, slug, link in skills)
@@ -256,7 +256,7 @@ def home_page():
       <section class="hero container" id="accueil" aria-labelledby="hero-title">
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="availability">À la recherche d’une alternance après le BTS</p>
+            <p class="availability">Ouvert à une alternance ou à un poste en systèmes et réseaux</p>
             <h1 id="hero-title">Donovan <span>Nguyen Van-Danh.</span></h1>
             <p class="hero-role">Systèmes, réseaux &amp; sécurité informatique.</p>
             <p class="hero-description">Étudiant en deuxième année de BTS SIO SISR à l’EFREI, j’apprends en configurant, en testant et en documentant. Voici les projets et les expériences qui construisent mon parcours.</p>
@@ -278,13 +278,13 @@ def home_page():
         </div>
         <div class="profile-strip">
           <div class="profile-fact"><strong>BTS SIO · option SISR</strong><span>EFREI · Promotion 2025–2027</span></div>
-          <div class="profile-fact"><strong>En deuxième année</strong><span>Objectif : poursuivre en alternance</span></div>
+          <div class="profile-fact"><strong>En deuxième année</strong><span>Objectif : alternance ou premier poste</span></div>
           <div class="profile-fact"><strong>Orly, Île-de-France</strong><span>Permis B</span></div>
         </div>
       </section>
 
       <section class="section container" id="projets" aria-labelledby="projects-title">
-        <div class="section-heading"><div><p class="eyebrow">Réalisations sélectionnées</p><h2 id="projects-title">De la théorie<br>à la pratique.</h2></div><p>Un projet en entreprise et des laboratoires techniques. Pour chacun : le contexte, mes actions et les preuves du travail réalisé.</p></div>
+        <div class="section-heading"><div><p class="eyebrow">Réalisations sélectionnées</p><h2 id="projects-title">De la théorie<br>à la pratique.</h2></div><p>Un stage en entreprise et des laboratoires techniques. Pour chacun : le contexte, mes actions et les preuves du travail réalisé.</p></div>
         <div class="project-filters" data-project-filters hidden role="group" aria-label="Filtrer les réalisations">
           <button type="button" class="filter-button" data-filter="all" aria-pressed="true">Tout voir</button>
           <button type="button" class="filter-button" data-filter="entreprise" aria-pressed="false">En entreprise</button>
@@ -298,14 +298,14 @@ def home_page():
       </section>
 
       <section class="section section-border" id="competences" aria-labelledby="skills-title">
-        <div class="container skills-layout"><div class="skills-intro"><p class="eyebrow">Compétences en pratique</p><h2 id="skills-title">Apprendre.<br>Mettre en œuvre.<br>Expliquer.</h2><p>Je développe mes compétences à travers les projets de formation et mes expériences en entreprise. Chaque domaine renvoie à une réalisation concrète.</p></div><div>{skill_html}</div></div>
+        <div class="container skills-layout"><div class="skills-intro"><p class="eyebrow">Compétences en pratique</p><h2 id="skills-title">Apprendre.<br>Mettre en œuvre.<br>Expliquer.</h2><p>Je développe mes compétences à travers les projets de formation et mes expériences en entreprise. Chaque domaine renvoie à une réalisation concrète.</p><div class="about-note"><strong>Mon cadre en sécurité.</strong> Tous mes tests ont lieu sur mes machines ou dans des laboratoires prévus pour l’exercice, sur un réseau isolé. Accéder sans autorisation à un système est une infraction (article 323-1 du Code pénal) : mon objectif est de comprendre les attaques pour mieux protéger.</div></div><div>{skill_html}</div></div>
       </section>
 
       <section class="section section-border container" id="parcours" aria-labelledby="about-title">
-        <div class="about-grid"><div class="about-copy" id="a-propos"><p class="eyebrow">Mon parcours</p><h2 id="about-title">Comprendre comment<br>tout fonctionne.</h2><p>Après un bac professionnel en systèmes numériques, j’ai poursuivi en BTS SIO, option Solutions d’infrastructure, systèmes et réseaux. J’aime partir d’un besoin concret, mettre en place une solution et comprendre ce qui se passe quand elle ne fonctionne pas comme prévu.</p><p>Je souhaite continuer mes études en alternance pour progresser au sein d’une équipe informatique et participer à son travail quotidien.</p><div class="about-note">En parallèle de mes études, mon emploi chez McDonald’s à l’aéroport d’Orly, depuis juillet 2024, m’apprend la rigueur, le travail d’équipe et le sens du service.</div></div>
+        <div class="about-grid"><div class="about-copy" id="a-propos"><p class="eyebrow">Mon parcours</p><h2 id="about-title">Comprendre comment<br>tout fonctionne.</h2><p>Après un bac professionnel en systèmes numériques, j’ai poursuivi en BTS SIO, option Solutions d’infrastructure, systèmes et réseaux. J’aime partir d’un besoin concret, mettre en place une solution et comprendre ce qui se passe quand elle ne fonctionne pas comme prévu.</p><p>Je souhaite rejoindre une équipe informatique, en alternance ou sur un poste, pour participer à son travail quotidien et progresser en systèmes, réseaux et sécurité.</p><div class="about-note">En parallèle de mes études, mon emploi chez McDonald’s à l’aéroport d’Orly, depuis juillet 2024, m’apprend la rigueur, le travail d’équipe et le sens du service.</div></div>
           <div class="timeline">
             <article class="timeline-item"><p class="timeline-date">2025–2027 · Formation en cours</p><h3>BTS SIO, option SISR</h3><p>EFREI Paris, campus de Villejuif. Systèmes, réseaux, virtualisation et sécurité informatique.</p></article>
-            <article class="timeline-item"><p class="timeline-date">9 novembre au 11 décembre 2026</p><h3>Téléo Group · Stage</h3><p>Conception et intégration d’un site vitrine B2B, adaptation mobile et participation à sa mise en ligne. <a href="projets/teleo-group.html">Découvrir la réalisation</a>.</p></article>
+            <article class="timeline-item"><p class="timeline-date">9 novembre au 11 décembre 2026</p><h3>Téléo Group · Stage</h3><p>Intégrateur B2B en télécoms et informatique. Mise en ligne du site et gestion du DNS, inventaire du réseau et plan VLAN, téléphonie IP pour un client. <a href="projets/teleo-group.html">Découvrir le stage</a>.</p></article>
             <article class="timeline-item"><p class="timeline-date">Juillet–août 2026</p><h3>NAWFEL CORPORATION · Stage</h3><p>Support informatique N1 sur Windows, installation de postes et d’applications, comptes utilisateurs et suivi des demandes, dans le respect de la confidentialité des données.</p></article>
             <article class="timeline-item"><p class="timeline-date">2021–2024</p><h3>Bac pro Systèmes numériques, option RISC</h3><p>Lycée Touchard Washington, Le Mans. Premières expériences en maintenance, diagnostic et assistance informatique.</p></article>
           </div>
@@ -315,12 +315,12 @@ def home_page():
       <section class="container" id="synthese" aria-labelledby="academic-title"><div class="academic-banner"><div><p class="eyebrow">Formation &amp; documentation</p><h2 id="academic-title">Un espace dédié au BTS SIO.</h2><p>Fiches de réalisations, captures, documents de preuve et tableau de synthèse : les éléments du parcours de formation réunis au même endroit.</p></div><a class="button" href="espace-bts.html">Accéder à l’espace BTS</a></div></section>
 
       <section class="section container" id="contact" aria-labelledby="contact-title">
-        <div class="contact-layout"><div class="contact-copy"><p class="eyebrow">Et pour la suite ?</p><h2 id="contact-title">Échangeons sur<br>une alternance.</h2><p>Je recherche une entreprise pour poursuivre mes études après le BTS et progresser en systèmes et réseaux. Vous souhaitez en savoir plus sur mon parcours ?</p></div>
+        <div class="contact-layout"><div class="contact-copy"><p class="eyebrow">Et pour la suite ?</p><h2 id="contact-title">Échangeons sur<br>votre besoin.</h2><p>Je recherche une alternance ou un poste pour progresser en systèmes, réseaux et sécurité. Vous souhaitez en savoir plus sur mon parcours ?</p></div>
           <div class="contact-details"><a class="contact-email" href="mailto:{EMAIL}">{EMAIL}</a><p>Basé à Orly · Mobilité en Île-de-France</p><div class="button-row"><a class="button button-primary" href="mailto:{EMAIL}">M’écrire</a><button class="button" type="button" data-copy-email data-email="{EMAIL}" hidden>{icon('copy')}Copier l’adresse</button></div><span class="copy-status" data-copy-status role="status" aria-live="polite"></span><div class="contact-socials"><a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a><a href="{CV}">Mon CV en PDF</a></div></div>
         </div>
       </section>
     </main>'''
-    write("index.html", document("Donovan Nguyen Van-Danh | Portfolio Systèmes & Réseaux", "Étudiant en BTS SIO SISR à l’EFREI, Donovan Nguyen Van-Danh présente ses projets systèmes, réseaux et sécurité, et recherche une alternance après le BTS.", body, "index.html", home=True, lightbox=True))
+    write("index.html", document("Donovan Nguyen Van-Danh | Portfolio Systèmes & Réseaux", "Étudiant en BTS SIO SISR à l’EFREI, Donovan Nguyen Van-Danh présente ses projets systèmes, réseaux et sécurité, et recherche une alternance ou un poste.", body, "index.html", home=True, lightbox=True))
 
 
 def project_page(page):
@@ -352,7 +352,7 @@ def project_page(page):
         label = "Réalisation BTS" if other["kind"] == "evidence" else "Projet technique"
         related.append(f'<article class="related-card"><span class="eyebrow">{label}</span><h3><a href="{other_slug}.html">{e(other["title"])}</a></h3><p>{e(other["lead"])}</p><a class="card-link" href="{other_slug}.html">Consulter la réalisation<span class="sr-only"> : {e(other["title"])}</span></a></article>')
     context_label = "Stage en entreprise" if is_teleo else "Travail de formation"
-    extra_meta = '<span>En cours au 3 décembre 2026</span>' if is_teleo else ''
+    extra_meta = '<span>Terminé · 5 semaines</span>' if is_teleo else ''
     body = f'''
     <main id="contenu">
       <div class="page-hero"><div class="container">

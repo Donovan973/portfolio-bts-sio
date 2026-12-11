@@ -142,7 +142,8 @@ strong { color: var(--text); font-weight: 650; }
 .skills-layout { display: grid; grid-template-columns: .78fr 1.22fr; gap: 85px; }
 .skills-intro { position: sticky; top: 120px; align-self: start; }
 .skills-intro h2 { margin-top: 14px; }
-.skills-intro p:last-child { color: var(--muted); margin-top: 24px; }
+.skills-intro h2 + p { color: var(--muted); margin-top: 24px; }
+.skills-intro .about-note { font-size: .9375rem; }
 .skill-row { display: grid; grid-template-columns: 46px 1fr; gap: 20px; border-bottom: 1px solid var(--line); padding-block: 28px; }
 .skill-row:first-child { padding-top: 0; }
 .skill-icon { display: grid; place-items: center; width: 44px; height: 44px; color: var(--accent); border: 1px solid #304662; background: #122238; border-radius: 11px; }
