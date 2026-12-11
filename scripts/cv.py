@@ -219,7 +219,7 @@ def build(path, phone=None):
         ly = para(c, tag, lx, ly, lw, size=7.9, color=BLUE)
         ly = para(c, text, lx, ly - 1, lw, size=8.5)
         ly -= 6
-    ly = para(c, f"<font name='OS-Bold'>Anglais</font> • Niveau B2", lx, ly - 2, lw, size=9.1, color=NAVY)
+    ly = para(c, f"<font name='OS-Bold'>Anglais</font> • B2 (auto-évalué)", lx, ly - 2, lw, size=9.1, color=NAVY)
 
     # Colonne droite
     rx, rw = 221, W - M - 221
