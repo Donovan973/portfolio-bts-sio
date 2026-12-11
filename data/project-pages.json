@@ -854,7 +854,7 @@
         "id": "reseau",
         "title": "Inventorier et cartographier le réseau du bureau",
         "paragraphs": [
-          "Avec l’accord de l’entreprise, j’ai inventorié le réseau du bureau par un scan Nmap : une trentaine d’appareils identifiés. J’ai ensuite cartographié le switch administrable, le routeur et le réseau Wi-Fi géré.",
+          "À la demande de l’entreprise, j’ai inventorié le réseau du bureau par un scan Nmap : une trentaine d’appareils identifiés. J’ai ensuite cartographié le switch administrable, le routeur et le réseau Wi-Fi géré.",
           "Cet inventaire sert de point de départ : on ne protège bien que ce que l’on connaît. Les détails techniques du réseau restent internes à l’entreprise."
         ]
       },
