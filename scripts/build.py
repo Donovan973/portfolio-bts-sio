@@ -166,7 +166,7 @@ def document(title, description, body, path, *, home=False, academic=False, ligh
                 "name": "Donovan Nguyen Van-Danh",
                 "alternateName": "donovanngvd",
                 "url": BASE,
-                "description": "Étudiant en BTS SIO SISR à l’EFREI, à la recherche d’une alternance après le BTS en systèmes, réseaux et sécurité informatique.",
+                "description": "Étudiant en BTS SIO SISR à l’EFREI, à la recherche d’une alternance ou d’un poste en systèmes, réseaux et sécurité informatique.",
                 "sameAs": [LINKEDIN, GITHUB],
             },
         }
@@ -256,7 +256,7 @@ def home_page():
       <section class="hero container" id="accueil" aria-labelledby="hero-title">
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="availability">À la recherche d’une alternance après le BTS</p>
+            <p class="availability">Ouvert à une alternance ou à un poste en systèmes et réseaux</p>
             <h1 id="hero-title">Donovan <span>Nguyen Van-Danh.</span></h1>
             <p class="hero-role">Systèmes, réseaux &amp; sécurité informatique.</p>
             <p class="hero-description">Étudiant en deuxième année de BTS SIO SISR à l’EFREI, j’apprends en configurant, en testant et en documentant. Voici les projets et les expériences qui construisent mon parcours.</p>
@@ -278,7 +278,7 @@ def home_page():
         </div>
         <div class="profile-strip">
           <div class="profile-fact"><strong>BTS SIO · option SISR</strong><span>EFREI · Promotion 2025–2027</span></div>
-          <div class="profile-fact"><strong>En deuxième année</strong><span>Objectif : poursuivre en alternance</span></div>
+          <div class="profile-fact"><strong>En deuxième année</strong><span>Objectif : alternance ou premier poste</span></div>
           <div class="profile-fact"><strong>Orly, Île-de-France</strong><span>Permis B</span></div>
         </div>
       </section>
@@ -302,7 +302,7 @@ def home_page():
       </section>
 
       <section class="section section-border container" id="parcours" aria-labelledby="about-title">
-        <div class="about-grid"><div class="about-copy" id="a-propos"><p class="eyebrow">Mon parcours</p><h2 id="about-title">Comprendre comment<br>tout fonctionne.</h2><p>Après un bac professionnel en systèmes numériques, j’ai poursuivi en BTS SIO, option Solutions d’infrastructure, systèmes et réseaux. J’aime partir d’un besoin concret, mettre en place une solution et comprendre ce qui se passe quand elle ne fonctionne pas comme prévu.</p><p>Je souhaite continuer mes études en alternance pour progresser au sein d’une équipe informatique et participer à son travail quotidien.</p><div class="about-note">En parallèle de mes études, mon emploi chez McDonald’s à l’aéroport d’Orly, depuis juillet 2024, m’apprend la rigueur, le travail d’équipe et le sens du service.</div></div>
+        <div class="about-grid"><div class="about-copy" id="a-propos"><p class="eyebrow">Mon parcours</p><h2 id="about-title">Comprendre comment<br>tout fonctionne.</h2><p>Après un bac professionnel en systèmes numériques, j’ai poursuivi en BTS SIO, option Solutions d’infrastructure, systèmes et réseaux. J’aime partir d’un besoin concret, mettre en place une solution et comprendre ce qui se passe quand elle ne fonctionne pas comme prévu.</p><p>Je souhaite rejoindre une équipe informatique, en alternance ou sur un poste, pour participer à son travail quotidien et progresser en systèmes, réseaux et sécurité.</p><div class="about-note">En parallèle de mes études, mon emploi chez McDonald’s à l’aéroport d’Orly, depuis juillet 2024, m’apprend la rigueur, le travail d’équipe et le sens du service.</div></div>
           <div class="timeline">
             <article class="timeline-item"><p class="timeline-date">2025–2027 · Formation en cours</p><h3>BTS SIO, option SISR</h3><p>EFREI Paris, campus de Villejuif. Systèmes, réseaux, virtualisation et sécurité informatique.</p></article>
             <article class="timeline-item"><p class="timeline-date">9 novembre au 11 décembre 2026</p><h3>Téléo Group · Stage</h3><p>Conception et intégration d’un site vitrine B2B, adaptation mobile et participation à sa mise en ligne. <a href="projets/teleo-group.html">Découvrir la réalisation</a>.</p></article>
@@ -315,12 +315,12 @@ def home_page():
       <section class="container" id="synthese" aria-labelledby="academic-title"><div class="academic-banner"><div><p class="eyebrow">Formation &amp; documentation</p><h2 id="academic-title">Un espace dédié au BTS SIO.</h2><p>Fiches de réalisations, captures, documents de preuve et tableau de synthèse : les éléments du parcours de formation réunis au même endroit.</p></div><a class="button" href="espace-bts.html">Accéder à l’espace BTS</a></div></section>
 
       <section class="section container" id="contact" aria-labelledby="contact-title">
-        <div class="contact-layout"><div class="contact-copy"><p class="eyebrow">Et pour la suite ?</p><h2 id="contact-title">Échangeons sur<br>une alternance.</h2><p>Je recherche une entreprise pour poursuivre mes études après le BTS et progresser en systèmes et réseaux. Vous souhaitez en savoir plus sur mon parcours ?</p></div>
+        <div class="contact-layout"><div class="contact-copy"><p class="eyebrow">Et pour la suite ?</p><h2 id="contact-title">Échangeons sur<br>votre besoin.</h2><p>Je recherche une alternance ou un poste pour progresser en systèmes, réseaux et sécurité. Vous souhaitez en savoir plus sur mon parcours ?</p></div>
           <div class="contact-details"><a class="contact-email" href="mailto:{EMAIL}">{EMAIL}</a><p>Basé à Orly · Mobilité en Île-de-France</p><div class="button-row"><a class="button button-primary" href="mailto:{EMAIL}">M’écrire</a><button class="button" type="button" data-copy-email data-email="{EMAIL}" hidden>{icon('copy')}Copier l’adresse</button></div><span class="copy-status" data-copy-status role="status" aria-live="polite"></span><div class="contact-socials"><a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a><a href="{CV}">Mon CV en PDF</a></div></div>
         </div>
       </section>
     </main>'''
-    write("index.html", document("Donovan Nguyen Van-Danh | Portfolio Systèmes & Réseaux", "Étudiant en BTS SIO SISR à l’EFREI, Donovan Nguyen Van-Danh présente ses projets systèmes, réseaux et sécurité, et recherche une alternance après le BTS.", body, "index.html", home=True, lightbox=True))
+    write("index.html", document("Donovan Nguyen Van-Danh | Portfolio Systèmes & Réseaux", "Étudiant en BTS SIO SISR à l’EFREI, Donovan Nguyen Van-Danh présente ses projets systèmes, réseaux et sécurité, et recherche une alternance ou un poste.", body, "index.html", home=True, lightbox=True))
 
 
 def project_page(page):
