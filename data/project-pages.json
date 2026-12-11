@@ -823,65 +823,78 @@
   {
     "slug": "teleo-group",
     "kind": "project",
-    "eyebrow": "Stage en entreprise · Développement web",
-    "title": "Intégrer le site vitrine de Téléo Group",
-    "lead": "Un site B2B pour présenter les six activités de Téléo Group, faciliter la prise de contact et proposer une navigation adaptée au mobile comme à l’ordinateur.",
+    "eyebrow": "Stage en entreprise · Réseau, web et téléphonie",
+    "title": "Mon stage chez Téléo Group",
+    "lead": "Cinq semaines dans un intégrateur B2B en télécoms et informatique : mise en ligne du site de l’entreprise, inventaire et plan de segmentation du réseau du bureau, téléphonie IP pour un client.",
     "date": "9 nov. – 11 déc. 2026",
-    "context": "Stage chez Téléo Group du 9 novembre au 11 décembre 2026, en cours au 3 décembre 2026. Le projet porte sur le site vitrine de l’entreprise et la présentation de ses services aux professionnels.",
-    "goal": "Présenter clairement les activités du groupe et permettre aux visiteurs de consulter les prestations puis de contacter l’entreprise par téléphone, courriel ou messagerie.",
-    "role": "J’interviens sur l’intégration des pages en HTML, CSS et JavaScript, leur adaptation aux différentes tailles d’écran et les parcours de contact. J’ai également participé au déploiement du site et aux vérifications de son accès public.",
+    "context": "Stage de deuxième année de BTS SIO SISR, du 9 novembre au 11 décembre 2026, chez Téléo Group (Alfortville, Vitry-sur-Seine). Cette petite entreprise de deux personnes accompagne les professionnels en téléphonie, réseau, informatique, cloud, sécurité et impression.",
+    "goal": "Donner à l’entreprise un site vitrine maintenable, mieux connaître son propre réseau et appuyer l’activité auprès des clients.",
+    "role": "J’ai conçu et mis en ligne le site, géré son DNS, inventorié le réseau du bureau, préparé un plan de segmentation par VLAN et participé à la configuration de la téléphonie IP d’un client. J’ai travaillé directement avec le dirigeant et le commercial, mes deux tuteurs.",
     "tools": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Responsive design",
       "Cloudflare Pages",
-      "Crisp"
+      "DNS",
+      "Nmap",
+      "VLAN 802.1Q",
+      "Switch et Wi-Fi gérés",
+      "Téléphonie IP Yealink",
+      "HTML / CSS",
+      "Search Console"
     ],
     "sections": [
       {
-        "id": "activites",
-        "title": "Organiser la présentation des six activités",
+        "id": "site",
+        "title": "Mettre en ligne le site et gérer son DNS",
         "paragraphs": [
-          "Le site présente les six pôles de Téléo Group : réseaux, communications, bureautique, cloud, informatique et sécurité. La page d’accueil donne une vue d’ensemble et les pages d’activités détaillent les prestations proposées.",
-          "J’ai travaillé sur l’intégration de ces pages pour relier la présentation du groupe, la découverte des services et les accès au contact."
+          "J’ai conçu le site vitrine teleogroup.fr, un site statique de huit pages et une page 404, et je l’ai mis en ligne sur Cloudflare Pages le 10 novembre.",
+          "La zone DNS est gérée sur Cloudflare, tandis que la messagerie reste chez IONOS : j’ai conservé les enregistrements MX à l’identique pour ne pas couper les mails, et ajouté l’enregistrement TXT de validation Google.",
+          "J’ai ensuite déclaré le site dans Google Search Console avec un sitemap et un robots.txt, activé Cloudflare Web Analytics et ajouté les métadonnées de partage. Le site a reçu plusieurs mises à jour, dont un nouveau titre d’accueil en décembre."
         ]
       },
       {
-        "id": "integration",
-        "title": "Adapter l’interface aux différents écrans",
+        "id": "reseau",
+        "title": "Inventorier et cartographier le réseau du bureau",
         "paragraphs": [
-          "L’intégration repose sur HTML, CSS et JavaScript. J’ai travaillé la mise en page responsive pour adapter les contenus et la navigation aux écrans mobiles et aux ordinateurs.",
-          "Des animations légères accompagnent la présentation du site et les interactions. Ce travail relie la structure des pages à leur comportement dans le navigateur."
+          "Avec l’accord de l’entreprise, j’ai inventorié le réseau du bureau par un scan Nmap : une trentaine d’appareils identifiés. J’ai ensuite cartographié le switch administrable, le routeur et le réseau Wi-Fi géré.",
+          "Cet inventaire sert de point de départ : on ne protège bien que ce que l’on connaît. Les détails techniques du réseau restent internes à l’entreprise."
         ]
       },
       {
-        "id": "contact",
-        "title": "Faciliter la prise de contact",
+        "id": "vlan",
+        "title": "Préparer l’isolement d’une pièce par VLAN",
         "paragraphs": [
-          "Les pages proposent des accès au téléphone et au courriel de l’entreprise. J’ai intégré ces parcours pour permettre au visiteur de contacter Téléo Group après avoir consulté une activité.",
-          "J’ai également intégré la messagerie Crisp, qui complète les moyens de contact directement depuis le site."
+          "J’ai étudié l’isolement d’une pièce du bureau par VLAN 802.1Q et rédigé le plan : configuration cible, sauvegarde préalable de la configuration et procédure de retour arrière.",
+          "Ce plan n’a pas été appliqué en production pendant le stage. Préparer le retour arrière avant toute modification d’un équipement en service fait partie du travail."
         ]
       },
       {
-        "id": "publication",
-        "title": "Participer à la mise en ligne",
+        "id": "telephonie",
+        "title": "Configurer la téléphonie IP d’un client",
         "paragraphs": [
-          "J’ai participé au déploiement sur Cloudflare Pages et aux vérifications du domaine et de l’accès HTTPS. Cette étape m’a permis de suivre le passage des pages intégrées au site accessible publiquement.",
-          "Le stage est en cours au 3 décembre 2026. Cette fiche présente les travaux réalisés à cette date ; le bilan final du stage pourra compléter le retour d’expérience."
+          "Pour un établissement culturel client, j’ai participé à la configuration de moins de dix postes Yealink : comptes IP, messagerie vocale, prédécroché et horaires d’ouverture.",
+          "J’ai aussi utilisé DWService pour la prise en main à distance."
+        ]
+      },
+      {
+        "id": "passation",
+        "title": "Documenter et soutenir l’activité",
+        "paragraphs": [
+          "J’ai rédigé une documentation de passation du site : comment déployer une mise à jour et comment revenir à la version précédente.",
+          "J’ai également préparé des supports pour l’entreprise (signatures mail, modèles Outlook, présentation sur le RAID et le dépannage, questionnaire client), animé ses réseaux sociaux et constitué des listes de prospection B2B à partir de données ouvertes (base Sirene)."
         ]
       }
     ],
     "outcomes": [
-      "Des pages intégrées pour présenter les six activités de Téléo Group.",
-      "Une interface responsive en HTML, CSS et JavaScript, avec des animations légères.",
-      "Des parcours de contact par téléphone et courriel, complétés par la messagerie Crisp.",
-      "Une participation au déploiement sur Cloudflare Pages et à la vérification du domaine et du HTTPS."
+      "Le site teleogroup.fr en ligne sur Cloudflare Pages, avec DNS, messagerie et référencement vérifiés.",
+      "Un inventaire du réseau du bureau (une trentaine d’appareils) et sa cartographie.",
+      "Un plan de segmentation par VLAN avec sauvegarde et retour arrière.",
+      "La configuration de postes de téléphonie IP pour un client.",
+      "Une documentation de passation pour que l’entreprise reste autonome."
     ],
     "takeaways": [
-      "Un site B2B doit permettre de comprendre les services proposés et de trouver rapidement comment contacter l’entreprise.",
-      "L’intégration responsive demande de penser ensemble la hiérarchie des contenus, la navigation et les interactions.",
-      "La publication relie le travail sur les pages aux vérifications d’accès depuis le domaine public."
+      "Changer un DNS demande de savoir ce qui dépend de chaque enregistrement, comme la messagerie.",
+      "Toute modification d’un équipement en production se prépare avec une sauvegarde et un retour arrière.",
+      "Dans une petite structure, il faut savoir passer du réseau au client et à la communication.",
+      "Bilan : mes deux tuteurs se sont dits satisfaits de mon travail."
     ],
     "gallery": [
       {

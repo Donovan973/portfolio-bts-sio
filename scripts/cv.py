@@ -28,6 +28,11 @@ from reportlab.platypus import Paragraph
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_PDF = ROOT / "documents/CV_Donovan_Nguyen_Van-Danh.pdf"
+LEGACY_PDFS = [ROOT / "documents" / n for n in (
+    "CV_Donovan_Nguyen_Alternance.pdf",
+    "CV_Donovan_Nguyen_Stage_BTS_SIO_SISR.pdf",
+    "Donovan_Nguyen_Alternance_BTS_SIO_SISR.pdf",
+)]
 FONTS = Path(os.environ.get("CV_FONTS", ROOT / "scripts/fonts"))
 
 NAVY = Color(0.082, 0.165, 0.263)
@@ -50,9 +55,9 @@ LINKS = [
     ("LinkedIn", "https://www.linkedin.com/in/donovan-nguyen-van-danh"),
 ]
 PROFILE = (
-    "Étudiant en deuxième année de BTS SIO SISR à l’EFREI. Support Windows en entreprise, "
-    "laboratoires systèmes et réseaux, et pratique de la sécurité défensive sur mes propres "
-    "machines : durcissement, contrôle de l’exposition réseau et documentation de chaque étape."
+    "Étudiant en deuxième année de BTS SIO SISR à l’EFREI. En entreprise : DNS, inventaire réseau, "
+    "segmentation VLAN, téléphonie IP et support Windows. En parallèle, pratique de la sécurité défensive "
+    "sur mes propres machines : durcissement, contrôle de l’exposition réseau et documentation."
 )
 
 FORMATION = [
@@ -62,7 +67,8 @@ FORMATION = [
 
 SKILLS = [
     ("Systèmes", "Windows Server, Active Directory, GPO, Linux Debian et Fedora, VirtualBox."),
-    ("Réseaux", "IP, DNS, DHCP, routage, VLAN, Packet Tracer, Wireshark."),
+    ("Réseaux", "IP, DNS, DHCP, routage, VLAN 802.1Q, switch et Wi-Fi gérés, téléphonie IP Yealink, Packet Tracer, Wireshark."),
+    ("Web et DNS", "Cloudflare Pages et DNS, HTML/CSS, Search Console."),
     ("Sécurité défensive", "Pare-feu (firewalld, UFW), SELinux, audit de ports (ss, Nmap), HTTPS/TLS."),
     ("Support", "Windows, diagnostic, GLPI, Microsoft 365, documentation."),
 ]
@@ -80,11 +86,14 @@ ETHICS = "Tests de sécurité menés uniquement sur mes machines ou en laboratoi
 EXPERIENCES = [
     {
         "org": "Téléo Group", "dates": "9 nov. - 11 déc. 2026",
-        "role": "Stage BTS SIO SISR • Site web et mise en ligne",
+        "role": "Stage BTS SIO SISR • Intégrateur B2B télécoms et informatique",
         "lines": [
-            # À compléter avec le bilan réel du stage (fin le 11 déc. 2026).
-            "Conception d’un site vitrine B2B responsive en HTML, CSS et JavaScript ; intégration de Crisp.",
-            "Participation à la mise en ligne sur Cloudflare Pages ; vérification du domaine et de l’accès HTTPS.",
+            "Site teleogroup.fr conçu et mis en ligne sur Cloudflare Pages ; DNS géré sur Cloudflare "
+            "en conservant la messagerie IONOS (MX) ; Search Console ; documentation de déploiement et de retour arrière.",
+            "Inventaire du réseau du bureau (Nmap, 30 appareils), cartographie du switch, du routeur et du Wi-Fi ; "
+            "plan de segmentation VLAN 802.1Q avec sauvegarde et retour arrière.",
+            "Téléphonie IP Yealink pour un client (moins de 10 postes) ; prise en main à distance.",
+            "Supports commerciaux, réseaux sociaux et prospection B2B à partir de données ouvertes (Sirene).",
         ],
     },
     {
@@ -268,6 +277,9 @@ def main():
         build(out, phone)
     else:
         build(PUBLIC_PDF)
+        # Les anciennes adresses du CV servent la version à jour, pour ne casser aucun lien.
+        for legacy in LEGACY_PDFS:
+            legacy.write_bytes(PUBLIC_PDF.read_bytes())
 
 
 if __name__ == "__main__":

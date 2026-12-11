@@ -1,6 +1,6 @@
 # Portfolio de Donovan Nguyen Van-Danh
 
-Portfolio statique de BTS SIO, option SISR, orienté vers une recherche d’alternance après le BTS. Le site présente le parcours, les projets et les documents de formation.
+Portfolio statique de BTS SIO, option SISR, orienté vers une recherche d’alternance ou de poste en systèmes, réseaux et sécurité. Le site présente le parcours, les projets et les documents de formation.
 
 ## Organisation
 
@@ -53,9 +53,9 @@ Ouvrir ensuite `http://localhost:8000/`. Pour tester la page 404 avec ses chemin
 
 Tous les documents proposés aux visiteurs sont au format PDF : CV, tableau de synthèse et exports techniques. Les fichiers sources modifiables Word et Excel restent hors du site et du dépôt public. La génération vérifie le format PDF des liens documentaires locaux.
 
-Les liens du site pointent vers le CV d’alternance validé, `documents/CV_Donovan_Nguyen_Alternance.pdf`. Sa publication a été autorisée le 3 décembre 2026. Les deux anciennes adresses de CV servent également cette version afin de préserver les liens existants sans diffuser de contenu obsolète. Les documents du BTS conservent leurs adresses.
+Le CV public est généré par `scripts/cv.py` (ReportLab, polices Open Sans dans `scripts/fonts/`, ignoré par Git) vers `documents/CV_Donovan_Nguyen_Van-Danh.pdf`, sans numéro de téléphone. Les trois anciennes adresses de CV reçoivent une copie de cette version pour préserver les liens existants. La version complète, avec téléphone (`--complet`, numéro lu dans `CV_TELEPHONE`), ne doit jamais être écrite dans le dépôt. Les documents du BTS conservent leurs adresses.
 
-Le contenu a été préparé au 3 décembre 2026. Le stage Téléo est donc décrit comme en cours à cette date. Après la fin du stage, actualiser la fiche et le CV à partir du bilan réel. La formation suivante, le rythme et la date de disponibilité de l’alternance restent à préciser lorsqu’ils seront connus.
+La fiche Téléo et le CV reprennent le bilan du stage fourni par le propriétaire le 11 décembre 2026, jour de fin du stage. Les détails techniques du réseau de l’entreprise (modèles, adresses) ne sont pas publiés.
 
 Les repères C1, C7, C11, C14 et C17 proviennent du tableau fourni. Le statut « Documenté » signale la présence de preuves, sans présumer d’une validation pédagogique. Les captures Analytics, les résultats des TP et les limites observées sont contextualisés dans les fiches.
 
