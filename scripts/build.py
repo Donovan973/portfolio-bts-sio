@@ -247,7 +247,7 @@ def home_page():
     skills = [
         ("server", "Administrer des systèmes", "Linux et Windows Server, machines virtuelles, comptes, droits et services. Je m’appuie sur des configurations testées et documentées.", ["Windows Server 2019", "Active Directory", "GPO", "IIS", "Debian 12", "Apache / MariaDB", "VirtualBox"], "tp-active-directory", "Voir mon laboratoire Active Directory"),
         ("network", "Faire communiquer les équipements", "Adressage IP, DNS, DHCP, routage et VLAN. J’utilise Packet Tracer pour construire les topologies et vérifier la connectivité.", ["Cisco Packet Tracer", "Routage IPv4", "DHCP", "DNS", "VLAN / 802.1Q", "WPA2-Entreprise / RADIUS"], "tp-packet-tracer", "Explorer les travaux réseau"),
-        ("shield", "Comprendre les risques", "Analyse de trafic, principes de filtrage et chiffrement des échanges. Des mises en pratique en laboratoire pour comprendre les limites de chaque protection.", ["Wireshark", "ARP", "HTTPS / TLS", "UFW", "ModSecurity"], "tp-mitm", "Lire l’analyse HTTP et HTTPS"),
+        ("shield", "Protéger et vérifier", "Une approche défensive : réduire ce qui est exposé, filtrer, chiffrer, puis vérifier que la protection fonctionne vraiment. Je pratique en laboratoire isolé et sur mes propres machines, jamais sur un système sans autorisation.", ["Wireshark", "Pare-feu UFW / firewalld", "SELinux", "HTTPS / TLS", "ModSecurity"], "tp-mitm", "Lire l’analyse HTTP et HTTPS"),
         ("support", "Accompagner et documenter", "Support Windows, qualification des demandes avec GLPI et restitution des manipulations. Mes stages complètent ces acquis au contact des utilisateurs.", ["GLPI", "Support Windows N1", "Gestion des demandes", "Trello"], "c7-gestion-incidents-glpi", "Consulter les preuves GLPI"),
     ]
     skill_html = ''.join(f'<div class="skill-row"><div class="skill-icon">{icon(i)}</div><div><h3>{e(t)}</h3><p>{e(p)}</p>{tags(tools)}<a href="projets/{slug}.html">{e(link)}</a></div></div>' for i, t, p, tools, slug, link in skills)
@@ -298,7 +298,7 @@ def home_page():
       </section>
 
       <section class="section section-border" id="competences" aria-labelledby="skills-title">
-        <div class="container skills-layout"><div class="skills-intro"><p class="eyebrow">Compétences en pratique</p><h2 id="skills-title">Apprendre.<br>Mettre en œuvre.<br>Expliquer.</h2><p>Je développe mes compétences à travers les projets de formation et mes expériences en entreprise. Chaque domaine renvoie à une réalisation concrète.</p></div><div>{skill_html}</div></div>
+        <div class="container skills-layout"><div class="skills-intro"><p class="eyebrow">Compétences en pratique</p><h2 id="skills-title">Apprendre.<br>Mettre en œuvre.<br>Expliquer.</h2><p>Je développe mes compétences à travers les projets de formation et mes expériences en entreprise. Chaque domaine renvoie à une réalisation concrète.</p><div class="about-note"><strong>Mon cadre en sécurité.</strong> Tous mes tests ont lieu sur mes machines ou dans des laboratoires prévus pour l’exercice, sur un réseau isolé. Accéder sans autorisation à un système est une infraction (article 323-1 du Code pénal) : mon objectif est de comprendre les attaques pour mieux protéger.</div></div><div>{skill_html}</div></div>
       </section>
 
       <section class="section section-border container" id="parcours" aria-labelledby="about-title">
